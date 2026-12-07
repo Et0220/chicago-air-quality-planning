@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "revision": "aq-streamlit-00005-fnh",
+  "checked": {
+    "All years, All days": 411,
+    "All years, Monday": 58,
+    "All years, Weekday": 293,
+    "All years, Weekend": 118,
+    "1990 coverage message": true,
+    "2026, Sunday": 13
+  },
+  "browser_errors": []
+}

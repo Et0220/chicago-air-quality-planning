@@ -1,0 +1,115 @@
+{
+  "status": "verified",
+  "cloud_execution": "aq-live-sync-dp42f",
+  "controller_image": "us-central1-docker.pkg.dev/final-team-514205/air-quality/live-sync@sha256:a8c34f483876d15208686c4676155e0d93af853e01a172192215f37758e9270a",
+  "method_version": "silver-v1-aa2418d6738f8135",
+  "replay": {
+    "as_of_utc": "2026-12-04T22:31:50.890063+00:00",
+    "method_version": "silver-v1-aa2418d6738f8135",
+    "stages": {
+      "scope": "01c8daa7-010a-375c-0013-ceb200018162",
+      "new_batches": "01c8daa7-010a-4e0a-0000-0013ceb25a31",
+      "new_records": "01c8daa7-010a-5109-0000-0013ceb24b1d",
+      "pa_keys": "01c8daa7-010a-375c-0013-ceb200018166",
+      "pa_observations": "01c8daa7-010a-375c-0013-ceb20001816a",
+      "pa_reports": "01c8daa7-010a-4e0a-0000-0013ceb25a35",
+      "pa_all": "01c8daa7-010a-4e0a-0000-0013ceb25a39",
+      "pa_hours": "01c8daa7-010a-5382-0013-ceb2000154c6",
+      "pa_hourly": "01c8daa7-010a-375c-0013-ceb20001816e",
+      "air_hours": "01c8daa7-010a-375c-0013-ceb200018172",
+      "air_snapshots": "01c8daa7-010a-5382-0013-ceb2000154ca",
+      "air_choice": "01c8daa7-010a-4e0a-0000-0013ceb25a3d",
+      "air_known": "01c8daa8-010a-375c-0013-ceb200018176",
+      "air_history": "01c8daa8-010a-5109-0000-0013ceb24b21",
+      "air_recent_metadata": "01c8daa8-010a-5382-0013-ceb2000154ce",
+      "air_values": "01c8daa8-010a-4e0a-0000-0013ceb25a41",
+      "airnow_hourly": "01c8daa8-010a-4e0a-0000-0013ceb25a45",
+      "airnow_status": "01c8daa8-010a-5382-0013-ceb2000154d2"
+    },
+    "merges": {
+      "PA_REPORT": [
+        0,
+        0
+      ],
+      "PA_HOURLY": [
+        0,
+        0
+      ],
+      "AIRNOW_HOURLY": [
+        0,
+        0
+      ],
+      "AIRNOW_HOUR_STATUS": [
+        0,
+        0
+      ]
+    },
+    "new_batches": 0,
+    "new_bronze_rows": 0,
+    "counts": {
+      "PA_REPORT": 10032,
+      "PA_HOURLY": 8417,
+      "AIRNOW_HOURLY": 38304,
+      "AIRNOW_HOUR_STATUS": 168
+    },
+    "accepted_campaign_hours": 0,
+    "ledger_batches": 4,
+    "status": "unchanged"
+  },
+  "fixture": {
+    "checks": {
+      "airnow_null_and_missing_site_withdrawals": "passed",
+      "airnow_reversion_late_arrival_incomplete_empty": "passed",
+      "ambiguous_source_key": "flagged_not_accepted",
+      "atomic_rollback": "passed",
+      "dst_utc_keys": "passed",
+      "fractional_hourly_aggregation": "passed",
+      "native_two_minute_update_aliasing": "passed",
+      "pa_dedup_completeness_conflicts_missingness_negative_correction": "passed",
+      "published_cf1_correction_branches": "passed",
+      "replay": "unchanged"
+    },
+    "schema": "AIR_QUALITY._SILVER_TEST_243E93E4414F",
+    "status": "passed"
+  },
+  "python_tests": "187 passed, 4 optional database tests skipped",
+  "counts": {
+    "PA_REPORT": 10032,
+    "PA_HOURLY": 8417,
+    "AIRNOW_HOURLY": 38304,
+    "AIRNOW_HOUR_STATUS": 168
+  },
+  "pa_reports": [
+    {
+      "cohort": "campaign_3min",
+      "reports": 320,
+      "usable_reports": 319,
+      "sensors": 20,
+      "latest_report": "2026-12-04 21:49:46"
+    },
+    {
+      "cohort": "prior_trial",
+      "reports": 9712,
+      "usable_reports": 7582,
+      "sensors": 134,
+      "latest_report": "2026-12-04 20:59:45"
+    }
+  ],
+  "note": "Preflight/replay evidence is retained above. A natural scheduled run subsequently loaded new Bronze data, refreshed Silver and accepted all 20 sensors in the first complete campaign hour. Later loaded hours remain subject to the same rules.",
+  "scheduled_validation": {
+    "execution": "aq-live-sync-nkfgq",
+    "status": "success",
+    "completed_at_utc": "2026-12-04T23:09:16.533044+00:00",
+    "new_bronze_rows": 4689494,
+    "counts": {
+      "PA_REPORT": 10398,
+      "PA_HOURLY": 8437,
+      "AIRNOW_HOURLY": 42180,
+      "AIRNOW_HOUR_STATUS": 185
+    },
+    "accepted_campaign_sensor_hours": 27,
+    "first_complete_hour_utc": "2026-12-04T21:00:00Z",
+    "first_complete_hour_accepted_sensors": 20,
+    "profile": "output/quality/silver.json"
+  }
+}

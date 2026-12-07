@@ -1,0 +1,382 @@
+{
+  "operation": {
+    "name": "operations/build/final-team-514205/OWZlMzM5ZWUtMWNhZi00YTQ4LWFiMDAtN2I0MDlmZDI5YmI0",
+    "metadata": {
+      "@type": "type.googleapis.com/google.devtools.cloudbuild.v1.BuildOperationMetadata",
+      "build": {
+        "id": "9fe339ee-1caf-4a48-ab00-7b409fd29bb4",
+        "status": "SUCCESS",
+        "source": {
+          "storageSource": {
+            "bucket": "final-team-514205-aq-spark-scratch",
+            "object": "build-source/airnow-collect-a50aef70084e3b9b1664b77fbadf18553a4dc33df9aba0f4ff8f97c08ac29014.tar.gz",
+            "generation": "1796418962801159"
+          }
+        },
+        "createTime": "2026-12-04T21:16:03.065963406Z",
+        "startTime": "2026-12-04T21:16:03.995750608Z",
+        "finishTime": "2026-12-04T21:16:59.911852Z",
+        "results": {
+          "images": [
+            {
+              "name": "us-central1-docker.pkg.dev/final-team-514205/air-quality/airnow-collect:hourly-a50aef70084e",
+              "digest": "sha256:3214f612b060becb6c45a6acd1f3138f34b0723c5e5fc088c1eac5031e2de6ef",
+              "pushTiming": {
+                "startTime": "2026-12-04T21:16:47.313238705Z",
+                "endTime": "2026-12-04T21:17:00.080893060Z"
+              },
+              "artifactRegistryPackage": "projects/final-team-514205/locations/us-central1/repositories/air-quality/packages/airnow-collect/versions/sha256:3214f612b060becb6c45a6acd1f3138f34b0723c5e5fc088c1eac5031e2de6ef"
+            }
+          ],
+          "buildStepImages": [
+            "sha256:99f0e932c7c728e3443ee75c89a23acebf6e4bb8a79062b9fb92d1e5c7e72cf1"
+          ],
+          "buildStepOutputs": [
+            ""
+          ],
+          "resourceUsage": {
+            "totalCpuDuration": "52.930s",
+            "averageCpuUtilization": 0.5019737,
+            "peakCpuUtilization": 0.97039217,
+            "averageMemoryUtilization": 0.087197244,
+            "peakMemoryUtilization": 0.11182755
+          }
+        },
+        "steps": [
+          {
+            "name": "gcr.io/cloud-builders/docker",
+            "args": [
+              "build",
+              "-f",
+              "ingestion/Dockerfile.airnow",
+              "-t",
+              "us-central1-docker.pkg.dev/final-team-514205/air-quality/airnow-collect:hourly-a50aef70084e",
+              "."
+            ],
+            "timing": {
+              "startTime": "2026-12-04T21:16:08.137385645Z",
+              "endTime": "2026-12-04T21:16:47.266168334Z"
+            },
+            "status": "SUCCESS",
+            "pullTiming": {
+              "startTime": "2026-12-04T21:16:08.137385645Z",
+              "endTime": "2026-12-04T21:16:08.145265843Z"
+            }
+          }
+        ],
+        "timeout": "1200s",
+        "images": [
+          "us-central1-docker.pkg.dev/final-team-514205/air-quality/airnow-collect:hourly-a50aef70084e"
+        ],
+        "projectId": "final-team-514205",
+        "sourceProvenance": {
+          "resolvedStorageSource": {
+            "bucket": "final-team-514205-aq-spark-scratch",
+            "object": "build-source/airnow-collect-a50aef70084e3b9b1664b77fbadf18553a4dc33df9aba0f4ff8f97c08ac29014.tar.gz",
+            "generation": "1796418962801159"
+          },
+          "fileHashes": {
+            "gs://final-team-514205-aq-spark-scratch/build-source/airnow-collect-a50aef70084e3b9b1664b77fbadf18553a4dc33df9aba0f4ff8f97c08ac29014.tar.gz#1796418962801159": {
+              "fileHash": [
+                {
+                  "type": "MD5",
+                  "value": "RSWbm5NNp76XfnEwHiYvkQ=="
+                },
+                {
+                  "type": "SHA256",
+                  "value": "pQrvcAhOO5sWZLd/ut8YVTpNwz35q6D0/4+XwIrCkBQ="
+                }
+              ]
+            }
+          }
+        },
+        "options": {
+          "logging": "CLOUD_LOGGING_ONLY",
+          "pool": {},
+          "workerRelease": "legacy"
+        },
+        "logUrl": "https://console.cloud.google.com/cloud-build/builds/9fe339ee-1caf-4a48-ab00-7b409fd29bb4?project=1071566625900",
+        "timing": {
+          "BUILD": {
+            "startTime": "2026-12-04T21:16:07.438975030Z",
+            "endTime": "2026-12-04T21:16:47.312998383Z"
+          },
+          "FETCHSOURCE": {
+            "startTime": "2026-12-04T21:16:06.124717061Z",
+            "endTime": "2026-12-04T21:16:07.438301851Z"
+          },
+          "PUSH": {
+            "startTime": "2026-12-04T21:16:47.313237583Z",
+            "endTime": "2026-12-04T21:17:00.085191651Z"
+          },
+          "STORAGE_SOURCE": {
+            "startTime": "2026-12-04T21:16:06.124717061Z",
+            "endTime": "2026-12-04T21:16:07.438301851Z"
+          }
+        },
+        "artifacts": {
+          "images": [
+            "us-central1-docker.pkg.dev/final-team-514205/air-quality/airnow-collect:hourly-a50aef70084e"
+          ]
+        },
+        "queueTtl": "3600s",
+        "serviceAccount": "projects/final-team-514205/serviceAccounts/aq-build@final-team-514205.iam.gserviceaccount.com",
+        "name": "projects/1071566625900/locations/global/builds/9fe339ee-1caf-4a48-ab00-7b409fd29bb4"
+      }
+    },
+    "done": true,
+    "response": {
+      "@type": "type.googleapis.com/google.devtools.cloudbuild.v1.Build",
+      "id": "9fe339ee-1caf-4a48-ab00-7b409fd29bb4",
+      "status": "SUCCESS",
+      "source": {
+        "storageSource": {
+          "bucket": "final-team-514205-aq-spark-scratch",
+          "object": "build-source/airnow-collect-a50aef70084e3b9b1664b77fbadf18553a4dc33df9aba0f4ff8f97c08ac29014.tar.gz",
+          "generation": "1796418962801159"
+        }
+      },
+      "createTime": "2026-12-04T21:16:03.065963406Z",
+      "startTime": "2026-12-04T21:16:03.995750608Z",
+      "finishTime": "2026-12-04T21:16:59.911852Z",
+      "results": {
+        "images": [
+          {
+            "name": "us-central1-docker.pkg.dev/final-team-514205/air-quality/airnow-collect:hourly-a50aef70084e",
+            "digest": "sha256:3214f612b060becb6c45a6acd1f3138f34b0723c5e5fc088c1eac5031e2de6ef",
+            "pushTiming": {
+              "startTime": "2026-12-04T21:16:47.313238705Z",
+              "endTime": "2026-12-04T21:17:00.080893060Z"
+            },
+            "artifactRegistryPackage": "projects/final-team-514205/locations/us-central1/repositories/air-quality/packages/airnow-collect/versions/sha256:3214f612b060becb6c45a6acd1f3138f34b0723c5e5fc088c1eac5031e2de6ef"
+          }
+        ],
+        "buildStepImages": [
+          "sha256:99f0e932c7c728e3443ee75c89a23acebf6e4bb8a79062b9fb92d1e5c7e72cf1"
+        ],
+        "buildStepOutputs": [
+          ""
+        ],
+        "resourceUsage": {
+          "totalCpuDuration": "52.930s",
+          "averageCpuUtilization": 0.5019737,
+          "peakCpuUtilization": 0.97039217,
+          "averageMemoryUtilization": 0.087197244,
+          "peakMemoryUtilization": 0.11182755
+        }
+      },
+      "steps": [
+        {
+          "name": "gcr.io/cloud-builders/docker",
+          "args": [
+            "build",
+            "-f",
+            "ingestion/Dockerfile.airnow",
+            "-t",
+            "us-central1-docker.pkg.dev/final-team-514205/air-quality/airnow-collect:hourly-a50aef70084e",
+            "."
+          ],
+          "timing": {
+            "startTime": "2026-12-04T21:16:08.137385645Z",
+            "endTime": "2026-12-04T21:16:47.266168334Z"
+          },
+          "status": "SUCCESS",
+          "pullTiming": {
+            "startTime": "2026-12-04T21:16:08.137385645Z",
+            "endTime": "2026-12-04T21:16:08.145265843Z"
+          }
+        }
+      ],
+      "timeout": "1200s",
+      "images": [
+        "us-central1-docker.pkg.dev/final-team-514205/air-quality/airnow-collect:hourly-a50aef70084e"
+      ],
+      "projectId": "final-team-514205",
+      "sourceProvenance": {
+        "resolvedStorageSource": {
+          "bucket": "final-team-514205-aq-spark-scratch",
+          "object": "build-source/airnow-collect-a50aef70084e3b9b1664b77fbadf18553a4dc33df9aba0f4ff8f97c08ac29014.tar.gz",
+          "generation": "1796418962801159"
+        },
+        "fileHashes": {
+          "gs://final-team-514205-aq-spark-scratch/build-source/airnow-collect-a50aef70084e3b9b1664b77fbadf18553a4dc33df9aba0f4ff8f97c08ac29014.tar.gz#1796418962801159": {
+            "fileHash": [
+              {
+                "type": "MD5",
+                "value": "RSWbm5NNp76XfnEwHiYvkQ=="
+              },
+              {
+                "type": "SHA256",
+                "value": "pQrvcAhOO5sWZLd/ut8YVTpNwz35q6D0/4+XwIrCkBQ="
+              }
+            ]
+          }
+        }
+      },
+      "options": {
+        "logging": "CLOUD_LOGGING_ONLY",
+        "pool": {},
+        "workerRelease": "legacy"
+      },
+      "logUrl": "https://console.cloud.google.com/cloud-build/builds/9fe339ee-1caf-4a48-ab00-7b409fd29bb4?project=1071566625900",
+      "timing": {
+        "BUILD": {
+          "startTime": "2026-12-04T21:16:07.438975030Z",
+          "endTime": "2026-12-04T21:16:47.312998383Z"
+        },
+        "FETCHSOURCE": {
+          "startTime": "2026-12-04T21:16:06.124717061Z",
+          "endTime": "2026-12-04T21:16:07.438301851Z"
+        },
+        "PUSH": {
+          "startTime": "2026-12-04T21:16:47.313237583Z",
+          "endTime": "2026-12-04T21:17:00.085191651Z"
+        },
+        "STORAGE_SOURCE": {
+          "startTime": "2026-12-04T21:16:06.124717061Z",
+          "endTime": "2026-12-04T21:16:07.438301851Z"
+        }
+      },
+      "artifacts": {
+        "images": [
+          "us-central1-docker.pkg.dev/final-team-514205/air-quality/airnow-collect:hourly-a50aef70084e"
+        ]
+      },
+      "queueTtl": "3600s",
+      "serviceAccount": "projects/final-team-514205/serviceAccounts/aq-build@final-team-514205.iam.gserviceaccount.com",
+      "name": "projects/1071566625900/locations/global/builds/9fe339ee-1caf-4a48-ab00-7b409fd29bb4"
+    }
+  },
+  "source_files": {
+    "ingestion/Dockerfile.airnow": "cb439613950813b1b78ee939cdc832df4fd748a5c4935f2875661c54eea8e811",
+    "ingestion/Dockerfile.airnow.dockerignore": "ed904f7197ad0f862767cee340d77dc10f7c8e8bd998f0a578d7ee8c6bb75a49",
+    "ingestion/cloudbuild-airnow.yaml": "c683597335f32765147e81d1774f5fd7ae1682f0030b41ada90e558250652c9a",
+    "ingestion/requirements-airnow.txt": "b775c01c81e57174c92911428833fafb09c7fda56d3314d4c27192a3c1649407",
+    "ingestion/db.py": "ab831b1f8796f16fb93af587edaeb7a71990bd4c82261180e4667a082b644f46",
+    "ingestion/airnow_collect.py": "e81b6e766081dfbfa7b00e467d14d06af898f7d5445a021f85914937939726b6",
+    "config/settings.yaml": "53fa75ba24e81fa658b10e124b7203e25ef038b5c3238323de9369be7c2a33ae"
+  },
+  "image_tag": "us-central1-docker.pkg.dev/final-team-514205/air-quality/airnow-collect:hourly-a50aef70084e",
+  "build": {
+    "@type": "type.googleapis.com/google.devtools.cloudbuild.v1.Build",
+    "id": "9fe339ee-1caf-4a48-ab00-7b409fd29bb4",
+    "status": "SUCCESS",
+    "source": {
+      "storageSource": {
+        "bucket": "final-team-514205-aq-spark-scratch",
+        "object": "build-source/airnow-collect-a50aef70084e3b9b1664b77fbadf18553a4dc33df9aba0f4ff8f97c08ac29014.tar.gz",
+        "generation": "1796418962801159"
+      }
+    },
+    "createTime": "2026-12-04T21:16:03.065963406Z",
+    "startTime": "2026-12-04T21:16:03.995750608Z",
+    "finishTime": "2026-12-04T21:16:59.911852Z",
+    "results": {
+      "images": [
+        {
+          "name": "us-central1-docker.pkg.dev/final-team-514205/air-quality/airnow-collect:hourly-a50aef70084e",
+          "digest": "sha256:3214f612b060becb6c45a6acd1f3138f34b0723c5e5fc088c1eac5031e2de6ef",
+          "pushTiming": {
+            "startTime": "2026-12-04T21:16:47.313238705Z",
+            "endTime": "2026-12-04T21:17:00.080893060Z"
+          },
+          "artifactRegistryPackage": "projects/final-team-514205/locations/us-central1/repositories/air-quality/packages/airnow-collect/versions/sha256:3214f612b060becb6c45a6acd1f3138f34b0723c5e5fc088c1eac5031e2de6ef"
+        }
+      ],
+      "buildStepImages": [
+        "sha256:99f0e932c7c728e3443ee75c89a23acebf6e4bb8a79062b9fb92d1e5c7e72cf1"
+      ],
+      "buildStepOutputs": [
+        ""
+      ],
+      "resourceUsage": {
+        "totalCpuDuration": "52.930s",
+        "averageCpuUtilization": 0.5019737,
+        "peakCpuUtilization": 0.97039217,
+        "averageMemoryUtilization": 0.087197244,
+        "peakMemoryUtilization": 0.11182755
+      }
+    },
+    "steps": [
+      {
+        "name": "gcr.io/cloud-builders/docker",
+        "args": [
+          "build",
+          "-f",
+          "ingestion/Dockerfile.airnow",
+          "-t",
+          "us-central1-docker.pkg.dev/final-team-514205/air-quality/airnow-collect:hourly-a50aef70084e",
+          "."
+        ],
+        "timing": {
+          "startTime": "2026-12-04T21:16:08.137385645Z",
+          "endTime": "2026-12-04T21:16:47.266168334Z"
+        },
+        "status": "SUCCESS",
+        "pullTiming": {
+          "startTime": "2026-12-04T21:16:08.137385645Z",
+          "endTime": "2026-12-04T21:16:08.145265843Z"
+        }
+      }
+    ],
+    "timeout": "1200s",
+    "images": [
+      "us-central1-docker.pkg.dev/final-team-514205/air-quality/airnow-collect:hourly-a50aef70084e"
+    ],
+    "projectId": "final-team-514205",
+    "sourceProvenance": {
+      "resolvedStorageSource": {
+        "bucket": "final-team-514205-aq-spark-scratch",
+        "object": "build-source/airnow-collect-a50aef70084e3b9b1664b77fbadf18553a4dc33df9aba0f4ff8f97c08ac29014.tar.gz",
+        "generation": "1796418962801159"
+      },
+      "fileHashes": {
+        "gs://final-team-514205-aq-spark-scratch/build-source/airnow-collect-a50aef70084e3b9b1664b77fbadf18553a4dc33df9aba0f4ff8f97c08ac29014.tar.gz#1796418962801159": {
+          "fileHash": [
+            {
+              "type": "MD5",
+              "value": "RSWbm5NNp76XfnEwHiYvkQ=="
+            },
+            {
+              "type": "SHA256",
+              "value": "pQrvcAhOO5sWZLd/ut8YVTpNwz35q6D0/4+XwIrCkBQ="
+            }
+          ]
+        }
+      }
+    },
+    "options": {
+      "logging": "CLOUD_LOGGING_ONLY",
+      "pool": {},
+      "workerRelease": "legacy"
+    },
+    "logUrl": "https://console.cloud.google.com/cloud-build/builds/9fe339ee-1caf-4a48-ab00-7b409fd29bb4?project=1071566625900",
+    "timing": {
+      "BUILD": {
+        "startTime": "2026-12-04T21:16:07.438975030Z",
+        "endTime": "2026-12-04T21:16:47.312998383Z"
+      },
+      "FETCHSOURCE": {
+        "startTime": "2026-12-04T21:16:06.124717061Z",
+        "endTime": "2026-12-04T21:16:07.438301851Z"
+      },
+      "PUSH": {
+        "startTime": "2026-12-04T21:16:47.313237583Z",
+        "endTime": "2026-12-04T21:17:00.085191651Z"
+      },
+      "STORAGE_SOURCE": {
+        "startTime": "2026-12-04T21:16:06.124717061Z",
+        "endTime": "2026-12-04T21:16:07.438301851Z"
+      }
+    },
+    "artifacts": {
+      "images": [
+        "us-central1-docker.pkg.dev/final-team-514205/air-quality/airnow-collect:hourly-a50aef70084e"
+      ]
+    },
+    "queueTtl": "3600s",
+    "serviceAccount": "projects/final-team-514205/serviceAccounts/aq-build@final-team-514205.iam.gserviceaccount.com",
+    "name": "projects/1071566625900/locations/global/builds/9fe339ee-1caf-4a48-ab00-7b409fd29bb4"
+  },
+  "pinned_image": "us-central1-docker.pkg.dev/final-team-514205/air-quality/airnow-collect@sha256:3214f612b060becb6c45a6acd1f3138f34b0723c5e5fc088c1eac5031e2de6ef"
+}

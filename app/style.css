@@ -1,0 +1,74 @@
+:root { --field-ink: #1c2c26; --field-mint: #176e55; --field-muted: #4d6158; }
+[data-testid="stAppViewContainer"], [data-testid="stApp"] { background: #f5f7f3; }
+[data-testid="stHeader"] { background: transparent; pointer-events: none; }
+[data-testid="stToolbar"] { visibility: hidden; }
+.block-container { max-width: 1280px; padding: 1.55rem 2.7rem 3rem; }
+.field-hero {
+  padding: 1.40rem 2.05rem 1.45rem; border-radius: 22px; color: #f6faf4;
+  background:
+    radial-gradient(ellipse at 100% 5%, #3b6d56 0%, transparent 49%),
+    radial-gradient(ellipse at 76% 100%, #254738 0%, transparent 46%), #102b22;
+  position: relative; overflow: hidden; margin-bottom: .5rem;
+}
+.field-hero::after {
+  content: ""; position: absolute; pointer-events: none;
+  inset: 0; opacity: .17;
+  background-image: repeating-radial-gradient(ellipse at 98% 100%,
+    transparent 0 18px, #bde9cf 19px 20px, transparent 21px 40px);
+  mask-image: linear-gradient(90deg, transparent 40%, #000 100%);
+}
+.field-hero .field-kicker { position: relative; z-index: 1; color: #c5ebd2; }
+.field-hero h1 {
+  margin: .2rem 0 .4rem; padding: 0; color: #f7faf2; position: relative; z-index: 1;
+  font-size: clamp(2.12rem, 5vw, 3.35rem); font-weight: 720; letter-spacing: -.055em;
+}
+.field-hero p { max-width: 43rem; color: #e4efe6; margin: 0; position: relative; z-index: 1; }
+.field-kicker {
+  display: flex; align-items: center; gap: .5rem; text-transform: uppercase;
+  font-size: .74rem; font-weight: 730; letter-spacing: .115em; color: var(--field-mint);
+}
+.field-dot { width: .58rem; height: .58rem; background: #7cd3a3; border-radius: 50%; display: inline-block; }
+[data-testid="stRadioGroup"] { gap: .35rem; flex-wrap: wrap; }
+[data-testid="stRadioOption"] {
+  border-radius: 10px; padding: .32rem .65rem; margin-right: .12rem;
+  border: 1px solid #d6e1d6; background: #fff;
+}
+[data-testid="stRadioOption"][data-selected="true"] {
+  background: #e6f2e9; border-color: #8ab5a0;
+}
+[data-testid="stRadioOption"]:focus-within { outline: 2px solid #176e55; outline-offset: 2px; }
+.field-section { margin: 0; }
+.field-section h2 {
+  color: var(--field-ink); font-size: 1.8rem; padding: .15rem 0;
+  letter-spacing: -.037em;
+}
+.field-section p { color: var(--field-muted); font-size: .98rem; margin: 0; }
+.field-section h2, .field-section p { line-height: 1.28; }
+.field-card {
+  min-height: 108px; padding: .78rem 1.0rem; background: #fff;
+  border: 1px solid #dce6dd; border-radius: 16px;
+}
+.field-card .label { color: #4c6355; font-size: .82rem; font-weight: 660; }
+.field-card .value {
+  color: #103b2f; font-weight: 720; font-size: 1.86rem; letter-spacing: -.05em;
+  line-height: 1.3; margin-top: .2rem;
+}
+.field-card .detail { color: #476052; font-size: .82rem; line-height: 1.3; }
+.visit-choice {
+  background: #e8f2e9; border: 1px solid #cedfd1; border-radius: 14px;
+  padding: .95rem 1.05rem; margin: .2rem 0;
+}
+.visit-choice h3 { color: #103b2f; font-size: 1.34rem; line-height: 1.26; padding: 0 0 .42rem; }
+.visit-choice p { color: #334d40; font-size: .92rem; line-height: 1.45; margin: 0; }
+[data-testid="stTabs"] [role="tablist"] { border-bottom: 1px solid #dce6dd; }
+[data-testid="stDataFrame"] { border-radius: 12px; }
+[data-testid="stCaptionContainer"] p { color: #52665b; }
+@media (max-width: 760px) {
+  .block-container { padding: 1.6rem 1.15rem 2rem; }
+  .field-hero { padding: 1.45rem; border-radius: 18px; }
+  .field-section h2 { font-size: 1.55rem; }
+}
+@media (max-width: 440px) {
+  .block-container { padding-left: .85rem; padding-right: .85rem; }
+  [data-testid="stRadioOption"] { padding: .23rem .44rem; }
+}

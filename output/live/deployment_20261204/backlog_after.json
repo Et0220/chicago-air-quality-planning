@@ -1,0 +1,14 @@
+{
+  "checked_at_utc": "2026-12-04T21:52:04.992044+00:00",
+  "discovered_snapshots": 4332,
+  "published_snapshots": 212,
+  "pending_snapshots": 4120,
+  "pending_by_source": {
+    "airnow": 4115,
+    "purpleair": 5
+  },
+  "pending_raw_bytes": 4098096053,
+  "oldest_pending_retrieved_at_utc": "2026-11-09T13:42:57.931413+00:00",
+  "latest_pending_retrieved_at_utc": "2026-12-04T21:49:58.395000+00:00",
+  "note": "Point-in-time discovery while collectors continue; old archives are not fully processed."
+}

@@ -1,0 +1,17 @@
+{
+  "pytest_passed": 176,
+  "pytest_skipped": 4,
+  "terraform_mock_tests_passed": 23,
+  "ruff": "passed",
+  "image_python_315_smoke": "passed",
+  "epa_scd2": {
+    "status": "passed",
+    "versions": 4,
+    "replay": "unchanged",
+    "point_in_time": "passed",
+    "unknown_history": "passed",
+    "rollback": "passed",
+    "dst": "passed"
+  },
+  "pytest_seconds": 22.98
+}

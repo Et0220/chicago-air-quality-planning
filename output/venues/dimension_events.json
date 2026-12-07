@@ -1,0 +1,672 @@
+[
+  {
+    "attributes": {
+      "activity_point": "Southfield",
+      "coverage": {
+        "airnow": {
+          "assigned_id": "170310057",
+          "distance_km": 7.860661184639534,
+          "latitude": 41.9136,
+          "longitude": -87.7239,
+          "status": "exploratory"
+        },
+        "epa": {
+          "assigned_id": "17-031-0057-88101-03",
+          "distance_km": 7.760175980845017,
+          "latitude": 41.91274,
+          "longitude": -87.72267,
+          "status": "exploratory"
+        },
+        "purpleair": {
+          "assigned_id": "87741",
+          "distance_km": 4.728876493091128,
+          "latitude": 41.90011,
+          "longitude": -87.68288,
+          "status": "primary"
+        }
+      },
+      "cpd_gisobjid": "3040",
+      "cpd_park_no": "100",
+      "distance_km": 7.760175980845017,
+      "latitude": 41.91407312,
+      "longitude": -87.62890447,
+      "monitor_key": "17-031-0057-88101-03",
+      "policy": {
+        "elevated_pm25_ug_m3": 35,
+        "historical_parameter_code": "88101",
+        "live_lookback_hours": 72,
+        "maximum_distance_km": 10,
+        "minimum_hours_per_window": 2,
+        "minimum_paired_dates": 30,
+        "primary_distance_km": 5,
+        "timezone": "America/Chicago",
+        "windows": {
+          "afternoon": [
+            16,
+            19
+          ],
+          "morning": [
+            6,
+            9
+          ]
+        }
+      },
+      "region": "North",
+      "source_facility": "FOOTBALL/SOCCER COMBO FLD",
+      "source_sha256": "f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b",
+      "source_uri": "https://data.cityofchicago.org/d/eix4-gf83",
+      "venue_key": "lincoln_park",
+      "venue_name": "Lincoln Park"
+    },
+    "effective_at_utc": "2026-12-05T22:50:31.906000+00:00",
+    "effective_basis": "S18 planning assignment observed at frozen coverage snapshot; no retrospective venue validity",
+    "kind": "venue",
+    "natural_key": "lincoln_park",
+    "row_hash": "daaf8238af179bf2b87d0976151da3cc18032666bd272a920ba3f58323793914",
+    "source_generation": "f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b",
+    "source_uri": "https://data.cityofchicago.org/d/eix4-gf83"
+  },
+  {
+    "attributes": {
+      "activity_point": "East football/soccer field",
+      "coverage": {
+        "airnow": {
+          "assigned_id": "840170310052",
+          "distance_km": 1.7097852136143772,
+          "latitude": 41.96548,
+          "longitude": -87.74992,
+          "status": "primary"
+        },
+        "epa": {
+          "assigned_id": "17-031-0052-88101-03",
+          "distance_km": 1.7099263932912192,
+          "latitude": 41.96549,
+          "longitude": -87.74993,
+          "status": "primary"
+        },
+        "purpleair": {
+          "assigned_id": "192837",
+          "distance_km": 4.457436706447368,
+          "latitude": 41.93369,
+          "longitude": -87.71961,
+          "status": "primary"
+        }
+      },
+      "cpd_gisobjid": "3696",
+      "cpd_park_no": "147",
+      "distance_km": 1.7099263932912192,
+      "latitude": 41.95509926,
+      "longitude": -87.76517469,
+      "monitor_key": "17-031-0052-88101-03",
+      "policy": {
+        "elevated_pm25_ug_m3": 35,
+        "historical_parameter_code": "88101",
+        "live_lookback_hours": 72,
+        "maximum_distance_km": 10,
+        "minimum_hours_per_window": 2,
+        "minimum_paired_dates": 30,
+        "primary_distance_km": 5,
+        "timezone": "America/Chicago",
+        "windows": {
+          "afternoon": [
+            16,
+            19
+          ],
+          "morning": [
+            6,
+            9
+          ]
+        }
+      },
+      "region": "Northwest",
+      "source_facility": "FOOTBALL/SOCCER COMBO FLD",
+      "source_sha256": "f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b",
+      "source_uri": "https://data.cityofchicago.org/d/eix4-gf83",
+      "venue_key": "portage_park",
+      "venue_name": "Portage Park"
+    },
+    "effective_at_utc": "2026-12-05T22:50:31.906000+00:00",
+    "effective_basis": "S18 planning assignment observed at frozen coverage snapshot; no retrospective venue validity",
+    "kind": "venue",
+    "natural_key": "portage_park",
+    "row_hash": "76e728bd314aa2fcb3a4bd6a409af26497b4ac8cd3d752008f46f134b0449e56",
+    "source_generation": "f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b",
+    "source_uri": "https://data.cityofchicago.org/d/eix4-gf83"
+  },
+  {
+    "attributes": {
+      "activity_point": "Artificial turf field",
+      "coverage": {
+        "airnow": {
+          "assigned_id": "170310057",
+          "distance_km": 2.2276268047534393,
+          "latitude": 41.9136,
+          "longitude": -87.7239,
+          "status": "primary"
+        },
+        "epa": {
+          "assigned_id": "17-031-0057-88101-03",
+          "distance_km": 2.0883196736518146,
+          "latitude": 41.91274,
+          "longitude": -87.72267,
+          "status": "primary"
+        },
+        "purpleair": {
+          "assigned_id": "87741",
+          "distance_km": 1.6734373220894592,
+          "latitude": 41.90011,
+          "longitude": -87.68288,
+          "status": "primary"
+        }
+      },
+      "cpd_gisobjid": "2669",
+      "cpd_park_no": "219",
+      "distance_km": 2.0883196736518146,
+      "latitude": 41.90090963,
+      "longitude": -87.70307104,
+      "monitor_key": "17-031-0057-88101-03",
+      "policy": {
+        "elevated_pm25_ug_m3": 35,
+        "historical_parameter_code": "88101",
+        "live_lookback_hours": 72,
+        "maximum_distance_km": 10,
+        "minimum_hours_per_window": 2,
+        "minimum_paired_dates": 30,
+        "primary_distance_km": 5,
+        "timezone": "America/Chicago",
+        "windows": {
+          "afternoon": [
+            16,
+            19
+          ],
+          "morning": [
+            6,
+            9
+          ]
+        }
+      },
+      "region": "West",
+      "source_facility": "ARTIFICIAL TURF REG",
+      "source_sha256": "f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b",
+      "source_uri": "https://data.cityofchicago.org/d/eix4-gf83",
+      "venue_key": "humboldt_park",
+      "venue_name": "Humboldt Park"
+    },
+    "effective_at_utc": "2026-12-05T22:50:31.906000+00:00",
+    "effective_basis": "S18 planning assignment observed at frozen coverage snapshot; no retrospective venue validity",
+    "kind": "venue",
+    "natural_key": "humboldt_park",
+    "row_hash": "85d1a039f6b3fa295dbcb8bd24775fa04739d4ba8611aa3785d38eb770a855e7",
+    "source_generation": "f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b",
+    "source_uri": "https://data.cityofchicago.org/d/eix4-gf83"
+  },
+  {
+    "attributes": {
+      "activity_point": "Northwest football/soccer field",
+      "coverage": {
+        "airnow": {
+          "assigned_id": "170316005",
+          "distance_km": 2.889959736869284,
+          "latitude": 41.864329,
+          "longitude": -87.748826,
+          "status": "primary"
+        },
+        "epa": {
+          "assigned_id": "17-031-6005-88101-03",
+          "distance_km": 2.889339129337174,
+          "latitude": 41.86443,
+          "longitude": -87.7489,
+          "status": "primary"
+        },
+        "purpleair": {
+          "assigned_id": "87741",
+          "distance_km": 3.8815377973702527,
+          "latitude": 41.90011,
+          "longitude": -87.68288,
+          "status": "primary"
+        }
+      },
+      "cpd_gisobjid": "2317",
+      "cpd_park_no": "204",
+      "distance_km": 2.889339129337174,
+      "latitude": 41.87791487,
+      "longitude": -87.71907187,
+      "monitor_key": "17-031-6005-88101-03",
+      "policy": {
+        "elevated_pm25_ug_m3": 35,
+        "historical_parameter_code": "88101",
+        "live_lookback_hours": 72,
+        "maximum_distance_km": 10,
+        "minimum_hours_per_window": 2,
+        "minimum_paired_dates": 30,
+        "primary_distance_km": 5,
+        "timezone": "America/Chicago",
+        "windows": {
+          "afternoon": [
+            16,
+            19
+          ],
+          "morning": [
+            6,
+            9
+          ]
+        }
+      },
+      "region": "West",
+      "source_facility": "FOOTBALL/SOCCER COMBO FLD",
+      "source_sha256": "f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b",
+      "source_uri": "https://data.cityofchicago.org/d/eix4-gf83",
+      "venue_key": "garfield_park",
+      "venue_name": "Garfield Park"
+    },
+    "effective_at_utc": "2026-12-05T22:50:31.906000+00:00",
+    "effective_basis": "S18 planning assignment observed at frozen coverage snapshot; no retrospective venue validity",
+    "kind": "venue",
+    "natural_key": "garfield_park",
+    "row_hash": "d15047c02110c687dfb558f597da2325a8ef7d3923c18bab41707b6a2ae53d46",
+    "source_generation": "f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b",
+    "source_uri": "https://data.cityofchicago.org/d/eix4-gf83"
+  },
+  {
+    "attributes": {
+      "activity_point": "West football/soccer field",
+      "coverage": {
+        "airnow": {
+          "assigned_id": "170316005",
+          "distance_km": 4.1712595123962695,
+          "latitude": 41.864329,
+          "longitude": -87.748826,
+          "status": "primary"
+        },
+        "epa": {
+          "assigned_id": "17-031-6005-88101-03",
+          "distance_km": 4.179215113765325,
+          "latitude": 41.86443,
+          "longitude": -87.7489,
+          "status": "primary"
+        },
+        "purpleair": {
+          "assigned_id": "280642",
+          "distance_km": 1.2805293103374455,
+          "latitude": 41.84722,
+          "longitude": -87.6936,
+          "status": "primary"
+        }
+      },
+      "cpd_gisobjid": "2064",
+      "cpd_park_no": "218",
+      "distance_km": 4.179215113765325,
+      "latitude": 41.85795727,
+      "longitude": -87.69918896,
+      "monitor_key": "17-031-6005-88101-03",
+      "policy": {
+        "elevated_pm25_ug_m3": 35,
+        "historical_parameter_code": "88101",
+        "live_lookback_hours": 72,
+        "maximum_distance_km": 10,
+        "minimum_hours_per_window": 2,
+        "minimum_paired_dates": 30,
+        "primary_distance_km": 5,
+        "timezone": "America/Chicago",
+        "windows": {
+          "afternoon": [
+            16,
+            19
+          ],
+          "morning": [
+            6,
+            9
+          ]
+        }
+      },
+      "region": "West",
+      "source_facility": "FOOTBALL/SOCCER COMBO FLD",
+      "source_sha256": "f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b",
+      "source_uri": "https://data.cityofchicago.org/d/eix4-gf83",
+      "venue_key": "douglass_park",
+      "venue_name": "Douglass Park"
+    },
+    "effective_at_utc": "2026-12-05T22:50:31.906000+00:00",
+    "effective_basis": "S18 planning assignment observed at frozen coverage snapshot; no retrospective venue validity",
+    "kind": "venue",
+    "natural_key": "douglass_park",
+    "row_hash": "b874d56742909ba74e9f2a432d438a4d75222abbce4488285a0a7a7d3a2c8e7a",
+    "source_generation": "f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b",
+    "source_uri": "https://data.cityofchicago.org/d/eix4-gf83"
+  },
+  {
+    "attributes": {
+      "activity_point": "Central plaza",
+      "coverage": {
+        "airnow": {
+          "assigned_id": "170310057",
+          "distance_km": 9.590137585597526,
+          "latitude": 41.9136,
+          "longitude": -87.7239,
+          "status": "exploratory"
+        },
+        "epa": {
+          "assigned_id": "17-031-0057-88101-03",
+          "distance_km": 9.456862719362242,
+          "latitude": 41.91274,
+          "longitude": -87.72267,
+          "status": "exploratory"
+        },
+        "purpleair": {
+          "assigned_id": "87741",
+          "distance_km": 5.883057018492585,
+          "latitude": 41.90011,
+          "longitude": -87.68288,
+          "status": "exploratory"
+        }
+      },
+      "cpd_gisobjid": "6760",
+      "cpd_park_no": "24",
+      "distance_km": 9.456862719362242,
+      "latitude": 41.8758069054,
+      "longitude": -87.6197524975,
+      "monitor_key": "17-031-0057-88101-03",
+      "policy": {
+        "elevated_pm25_ug_m3": 35,
+        "historical_parameter_code": "88101",
+        "live_lookback_hours": 72,
+        "maximum_distance_km": 10,
+        "minimum_hours_per_window": 2,
+        "minimum_paired_dates": 30,
+        "primary_distance_km": 5,
+        "timezone": "America/Chicago",
+        "windows": {
+          "afternoon": [
+            16,
+            19
+          ],
+          "morning": [
+            6,
+            9
+          ]
+        }
+      },
+      "region": "Downtown",
+      "source_facility": "PLAZA",
+      "source_sha256": "f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b",
+      "source_uri": "https://data.cityofchicago.org/d/eix4-gf83",
+      "venue_key": "grant_park",
+      "venue_name": "Grant Park"
+    },
+    "effective_at_utc": "2026-12-05T22:50:31.906000+00:00",
+    "effective_basis": "S18 planning assignment observed at frozen coverage snapshot; no retrospective venue validity",
+    "kind": "venue",
+    "natural_key": "grant_park",
+    "row_hash": "3868ac9be22bed604fee9a9a9b47372186350c47e01efd0aaffdf94743315023",
+    "source_generation": "f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b",
+    "source_uri": "https://data.cityofchicago.org/d/eix4-gf83"
+  },
+  {
+    "attributes": {
+      "activity_point": "Boathouse riverfront anchor",
+      "coverage": {
+        "airnow": {
+          "assigned_id": "170316005",
+          "distance_km": 9.489369923023274,
+          "latitude": 41.864329,
+          "longitude": -87.748826,
+          "status": "exploratory"
+        },
+        "epa": {
+          "assigned_id": "17-031-0057-88101-03",
+          "distance_km": 9.488880936657663,
+          "latitude": 41.91274,
+          "longitude": -87.72267,
+          "status": "exploratory"
+        },
+        "purpleair": {
+          "assigned_id": "280642",
+          "distance_km": 5.0413051382017535,
+          "latitude": 41.84722,
+          "longitude": -87.6936,
+          "status": "exploratory"
+        }
+      },
+      "cpd_gisobjid": "5791",
+      "cpd_park_no": "481",
+      "distance_km": 9.488880936657663,
+      "latitude": 41.8581774,
+      "longitude": -87.63453751,
+      "monitor_key": "17-031-0057-88101-03",
+      "policy": {
+        "elevated_pm25_ug_m3": 35,
+        "historical_parameter_code": "88101",
+        "live_lookback_hours": 72,
+        "maximum_distance_km": 10,
+        "minimum_hours_per_window": 2,
+        "minimum_paired_dates": 30,
+        "primary_distance_km": 5,
+        "timezone": "America/Chicago",
+        "windows": {
+          "afternoon": [
+            16,
+            19
+          ],
+          "morning": [
+            6,
+            9
+          ]
+        }
+      },
+      "region": "Near South",
+      "source_facility": "BOAT LAUNCH NON-MOTORIZED",
+      "source_sha256": "f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b",
+      "source_uri": "https://data.cityofchicago.org/d/eix4-gf83",
+      "venue_key": "ping_tom_park",
+      "venue_name": "Ping Tom Memorial Park"
+    },
+    "effective_at_utc": "2026-12-05T22:50:31.906000+00:00",
+    "effective_basis": "S18 planning assignment observed at frozen coverage snapshot; no retrospective venue validity",
+    "kind": "venue",
+    "natural_key": "ping_tom_park",
+    "row_hash": "ca1eae4351e922d10a5eced4300d9c78b78ee21cb90c4bac2578d30b4a255470",
+    "source_generation": "f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b",
+    "source_uri": "https://data.cityofchicago.org/d/eix4-gf83"
+  },
+  {
+    "attributes": {
+      "activity_point": "Central football/soccer field",
+      "coverage": {
+        "airnow": {
+          "assigned_id": "170310076",
+          "distance_km": 9.793561110949783,
+          "latitude": 41.7547,
+          "longitude": -87.7136,
+          "status": "exploratory"
+        },
+        "epa": {
+          "assigned_id": "17-031-0076-88101-03",
+          "distance_km": 9.971182298510836,
+          "latitude": 41.7514,
+          "longitude": -87.71349,
+          "status": "exploratory"
+        },
+        "purpleair": {
+          "assigned_id": "244039",
+          "distance_km": 5.292018089478896,
+          "latitude": 41.79569,
+          "longitude": -87.67447,
+          "status": "exploratory"
+        }
+      },
+      "cpd_gisobjid": "4326",
+      "cpd_park_no": "21",
+      "distance_km": 9.971182298510836,
+      "latitude": 41.79793077,
+      "longitude": -87.61070262,
+      "monitor_key": "17-031-0076-88101-03",
+      "policy": {
+        "elevated_pm25_ug_m3": 35,
+        "historical_parameter_code": "88101",
+        "live_lookback_hours": 72,
+        "maximum_distance_km": 10,
+        "minimum_hours_per_window": 2,
+        "minimum_paired_dates": 30,
+        "primary_distance_km": 5,
+        "timezone": "America/Chicago",
+        "windows": {
+          "afternoon": [
+            16,
+            19
+          ],
+          "morning": [
+            6,
+            9
+          ]
+        }
+      },
+      "region": "South",
+      "source_facility": "FOOTBALL/SOCCER COMBO FLD",
+      "source_sha256": "f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b",
+      "source_uri": "https://data.cityofchicago.org/d/eix4-gf83",
+      "venue_key": "washington_park",
+      "venue_name": "Washington Park"
+    },
+    "effective_at_utc": "2026-12-05T22:50:31.906000+00:00",
+    "effective_basis": "S18 planning assignment observed at frozen coverage snapshot; no retrospective venue validity",
+    "kind": "venue",
+    "natural_key": "washington_park",
+    "row_hash": "cc935a554b75d341da4db578d0d48e1cfaf9ea940033aa2e4afb297e249eeb44",
+    "source_generation": "f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b",
+    "source_uri": "https://data.cityofchicago.org/d/eix4-gf83"
+  },
+  {
+    "attributes": {
+      "activity_point": "Southwest football/soccer field",
+      "coverage": {
+        "airnow": {
+          "assigned_id": null,
+          "distance_km": 10.788599839629496,
+          "latitude": 41.6878,
+          "longitude": -87.5389,
+          "status": "coverage_gap_distance"
+        },
+        "epa": {
+          "assigned_id": null,
+          "distance_km": 10.842906888261856,
+          "latitude": 41.68717,
+          "longitude": -87.53932,
+          "status": "coverage_gap_distance"
+        },
+        "purpleair": {
+          "assigned_id": "175455",
+          "distance_km": 7.196770240446128,
+          "latitude": 41.71845,
+          "longitude": -87.55261,
+          "status": "exploratory"
+        }
+      },
+      "cpd_gisobjid": "2747",
+      "cpd_park_no": "19",
+      "distance_km": null,
+      "latitude": 41.77911604,
+      "longitude": -87.58283704,
+      "monitor_key": null,
+      "policy": {
+        "elevated_pm25_ug_m3": 35,
+        "historical_parameter_code": "88101",
+        "live_lookback_hours": 72,
+        "maximum_distance_km": 10,
+        "minimum_hours_per_window": 2,
+        "minimum_paired_dates": 30,
+        "primary_distance_km": 5,
+        "timezone": "America/Chicago",
+        "windows": {
+          "afternoon": [
+            16,
+            19
+          ],
+          "morning": [
+            6,
+            9
+          ]
+        }
+      },
+      "region": "South",
+      "source_facility": "FOOTBALL/SOCCER COMBO FLD",
+      "source_sha256": "f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b",
+      "source_uri": "https://data.cityofchicago.org/d/eix4-gf83",
+      "venue_key": "jackson_park",
+      "venue_name": "Jackson Park"
+    },
+    "effective_at_utc": "2026-12-05T22:50:31.906000+00:00",
+    "effective_basis": "S18 planning assignment observed at frozen coverage snapshot; no retrospective venue validity",
+    "kind": "venue",
+    "natural_key": "jackson_park",
+    "row_hash": "c4f87d3575b6b79b4b78fd6636fa06984870787cda0c50f4ad9fbf7bcbd124df",
+    "source_generation": "f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b",
+    "source_uri": "https://data.cityofchicago.org/d/eix4-gf83"
+  },
+  {
+    "attributes": {
+      "activity_point": "Fitness course",
+      "coverage": {
+        "airnow": {
+          "assigned_id": "170310076",
+          "distance_km": 2.0985159377971776,
+          "latitude": 41.7547,
+          "longitude": -87.7136,
+          "status": "primary"
+        },
+        "epa": {
+          "assigned_id": "17-031-0076-88101-03",
+          "distance_km": 2.4174980384245246,
+          "latitude": 41.7514,
+          "longitude": -87.71349,
+          "status": "primary"
+        },
+        "purpleair": {
+          "assigned_id": "244039",
+          "distance_km": 3.5082573157439465,
+          "latitude": 41.79569,
+          "longitude": -87.67447,
+          "status": "primary"
+        }
+      },
+      "cpd_gisobjid": "5735",
+      "cpd_park_no": "10",
+      "distance_km": 2.4174980384245246,
+      "latitude": 41.77093983,
+      "longitude": -87.70071062,
+      "monitor_key": "17-031-0076-88101-03",
+      "policy": {
+        "elevated_pm25_ug_m3": 35,
+        "historical_parameter_code": "88101",
+        "live_lookback_hours": 72,
+        "maximum_distance_km": 10,
+        "minimum_hours_per_window": 2,
+        "minimum_paired_dates": 30,
+        "primary_distance_km": 5,
+        "timezone": "America/Chicago",
+        "windows": {
+          "afternoon": [
+            16,
+            19
+          ],
+          "morning": [
+            6,
+            9
+          ]
+        }
+      },
+      "region": "Southwest",
+      "source_facility": "FITNESS COURSE",
+      "source_sha256": "f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b",
+      "source_uri": "https://data.cityofchicago.org/d/eix4-gf83",
+      "venue_key": "marquette_park",
+      "venue_name": "Marquette Park"
+    },
+    "effective_at_utc": "2026-12-05T22:50:31.906000+00:00",
+    "effective_basis": "S18 planning assignment observed at frozen coverage snapshot; no retrospective venue validity",
+    "kind": "venue",
+    "natural_key": "marquette_park",
+    "row_hash": "ffd6fdbb49f1829b2bc9de2d48ce5a7a6588aadd90d3626d777df1d832d69100",
+    "source_generation": "f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b",
+    "source_uri": "https://data.cityofchicago.org/d/eix4-gf83"
+  }
+]

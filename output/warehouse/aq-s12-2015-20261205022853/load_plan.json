@@ -1,0 +1,613 @@
+{
+  "batch": "aq-s12-2015-20261205022853",
+  "checked_at_utc": "2026-12-05T02:44:55.190301+00:00",
+  "commit_generation": "1796438683337783",
+  "commit_sha256": "10049a500a78b64aa287a96373a3c6d77d190d377d8f8d90abd1c9f290938fbb",
+  "commit_uri": "gs://final-team-514205-air-quality/curated/epa_hourly/_commits/2015.json",
+  "expected_rows": {
+    "42101": 2450576,
+    "42401": 3722618,
+    "42602": 3549185,
+    "44201": 9002938,
+    "81102": 2769858,
+    "88101": 3061202,
+    "88502": 3585368
+  },
+  "files": [
+    {
+      "bytes": 26709303,
+      "generation": "1796438658670478",
+      "md5": "bccjvOjtXh241PVRopITjg==",
+      "pollutant": "42101",
+      "relative_path": "year=2015/pollutant=42101/aq-s12-2015-20261205022853-part-00000-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=42101/aq-s12-2015-20261205022853-part-00000-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 23704331,
+      "generation": "1796438659049543",
+      "md5": "U23FBCcz/tMVyviSs8Ib6w==",
+      "pollutant": "42101",
+      "relative_path": "year=2015/pollutant=42101/aq-s12-2015-20261205022853-part-00009-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=42101/aq-s12-2015-20261205022853-part-00009-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 20309225,
+      "generation": "1796438659435920",
+      "md5": "W9jYJDAdZHhJcJCxTBz0Cw==",
+      "pollutant": "42101",
+      "relative_path": "year=2015/pollutant=42101/aq-s12-2015-20261205022853-part-00011-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=42101/aq-s12-2015-20261205022853-part-00011-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 21081808,
+      "generation": "1796438659782944",
+      "md5": "BA5gPph4ItMHUZUMatJayA==",
+      "pollutant": "42101",
+      "relative_path": "year=2015/pollutant=42101/aq-s12-2015-20261205022853-part-00023-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=42101/aq-s12-2015-20261205022853-part-00023-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 21315325,
+      "generation": "1796438660135707",
+      "md5": "vK61QkIfsuf9FhO+O1BY3A==",
+      "pollutant": "42101",
+      "relative_path": "year=2015/pollutant=42101/aq-s12-2015-20261205022853-part-00025-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=42101/aq-s12-2015-20261205022853-part-00025-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 19247835,
+      "generation": "1796438660497937",
+      "md5": "VhvivgDFv9YKVX2LaW7CBQ==",
+      "pollutant": "42101",
+      "relative_path": "year=2015/pollutant=42101/aq-s12-2015-20261205022853-part-00026-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=42101/aq-s12-2015-20261205022853-part-00026-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 25828509,
+      "generation": "1796438660807835",
+      "md5": "6YkH0cE9Y3AKV0EVI8JslA==",
+      "pollutant": "42101",
+      "relative_path": "year=2015/pollutant=42101/aq-s12-2015-20261205022853-part-00027-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=42101/aq-s12-2015-20261205022853-part-00027-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 24578116,
+      "generation": "1796438661163225",
+      "md5": "6h/FXuLwFE9D+r26GxR+zw==",
+      "pollutant": "42101",
+      "relative_path": "year=2015/pollutant=42101/aq-s12-2015-20261205022853-part-00036-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=42101/aq-s12-2015-20261205022853-part-00036-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 57545774,
+      "generation": "1796438661637318",
+      "md5": "MOkAUFTNSvz0x/NE558eNQ==",
+      "pollutant": "42401",
+      "relative_path": "year=2015/pollutant=42401/aq-s12-2015-20261205022853-part-00001-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=42401/aq-s12-2015-20261205022853-part-00001-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 31830559,
+      "generation": "1796438662015079",
+      "md5": "JbHXohCK1PC7kYh1aXUUQw==",
+      "pollutant": "42401",
+      "relative_path": "year=2015/pollutant=42401/aq-s12-2015-20261205022853-part-00005-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=42401/aq-s12-2015-20261205022853-part-00005-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 41320596,
+      "generation": "1796438662380645",
+      "md5": "0hhUPbLVRfv/WaQXb/wd9w==",
+      "pollutant": "42401",
+      "relative_path": "year=2015/pollutant=42401/aq-s12-2015-20261205022853-part-00017-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=42401/aq-s12-2015-20261205022853-part-00017-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 34385701,
+      "generation": "1796438662794109",
+      "md5": "S9gerfqwoXKkYJAyXplHLw==",
+      "pollutant": "42401",
+      "relative_path": "year=2015/pollutant=42401/aq-s12-2015-20261205022853-part-00019-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=42401/aq-s12-2015-20261205022853-part-00019-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 40824328,
+      "generation": "1796438663185656",
+      "md5": "peQr6ns0s9gNloZyQCoEbQ==",
+      "pollutant": "42401",
+      "relative_path": "year=2015/pollutant=42401/aq-s12-2015-20261205022853-part-00034-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=42401/aq-s12-2015-20261205022853-part-00034-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 31691943,
+      "generation": "1796438663664931",
+      "md5": "4ouElNmoXcRJv+20zndcBQ==",
+      "pollutant": "42401",
+      "relative_path": "year=2015/pollutant=42401/aq-s12-2015-20261205022853-part-00038-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=42401/aq-s12-2015-20261205022853-part-00038-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 37934968,
+      "generation": "1796438664127470",
+      "md5": "DxGU/PmFRpp+o5Q3/EeO4Q==",
+      "pollutant": "42401",
+      "relative_path": "year=2015/pollutant=42401/aq-s12-2015-20261205022853-part-00039-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=42401/aq-s12-2015-20261205022853-part-00039-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 37193806,
+      "generation": "1796438664559688",
+      "md5": "VJ51KBiW1AqnfwqVsevS9w==",
+      "pollutant": "42602",
+      "relative_path": "year=2015/pollutant=42602/aq-s12-2015-20261205022853-part-00000-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=42602/aq-s12-2015-20261205022853-part-00000-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 34904843,
+      "generation": "1796438664997976",
+      "md5": "2hCokhpLvfk/y+CYnTasmg==",
+      "pollutant": "42602",
+      "relative_path": "year=2015/pollutant=42602/aq-s12-2015-20261205022853-part-00003-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=42602/aq-s12-2015-20261205022853-part-00003-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 30323481,
+      "generation": "1796438665308553",
+      "md5": "Aeddbm76F6Th1F9z7YuMvA==",
+      "pollutant": "42602",
+      "relative_path": "year=2015/pollutant=42602/aq-s12-2015-20261205022853-part-00007-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=42602/aq-s12-2015-20261205022853-part-00007-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 39143477,
+      "generation": "1796438665727549",
+      "md5": "zze0mes5OOdL336Xmkc4tA==",
+      "pollutant": "42602",
+      "relative_path": "year=2015/pollutant=42602/aq-s12-2015-20261205022853-part-00010-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=42602/aq-s12-2015-20261205022853-part-00010-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 23447822,
+      "generation": "1796438666309368",
+      "md5": "3vHUUh1rcj3WwyT8NHWB0g==",
+      "pollutant": "42602",
+      "relative_path": "year=2015/pollutant=42602/aq-s12-2015-20261205022853-part-00015-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=42602/aq-s12-2015-20261205022853-part-00015-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 34241266,
+      "generation": "1796438666947924",
+      "md5": "LW4aJoNxexXxTUywGCpdwg==",
+      "pollutant": "42602",
+      "relative_path": "year=2015/pollutant=42602/aq-s12-2015-20261205022853-part-00020-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=42602/aq-s12-2015-20261205022853-part-00020-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 28799533,
+      "generation": "1796438667282497",
+      "md5": "DWYO4MfM7vMDa0MrHe7hvw==",
+      "pollutant": "42602",
+      "relative_path": "year=2015/pollutant=42602/aq-s12-2015-20261205022853-part-00028-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=42602/aq-s12-2015-20261205022853-part-00028-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 37287771,
+      "generation": "1796438667598132",
+      "md5": "CMCJOva1Ep4BZ0L/YasQLQ==",
+      "pollutant": "42602",
+      "relative_path": "year=2015/pollutant=42602/aq-s12-2015-20261205022853-part-00030-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=42602/aq-s12-2015-20261205022853-part-00030-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 73892732,
+      "generation": "1796438667888634",
+      "md5": "Vq/JfnAS6agcSvN0/kytYA==",
+      "pollutant": "44201",
+      "relative_path": "year=2015/pollutant=44201/aq-s12-2015-20261205022853-part-00006-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=44201/aq-s12-2015-20261205022853-part-00006-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 12172651,
+      "generation": "1796438668389815",
+      "md5": "EKGKO/vMSX3RoeXDOXtSiw==",
+      "pollutant": "44201",
+      "relative_path": "year=2015/pollutant=44201/aq-s12-2015-20261205022853-part-00006-00566500-4ddc-4587-a253-1f6e3076f56c.c001.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=44201/aq-s12-2015-20261205022853-part-00006-00566500-4ddc-4587-a253-1f6e3076f56c.c001.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 74123466,
+      "generation": "1796438668757748",
+      "md5": "DH9jXCSdQsM+VIIiVv0sRw==",
+      "pollutant": "44201",
+      "relative_path": "year=2015/pollutant=44201/aq-s12-2015-20261205022853-part-00007-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=44201/aq-s12-2015-20261205022853-part-00007-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 15036929,
+      "generation": "1796438669095744",
+      "md5": "D/6aU1nawSPt0uaScMO8wg==",
+      "pollutant": "44201",
+      "relative_path": "year=2015/pollutant=44201/aq-s12-2015-20261205022853-part-00007-00566500-4ddc-4587-a253-1f6e3076f56c.c001.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=44201/aq-s12-2015-20261205022853-part-00007-00566500-4ddc-4587-a253-1f6e3076f56c.c001.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 73923903,
+      "generation": "1796438669395794",
+      "md5": "zZN+G8JGFpMvHlrOlDVjGw==",
+      "pollutant": "44201",
+      "relative_path": "year=2015/pollutant=44201/aq-s12-2015-20261205022853-part-00009-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=44201/aq-s12-2015-20261205022853-part-00009-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 8440754,
+      "generation": "1796438669756555",
+      "md5": "ffL5wlYU1R6/avEq5khvVA==",
+      "pollutant": "44201",
+      "relative_path": "year=2015/pollutant=44201/aq-s12-2015-20261205022853-part-00009-00566500-4ddc-4587-a253-1f6e3076f56c.c001.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=44201/aq-s12-2015-20261205022853-part-00009-00566500-4ddc-4587-a253-1f6e3076f56c.c001.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 74036765,
+      "generation": "1796438670056090",
+      "md5": "dIIcSLziONBZdrQxEFlpnw==",
+      "pollutant": "44201",
+      "relative_path": "year=2015/pollutant=44201/aq-s12-2015-20261205022853-part-00013-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=44201/aq-s12-2015-20261205022853-part-00013-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 6378797,
+      "generation": "1796438670433549",
+      "md5": "b1i0bpLdnvhddMPzMYIhdQ==",
+      "pollutant": "44201",
+      "relative_path": "year=2015/pollutant=44201/aq-s12-2015-20261205022853-part-00013-00566500-4ddc-4587-a253-1f6e3076f56c.c001.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=44201/aq-s12-2015-20261205022853-part-00013-00566500-4ddc-4587-a253-1f6e3076f56c.c001.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 74226312,
+      "generation": "1796438670820938",
+      "md5": "An57vdfo8ZynT5qE/v7pfw==",
+      "pollutant": "44201",
+      "relative_path": "year=2015/pollutant=44201/aq-s12-2015-20261205022853-part-00019-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=44201/aq-s12-2015-20261205022853-part-00019-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 20835648,
+      "generation": "1796438671208610",
+      "md5": "8uQk2TrlBUeZ6CoCaF/nEg==",
+      "pollutant": "44201",
+      "relative_path": "year=2015/pollutant=44201/aq-s12-2015-20261205022853-part-00019-00566500-4ddc-4587-a253-1f6e3076f56c.c001.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=44201/aq-s12-2015-20261205022853-part-00019-00566500-4ddc-4587-a253-1f6e3076f56c.c001.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 74124815,
+      "generation": "1796438671547835",
+      "md5": "EskgYoqYZyqA5r39ufOhDw==",
+      "pollutant": "44201",
+      "relative_path": "year=2015/pollutant=44201/aq-s12-2015-20261205022853-part-00035-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=44201/aq-s12-2015-20261205022853-part-00035-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 5772089,
+      "generation": "1796438671894389",
+      "md5": "zjlag7FPMeJhQ9hjy56P6Q==",
+      "pollutant": "44201",
+      "relative_path": "year=2015/pollutant=44201/aq-s12-2015-20261205022853-part-00035-00566500-4ddc-4587-a253-1f6e3076f56c.c001.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=44201/aq-s12-2015-20261205022853-part-00035-00566500-4ddc-4587-a253-1f6e3076f56c.c001.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 74108947,
+      "generation": "1796438672298898",
+      "md5": "QR/3VFwj07Xl/zw90UvXKA==",
+      "pollutant": "44201",
+      "relative_path": "year=2015/pollutant=44201/aq-s12-2015-20261205022853-part-00036-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=44201/aq-s12-2015-20261205022853-part-00036-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 6300173,
+      "generation": "1796438672786057",
+      "md5": "XmEuK0u38QRpgfrgcX4k6g==",
+      "pollutant": "44201",
+      "relative_path": "year=2015/pollutant=44201/aq-s12-2015-20261205022853-part-00036-00566500-4ddc-4587-a253-1f6e3076f56c.c001.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=44201/aq-s12-2015-20261205022853-part-00036-00566500-4ddc-4587-a253-1f6e3076f56c.c001.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 73882141,
+      "generation": "1796438673199471",
+      "md5": "4PxSoJWFkeV3IFmh8Huf+w==",
+      "pollutant": "44201",
+      "relative_path": "year=2015/pollutant=44201/aq-s12-2015-20261205022853-part-00037-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=44201/aq-s12-2015-20261205022853-part-00037-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 116182,
+      "generation": "1796438673510043",
+      "md5": "A6Cxz0gcIG4U4KK+K0PR9w==",
+      "pollutant": "44201",
+      "relative_path": "year=2015/pollutant=44201/aq-s12-2015-20261205022853-part-00037-00566500-4ddc-4587-a253-1f6e3076f56c.c001.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=44201/aq-s12-2015-20261205022853-part-00037-00566500-4ddc-4587-a253-1f6e3076f56c.c001.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 28502695,
+      "generation": "1796438673893540",
+      "md5": "l2qjW8FR6q5fZmv9prhpzQ==",
+      "pollutant": "81102",
+      "relative_path": "year=2015/pollutant=81102/aq-s12-2015-20261205022853-part-00000-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=81102/aq-s12-2015-20261205022853-part-00000-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 32310136,
+      "generation": "1796438674310921",
+      "md5": "KmlL2g0lziYL+efCrFZCQw==",
+      "pollutant": "81102",
+      "relative_path": "year=2015/pollutant=81102/aq-s12-2015-20261205022853-part-00002-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=81102/aq-s12-2015-20261205022853-part-00002-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 26087243,
+      "generation": "1796438674745046",
+      "md5": "OWXY6bHOCy2ZKxh3ZaMzSA==",
+      "pollutant": "81102",
+      "relative_path": "year=2015/pollutant=81102/aq-s12-2015-20261205022853-part-00006-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=81102/aq-s12-2015-20261205022853-part-00006-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 25576198,
+      "generation": "1796438675097653",
+      "md5": "IhVOrGCO/U+WU4jPIwljpQ==",
+      "pollutant": "81102",
+      "relative_path": "year=2015/pollutant=81102/aq-s12-2015-20261205022853-part-00008-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=81102/aq-s12-2015-20261205022853-part-00008-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 28798496,
+      "generation": "1796438675518787",
+      "md5": "z96ry3hLmYyjZa+bxEHtHw==",
+      "pollutant": "81102",
+      "relative_path": "year=2015/pollutant=81102/aq-s12-2015-20261205022853-part-00014-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=81102/aq-s12-2015-20261205022853-part-00014-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 27003464,
+      "generation": "1796438675884142",
+      "md5": "JPRPuZcOsxwWMsv4JeDFgg==",
+      "pollutant": "81102",
+      "relative_path": "year=2015/pollutant=81102/aq-s12-2015-20261205022853-part-00024-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=81102/aq-s12-2015-20261205022853-part-00024-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 15511089,
+      "generation": "1796438676236972",
+      "md5": "WqTfoE4Um3Zxrj5917GnBg==",
+      "pollutant": "81102",
+      "relative_path": "year=2015/pollutant=81102/aq-s12-2015-20261205022853-part-00028-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=81102/aq-s12-2015-20261205022853-part-00028-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 23255101,
+      "generation": "1796438676570986",
+      "md5": "FZwZVLcYvYV/Qt3/JR8nXw==",
+      "pollutant": "81102",
+      "relative_path": "year=2015/pollutant=81102/aq-s12-2015-20261205022853-part-00039-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=81102/aq-s12-2015-20261205022853-part-00039-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 27987669,
+      "generation": "1796438677073396",
+      "md5": "oGJGZw4eAIrzBr6lsNz+CA==",
+      "pollutant": "88101",
+      "relative_path": "year=2015/pollutant=88101/aq-s12-2015-20261205022853-part-00004-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=88101/aq-s12-2015-20261205022853-part-00004-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 31872452,
+      "generation": "1796438677440233",
+      "md5": "mbVqZUQPCXbYRMR6rE4zmg==",
+      "pollutant": "88101",
+      "relative_path": "year=2015/pollutant=88101/aq-s12-2015-20261205022853-part-00010-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=88101/aq-s12-2015-20261205022853-part-00010-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 30125079,
+      "generation": "1796438677894476",
+      "md5": "5R30Nbm5TdIZUF+vYL3eGQ==",
+      "pollutant": "88101",
+      "relative_path": "year=2015/pollutant=88101/aq-s12-2015-20261205022853-part-00020-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=88101/aq-s12-2015-20261205022853-part-00020-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 18535822,
+      "generation": "1796438678242541",
+      "md5": "HNonSGxHLxnUkmLZDyFNmQ==",
+      "pollutant": "88101",
+      "relative_path": "year=2015/pollutant=88101/aq-s12-2015-20261205022853-part-00021-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=88101/aq-s12-2015-20261205022853-part-00021-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 27881129,
+      "generation": "1796438678666501",
+      "md5": "PADRnuATydLjNYwS3mZihQ==",
+      "pollutant": "88101",
+      "relative_path": "year=2015/pollutant=88101/aq-s12-2015-20261205022853-part-00027-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=88101/aq-s12-2015-20261205022853-part-00027-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 32851122,
+      "generation": "1796438679086820",
+      "md5": "6uyZgxXvtH0uuYt8icX/0g==",
+      "pollutant": "88101",
+      "relative_path": "year=2015/pollutant=88101/aq-s12-2015-20261205022853-part-00029-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=88101/aq-s12-2015-20261205022853-part-00029-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 34638341,
+      "generation": "1796438679459244",
+      "md5": "slSJZSNVuYQXA7Q6r1LBAA==",
+      "pollutant": "88101",
+      "relative_path": "year=2015/pollutant=88101/aq-s12-2015-20261205022853-part-00031-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=88101/aq-s12-2015-20261205022853-part-00031-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 25210215,
+      "generation": "1796438679921268",
+      "md5": "zvI6MLI4bTWfn3g3G248Rg==",
+      "pollutant": "88101",
+      "relative_path": "year=2015/pollutant=88101/aq-s12-2015-20261205022853-part-00040-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=88101/aq-s12-2015-20261205022853-part-00040-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 35582658,
+      "generation": "1796438680245425",
+      "md5": "GN5qksiQbRsBW5QJ7els5Q==",
+      "pollutant": "88502",
+      "relative_path": "year=2015/pollutant=88502/aq-s12-2015-20261205022853-part-00012-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=88502/aq-s12-2015-20261205022853-part-00012-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 35808678,
+      "generation": "1796438680514007",
+      "md5": "k/cRxPW5934UoX/cVihEUg==",
+      "pollutant": "88502",
+      "relative_path": "year=2015/pollutant=88502/aq-s12-2015-20261205022853-part-00016-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=88502/aq-s12-2015-20261205022853-part-00016-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 34069615,
+      "generation": "1796438680804825",
+      "md5": "Q7V8tU9GIx02cBrQL80bSw==",
+      "pollutant": "88502",
+      "relative_path": "year=2015/pollutant=88502/aq-s12-2015-20261205022853-part-00018-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=88502/aq-s12-2015-20261205022853-part-00018-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 28661378,
+      "generation": "1796438681141150",
+      "md5": "mY8lvQxpfAM4Zlgh6zn0Zw==",
+      "pollutant": "88502",
+      "relative_path": "year=2015/pollutant=88502/aq-s12-2015-20261205022853-part-00022-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=88502/aq-s12-2015-20261205022853-part-00022-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 41146705,
+      "generation": "1796438681538752",
+      "md5": "HXis725SfygAw7NPt7UK3Q==",
+      "pollutant": "88502",
+      "relative_path": "year=2015/pollutant=88502/aq-s12-2015-20261205022853-part-00032-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=88502/aq-s12-2015-20261205022853-part-00032-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 31531707,
+      "generation": "1796438681950462",
+      "md5": "PvvSkm0xeAmNJq7TWYJuog==",
+      "pollutant": "88502",
+      "relative_path": "year=2015/pollutant=88502/aq-s12-2015-20261205022853-part-00033-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=88502/aq-s12-2015-20261205022853-part-00033-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 34443063,
+      "generation": "1796438682284747",
+      "md5": "fzbegdc450YtmnLseciL4w==",
+      "pollutant": "88502",
+      "relative_path": "year=2015/pollutant=88502/aq-s12-2015-20261205022853-part-00037-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=88502/aq-s12-2015-20261205022853-part-00037-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    },
+    {
+      "bytes": 27119327,
+      "generation": "1796438682721989",
+      "md5": "ZJ7ZW4NYgwe3HhluqsyUVA==",
+      "pollutant": "88502",
+      "relative_path": "year=2015/pollutant=88502/aq-s12-2015-20261205022853-part-00039-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2015/pollutant=88502/aq-s12-2015-20261205022853-part-00039-00566500-4ddc-4587-a253-1f6e3076f56c.c000.snappy.parquet",
+      "year": 2015
+    }
+  ],
+  "python_requirement": "3.15",
+  "reference": {
+    "counts": {
+      "monitor": 370090,
+      "site": 20994
+    },
+    "gzip_sha256": "b85fbc54ad9f3502fe2f551400cbbe0e8026ef111b62e443d13af476736da129",
+    "path": "/Users/peter_liu/Documents/ChicagoUniversity/Q1/31011/Final Project/tmp/warehouse/dimension_events.jsonl.gz",
+    "sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+    "sources": {
+      "aqs_monitors": {
+        "bytes": 6919360,
+        "generation": "1794204166716088",
+        "name": "raw/aqs/aqs_monitors/e8325216d4ec5df462a23c201e6ffa1176b2fce363c9f6b0e3f18ce6ad958525.zip",
+        "rows": 370090,
+        "sha256": "e8325216d4ec5df462a23c201e6ffa1176b2fce363c9f6b0e3f18ce6ad958525"
+      },
+      "aqs_sites": {
+        "bytes": 1018314,
+        "generation": "1794204166286269",
+        "name": "raw/aqs/aqs_sites/56b322f6a3d5368d055bce53d0988275c0b27fbcced3d57a6ce8f2e2b539e15a.zip",
+        "rows": 20994,
+        "sha256": "56b322f6a3d5368d055bce53d0988275c0b27fbcced3d57a6ce8f2e2b539e15a"
+      }
+    }
+  },
+  "status": "prepared_not_loaded",
+  "year": 2015
+}

@@ -1,0 +1,10 @@
+{
+  "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll",
+  "state": "ENABLED",
+  "schedule": "*/3 * * * *",
+  "timeZone": "Etc/UTC",
+  "lastAttemptTime": "2026-12-05T21:51:16.763828Z",
+  "scheduleTime": "2026-12-05T21:54:03.190822Z",
+  "status": {},
+  "retryConfig": null
+}

@@ -1,0 +1,7 @@
+{
+  "user": "AQ_LIVE_SERVICE",
+  "role": "AQ_LIVE_LOADER",
+  "login_verified": true,
+  "secret_version": "projects/1071566625900/secrets/aq-snowflake-creds/versions/1",
+  "existing_load_batches": 1
+}

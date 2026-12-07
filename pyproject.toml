@@ -12,6 +12,13 @@ dependencies = ["PyYAML>=6,<7", "pg8000>=1.31,<2", "sqlparse>=0.5,<1"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
+analysis = ["matplotlib==3.11.2"]
+app = [
+  "streamlit==1.68.0", "plotly==6.9.0", "snowflake-connector-python==5.2.0",
+  "mcp==2.3.0", "sqlglot==29.0.1",
+]
+browser-test = ["playwright==1.65.3"]
+mcp = ["mcp==2.3.0", "sqlglot==29.0.1", "snowflake-connector-python==5.2.0"]
 spark = ["pyspark==3.5.3"]
 warehouse = ["snowflake-connector-python==5.2.0", "google-cloud-storage>=3.1,<4"]
 cloudsql = ["cloud-sql-python-connector[pg8000]>=1.18,<2"]

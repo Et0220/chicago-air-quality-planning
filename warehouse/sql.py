@@ -104,7 +104,7 @@ FROM changes
 """
 
 
-def scd_merge_body():
+def scd_merge_body(kinds=tuple(DIMENSIONS), *, scope_to_input=False):
     statements = [
         """
 MERGE INTO dimension_event d USING event_input s
@@ -117,9 +117,16 @@ WHEN NOT MATCHED THEN INSERT (
     s.source_uri, s.source_generation, s.effective_basis);
 """
     ]
-    for kind, attributes in DIMENSIONS.items():
+    for kind in kinds:
+        attributes = DIMENSIONS[kind]
         names = ", ".join(attributes)
         values = ", ".join(f's.attributes:"{k}"::{v}' for k, v in attributes.items())
+        scope = (
+            f" AND {kind}_key IN (SELECT natural_key FROM event_input "
+            f"WHERE kind = '{kind}')"
+            if scope_to_input
+            else ""
+        )
         statements.append(f"""
 MERGE INTO dim_{kind} d USING version_{kind} s ON d.{kind}_sk = s.surrogate_key
 WHEN MATCHED AND (d.valid_to_utc IS DISTINCT FROM s.valid_to_utc) THEN
@@ -136,7 +143,7 @@ WHEN NOT MATCHED THEN INSERT (
 -- The source event remains in the ledger; facts are re-keyed in the same transaction.
 DELETE FROM dim_{kind} WHERE {kind}_sk <> '0' AND {kind}_sk NOT IN (
     SELECT surrogate_key FROM version_{kind}
-);
+){scope};
 """)
     return "\n".join(statements)
 

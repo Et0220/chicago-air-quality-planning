@@ -1,0 +1,9 @@
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: ['build', '-f', 'warehouse/Dockerfile.live', '-t', '${_IMAGE}', '.']
+  - name: gcr.io/cloud-builders/docker
+    args: ['run', '--rm', '--entrypoint', 'python', '${_IMAGE}', '-c', 'import sys; from warehouse import live_pipeline; import snowflake.connector; assert sys.version_info[:2] == (3, 15); print(sys.version)']
+images: ['${_IMAGE}']
+options:
+  logging: CLOUD_LOGGING_ONLY
+timeout: 1200s

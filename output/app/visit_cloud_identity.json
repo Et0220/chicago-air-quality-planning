@@ -1,0 +1,384 @@
+{
+  "revision": "aq-streamlit-00004-dlh",
+  "anonymous_health": 403,
+  "authenticated_health": 200,
+  "smoke_started_utc": "2026-12-06T01:10:50.599206+00:00",
+  "queries": [
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e8-020a-570b-0013-ceb2000354e6"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e8-020a-533d-0013-ceb20003a096"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e8-020a-375c-0013-ceb200034c72"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e8-020a-375c-0013-ceb200034c6e"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e8-020a-533d-0013-ceb20003a092"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e8-020a-5382-0013-ceb2000379f6"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e8-020a-5382-0013-ceb2000379f2"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e8-020a-570b-0013-ceb2000354e2"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e8-020a-375c-0013-ceb200034c6a"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e8-020a-533d-0013-ceb20003a08e"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e8-020a-375c-0013-ceb200034c66"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e8-020a-5382-0013-ceb2000379ee"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e8-020a-533d-0013-ceb20003a08a"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e8-020a-375c-0013-ceb200034c62"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e8-020a-5382-0013-ceb2000379ea"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e8-020a-375c-0013-ceb200034c5e"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e8-020a-533d-0013-ceb20003a086"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e8-020a-570b-0013-ceb2000354de"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e7-020a-375c-0013-ceb200034c5a"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e7-020a-533d-0013-ceb20003a082"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e7-020a-5382-0013-ceb2000379e6"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e7-020a-570b-0013-ceb2000354da"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e7-020a-375c-0013-ceb200034c56"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e7-020a-5382-0013-ceb2000379e2"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e7-020a-533d-0013-ceb20003a07e"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e7-020a-5382-0013-ceb2000379de"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e7-020a-570b-0013-ceb2000354d6"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e7-020a-570b-0013-ceb2000354d2"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e7-020a-375c-0013-ceb200034c52"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e7-020a-533d-0013-ceb20003a07a"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e7-020a-375c-0013-ceb200034c4e"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e7-020a-375c-0013-ceb200034c4a"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e7-020a-533d-0013-ceb20003a076"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e7-020a-5382-0013-ceb2000379da"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e7-020a-375c-0013-ceb200034c46"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e7-020a-570b-0013-ceb2000354ce"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e7-020a-5382-0013-ceb2000379d6"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e7-020a-570b-0013-ceb2000354ca"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e7-020a-5382-0013-ceb2000379aa"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e7-020a-5382-0013-ceb2000379a6"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e7-020a-375c-0013-ceb200034c2e"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e7-020a-533d-0013-ceb20003a05e"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e7-020a-5382-0013-ceb2000379a2"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e7-020a-570b-0013-ceb2000354a6"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e7-020a-375c-0013-ceb200034c2a"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e7-020a-5382-0013-ceb20003799e"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0e7-020a-375c-0013-ceb200034c26"
+    }
+  ]
+}

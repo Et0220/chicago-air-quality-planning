@@ -1,0 +1,1579 @@
+{
+  "extraction_sql": "WITH parameters AS (\n    SELECT CURRENT_TIMESTAMP()::TIMESTAMP_NTZ AS snapshot_utc,\n        DATEADD(hour, -72, snapshot_utc) AS live_start\n),\nepa_daily AS (\n    SELECT monitor_key, site_key, ROUND(latitude, 5)::DOUBLE AS lat_key,\n        ROUND(longitude, 5)::DOUBLE AS lon_key,\n        chicago_local_date,\n        COUNT_IF(chicago_local_hour >= 6\n            AND chicago_local_hour < 9) AS morning_hours,\n        COUNT_IF(chicago_local_hour >= 16\n            AND chicago_local_hour < 19) AS afternoon_hours\n    FROM AIR_QUALITY.ANALYTICS.CHICAGO_EPA_HOURLY\n    WHERE parameter_code = '88101'\n        AND is_hour_aligned AND NOT pm25_advisory_superseded\n        AND unit_standard = '\u00b5g/m\u00b3' AND measurement_standard >= 0\n        AND latitude BETWEEN 41 AND 43 AND longitude BETWEEN -89 AND -86\n        AND (chicago_local_hour >= 6\n            AND chicago_local_hour < 9\n            OR chicago_local_hour >= 16\n            AND chicago_local_hour < 19)\n    GROUP BY 1, 2, 3, 4, 5\n),\nepa_paired AS (\n    SELECT *, COALESCE(morning_hours, 0) >= 2\n        AND COALESCE(afternoon_hours, 0) >= 2 AS paired\n    FROM epa_daily\n),\nepa AS (\n    SELECT monitor_key AS source_id, site_key,\n        lat_key AS latitude, lon_key AS longitude,\n        SUM(morning_hours) AS morning_hours,\n        SUM(afternoon_hours) AS afternoon_hours,\n        COALESCE(COUNT_IF(paired), 0) AS paired_dates,\n        MIN(IFF(paired, chicago_local_date, NULL)) AS first_paired_date,\n        MAX(IFF(paired, chicago_local_date, NULL)) AS last_paired_date,\n        COUNT(DISTINCT IFF(paired, YEAR(chicago_local_date), NULL)) AS paired_years\n    FROM epa_paired GROUP BY 1, 2, 3, 4\n),\nairnow AS (\n    SELECT airnow_site_id AS source_id, site_name, latitude, longitude,\n        observed_hour_utc AS latest_usable_hour_utc, source_record_id,\n        source_snapshot_id, method_version, row_hash,\n        COUNT(*) OVER (PARTITION BY airnow_site_id) AS usable_hours_in_lookback\n    FROM AIR_QUALITY.SILVER.AIRNOW_HOURLY CROSS JOIN parameters\n    WHERE pollutant = 'PM25' AND is_in_study_area AND country_code = 'US'\n        AND concentration_usable AND NOT is_withdrawn\n        AND observation_status = 'present' AND unit_standard = 'ug/m3'\n        AND observed_hour_utc >= live_start\n        AND DATEADD(hour, 1, observed_hour_utc) <= snapshot_utc\n    QUALIFY ROW_NUMBER() OVER (\n        PARTITION BY airnow_site_id ORDER BY observed_hour_utc DESC\n    ) = 1\n),\npa_recent AS (\n    SELECT h.*, COUNT(*) OVER (\n        PARTITION BY sensor_id\n    ) AS accepted_hours_in_lookback\n    FROM AIR_QUALITY.SILVER.PA_HOURLY h CROSS JOIN parameters\n    WHERE cohort = 'campaign_3min' AND is_eligible AND window_closed\n        AND observed_hour_utc >= live_start\n        AND DATEADD(hour, 1, observed_hour_utc) <= snapshot_utc\n    QUALIFY ROW_NUMBER() OVER (\n        PARTITION BY sensor_id ORDER BY observed_hour_utc DESC\n    ) = 1\n),\npa AS (\n    SELECT h.sensor_id::VARCHAR AS source_id,\n        h.observed_hour_utc AS latest_usable_hour_utc,\n        MIN(ROUND(p.latitude, 5))::DOUBLE AS latitude,\n        MIN(ROUND(p.longitude, 5))::DOUBLE AS longitude,\n        h.accepted_hours_in_lookback AS usable_hours_in_lookback,\n        h.method_version, h.row_hash\n    FROM pa_recent h\n    JOIN AIR_QUALITY.SILVER.PA_REPORT p\n        ON p.sensor_id = h.sensor_id AND p.is_usable AND p.is_outdoor\n        AND DATE_TRUNC(hour, p.report_ts_utc) = h.observed_hour_utc\n        AND ARRAY_CONTAINS(p.source_record_id::VARIANT, h.source_record_ids)\n    GROUP BY 1, 2, 5, 6, 7, h.valid_report_count\n    HAVING COUNT(*) = h.valid_report_count\n        AND COUNT(p.latitude) = COUNT(*) AND COUNT(p.longitude) = COUNT(*)\n        AND COUNT(DISTINCT ROUND(p.latitude, 5)) = 1\n        AND COUNT(DISTINCT ROUND(p.longitude, 5)) = 1\n)\nSELECT 'epa' AS source, OBJECT_CONSTRUCT_KEEP_NULL(t.*) AS payload FROM epa t\nUNION ALL SELECT 'airnow', OBJECT_CONSTRUCT_KEEP_NULL(t.*) FROM airnow t\nUNION ALL SELECT 'purpleair', OBJECT_CONSTRUCT_KEEP_NULL(t.*) FROM pa t\nUNION ALL SELECT 'warehouse_commit', OBJECT_CONSTRUCT_KEEP_NULL(t.*)\n    FROM AIR_QUALITY.ANALYTICS.WAREHOUSE_COMMIT t\nUNION ALL SELECT 'silver_batch', OBJECT_CONSTRUCT_KEEP_NULL(t.*)\n    FROM AIR_QUALITY.SILVER.PROCESSED_BATCH t\nUNION ALL SELECT 'metadata', OBJECT_CONSTRUCT(\n    'snapshot_utc', TO_CHAR(snapshot_utc, 'YYYY-MM-DD\"T\"HH24:MI:SS.FF6') || 'Z'\n) FROM parameters\n",
+  "policy": {
+    "elevated_pm25_ug_m3": 35,
+    "historical_parameter_code": "88101",
+    "live_lookback_hours": 72,
+    "maximum_distance_km": 10,
+    "minimum_hours_per_window": 2,
+    "minimum_paired_dates": 30,
+    "primary_distance_km": 5,
+    "timezone": "America/Chicago",
+    "windows": {
+      "afternoon": [
+        16,
+        19
+      ],
+      "morning": [
+        6,
+        9
+      ]
+    }
+  },
+  "query_id": "01c8e05a-010a-533d-0013-ceb20002fa26",
+  "snapshot_utc": "2026-12-05T22:50:31.906000Z",
+  "tables": {
+    "airnow": [
+      {
+        "latest_usable_hour_utc": "2026-12-05 19:00:00.000",
+        "latitude": 41.606563,
+        "longitude": -87.305015,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "89d59e0acf6eee28d133a67820b053be63be99be867a9b1a5194d29ce8d04b33",
+        "site_name": "Gary-IITRI",
+        "source_id": "180890022",
+        "source_record_id": "5c4c7312e536dc7364d606e73ca7e85328d7698bc9275f2e4d97d368411013ce",
+        "source_snapshot_id": "855be9f2e2071046a5a41e469e7cae4088b7bc89c7ad8598e4cb8cc27e95e1bd",
+        "usable_hours_in_lookback": 57
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 20:00:00.000",
+        "latitude": 41.526885,
+        "longitude": -88.116474,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "08ae751beb7f86a15bc9769061f0ed80831590e82ea3843a1478f2cf776a87e6",
+        "site_name": "Joliet",
+        "source_id": "171971002",
+        "source_record_id": "c0d7266d284cf48101e2e5621190373c6fc83fad572c42c5e96da30a9d1f89c1",
+        "source_snapshot_id": "fb5669cee9cca027dc868cc2e752c4fa84575dc23ca96f0d835bbd83cb98bda3",
+        "usable_hours_in_lookback": 70
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 20:00:00.000",
+        "latitude": 41.578603,
+        "longitude": -87.557392,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "6b7102104dbbf23c277f9ddb69ed9ba6f11c05742b25f6dc37cc328f93ef297d",
+        "site_name": "Kingery Near-road #1",
+        "source_id": "840170310119",
+        "source_record_id": "1a837a7f466723688e7fefeda5cb844ecbde7047e166a8acb57dcc851d659d0f",
+        "source_snapshot_id": "fb5669cee9cca027dc868cc2e752c4fa84575dc23ca96f0d835bbd83cb98bda3",
+        "usable_hours_in_lookback": 70
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 20:00:00.000",
+        "latitude": 41.594427,
+        "longitude": -87.495044,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "c28d73c8a747a617ec5f3f815d1d8ac16c3095224aee528997fd36b914452a93",
+        "site_name": "Hammond-167th St",
+        "source_id": "180890036",
+        "source_record_id": "bab6f5e45fd7b0648304cc037ac9ddf0dbc22d9fb6777e91a1115f86c6163f54",
+        "source_snapshot_id": "fb5669cee9cca027dc868cc2e752c4fa84575dc23ca96f0d835bbd83cb98bda3",
+        "usable_hours_in_lookback": 70
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 20:00:00.000",
+        "latitude": 41.617814,
+        "longitude": -87.199533,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "51e5c38f2b59ece82a6cc7070eddd7f4d81dfe4607585dbdde7fdfc07c73e844",
+        "site_name": "Ogden Dunes",
+        "source_id": "181270024",
+        "source_record_id": "75187b7d2044cbc06daf9a48f70e855bf5a0de02d3c28b690ce197dd3402caf2",
+        "source_snapshot_id": "fb5669cee9cca027dc868cc2e752c4fa84575dc23ca96f0d835bbd83cb98bda3",
+        "usable_hours_in_lookback": 70
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 20:00:00.000",
+        "latitude": 41.653446,
+        "longitude": -87.435435,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "cfbb758c4e2da7b06b070f713041b29a9bff7c38d5b37dc6d36ce3429fd35a52",
+        "site_name": "East Chicago - Marina",
+        "source_id": "840180890034",
+        "source_record_id": "8557cd2b1b283ef0e1fbad7ee5ca0eede6f2a66636f041b3f870fb117f811b1f",
+        "source_snapshot_id": "fb5669cee9cca027dc868cc2e752c4fa84575dc23ca96f0d835bbd83cb98bda3",
+        "usable_hours_in_lookback": 70
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 20:00:00.000",
+        "latitude": 41.6708,
+        "longitude": -87.7325,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "f2b5cb201035dcf91ac7bfeff0b2a2b00ebbc40545b86828d9576a017cbedb22",
+        "site_name": "ALSIP",
+        "source_id": "170310001",
+        "source_record_id": "87a8a333079ac54e7125a07638a033d3e3a878a2ae0e835dde778214b351a671",
+        "source_snapshot_id": "fb5669cee9cca027dc868cc2e752c4fa84575dc23ca96f0d835bbd83cb98bda3",
+        "usable_hours_in_lookback": 70
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 20:00:00.000",
+        "latitude": 41.6878,
+        "longitude": -87.5389,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "91c741ce23241b93f95d16b2b183040878a00d1d662e11ec7841f11c3c6ae259",
+        "site_name": "CHI_WASH",
+        "source_id": "170310022",
+        "source_record_id": "1c403864aadfe6555cb6690e84b5bc1163ae8dd48229b57f21ad86d6e945037f",
+        "source_snapshot_id": "fb5669cee9cca027dc868cc2e752c4fa84575dc23ca96f0d835bbd83cb98bda3",
+        "usable_hours_in_lookback": 70
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 20:00:00.000",
+        "latitude": 41.7547,
+        "longitude": -87.7136,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "4acfa53b6790311dc39253357064919fa9d72179b7467ea27ceca47f959406b7",
+        "site_name": "CHI_COM",
+        "source_id": "170310076",
+        "source_record_id": "629d95a8d3c39b0644479c4a35c74924c162dd6f5df87ae4c2a7583fe545d22d",
+        "source_snapshot_id": "fb5669cee9cca027dc868cc2e752c4fa84575dc23ca96f0d835bbd83cb98bda3",
+        "usable_hours_in_lookback": 70
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 20:00:00.000",
+        "latitude": 41.7714,
+        "longitude": -88.1522,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "283cfc8131273aba8e6e5b78f78589eb9cc1c4a5596e49e116f8abe03429c17b",
+        "site_name": "Naperville",
+        "source_id": "170434002",
+        "source_record_id": "6fbe3f555bde5fa79038069fb1005471777a3a01f44d16dcab2f669b6ed01151",
+        "source_snapshot_id": "fb5669cee9cca027dc868cc2e752c4fa84575dc23ca96f0d835bbd83cb98bda3",
+        "usable_hours_in_lookback": 70
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 20:00:00.000",
+        "latitude": 41.78276,
+        "longitude": -87.80537,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "33409b472f30710a10427fe2b659f02823b2890283dece507d16ab6dd27ceb3c",
+        "site_name": "Summit",
+        "source_id": "840170313301",
+        "source_record_id": "06ed176eecad45732d576b15a691e8581e3683015f8f97540793e3df2e3927fc",
+        "source_snapshot_id": "fb5669cee9cca027dc868cc2e752c4fa84575dc23ca96f0d835bbd83cb98bda3",
+        "usable_hours_in_lookback": 70
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 20:00:00.000",
+        "latitude": 41.78471,
+        "longitude": -88.2422,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "0586c6dfbec6b0e3a070b14080fa1d1bc888a1b056cbd65e6048f3190b056a81",
+        "site_name": "Aurora",
+        "source_id": "840170890007",
+        "source_record_id": "2ab2f06579808f9b53ea7812b3c1779a01bcfe5e369b346b5c96147dadf61be9",
+        "source_snapshot_id": "fb5669cee9cca027dc868cc2e752c4fa84575dc23ca96f0d835bbd83cb98bda3",
+        "usable_hours_in_lookback": 70
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 20:00:00.000",
+        "latitude": 41.80117,
+        "longitude": -87.83194,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "138ced639d2b670cd6e34ce9a934e29d7694daf37e7a0f428df7e06b77018fec",
+        "site_name": "McCook",
+        "source_id": "840170311016",
+        "source_record_id": "af64d40546894d4176af1539afde08d73e289074be82496c699e3476c7bfd369",
+        "source_snapshot_id": "fb5669cee9cca027dc868cc2e752c4fa84575dc23ca96f0d835bbd83cb98bda3",
+        "usable_hours_in_lookback": 70
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 20:00:00.000",
+        "latitude": 41.864329,
+        "longitude": -87.748826,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "8702a7ed7fe95f3acd2809c67fa53e44709308244a9f8f529a04a1dd6e0fc9a2",
+        "site_name": "Cicero Liberty",
+        "source_id": "170316005",
+        "source_record_id": "993d2edbd6db9f8bca3fc1e7d95d3712633bc6c541435da0f693084846682668",
+        "source_snapshot_id": "fb5669cee9cca027dc868cc2e752c4fa84575dc23ca96f0d835bbd83cb98bda3",
+        "usable_hours_in_lookback": 70
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 20:00:00.000",
+        "latitude": 41.9136,
+        "longitude": -87.7239,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "fe509e5255bfa296fba6428e7c87fac19333ce357092cc71aafe8e777a0ab0d9",
+        "site_name": "CHI_SP",
+        "source_id": "170310057",
+        "source_record_id": "ff6557b5a4dd0525ff7d830a18de7b2c2756c9d6d2d82f4f94ab1995be837b5f",
+        "source_snapshot_id": "fb5669cee9cca027dc868cc2e752c4fa84575dc23ca96f0d835bbd83cb98bda3",
+        "usable_hours_in_lookback": 70
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 20:00:00.000",
+        "latitude": 41.965,
+        "longitude": -87.8761,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "5b2041c6ca64b2ab7996993a92f2795452e7c1ab3369059794afec7df3a4446d",
+        "site_name": "SCHILPRK",
+        "source_id": "170313103",
+        "source_record_id": "282edd4e890f962215885292a4d7e3101a80ec6f912493c27acbed76b325a80a",
+        "source_snapshot_id": "fb5669cee9cca027dc868cc2e752c4fa84575dc23ca96f0d835bbd83cb98bda3",
+        "usable_hours_in_lookback": 70
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 20:00:00.000",
+        "latitude": 41.96548,
+        "longitude": -87.74992,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "cf1a9ed70e8c78753685636fb6f76eb275c0c8eda01b49ddb052670eda6dfbfe",
+        "site_name": "CHI_MAYFAIR",
+        "source_id": "840170310052",
+        "source_record_id": "b143da1acaa2c0e4dfe728077adff0d3bb00ee86fad88711e81f787039c41de5",
+        "source_snapshot_id": "fb5669cee9cca027dc868cc2e752c4fa84575dc23ca96f0d835bbd83cb98bda3",
+        "usable_hours_in_lookback": 70
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 20:00:00.000",
+        "latitude": 42.02131,
+        "longitude": -88.28298,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "5ac1b814fe8f5f988923477b4a12189312d6178aeb87c904ea85d8b5cfc4577d",
+        "site_name": "Elgin_DMV",
+        "source_id": "840170890124",
+        "source_record_id": "18b8094e88a0102fd5e98d0497869b595e2a7ebe82fcf3b9b9bf053ce48aa095",
+        "source_snapshot_id": "fb5669cee9cca027dc868cc2e752c4fa84575dc23ca96f0d835bbd83cb98bda3",
+        "usable_hours_in_lookback": 70
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 20:00:00.000",
+        "latitude": 42.0603,
+        "longitude": -87.8631,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "a5ab4d9a1508fa03a91bb6032e94c456ee65a6d35b2d6ada9f7d23de5ced07e9",
+        "site_name": "DESPLNS",
+        "source_id": "170314007",
+        "source_record_id": "532dee3a5f1e2dade4e6a512dc7f165273c2413a696a5c83d8925dbd5f6753bc",
+        "source_snapshot_id": "fb5669cee9cca027dc868cc2e752c4fa84575dc23ca96f0d835bbd83cb98bda3",
+        "usable_hours_in_lookback": 67
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 20:00:00.000",
+        "latitude": 42.1406,
+        "longitude": -87.7994,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "ed7bf06ae4de61534a321affa56918da7f91acacb96e539bf455d6cca4034233",
+        "site_name": "NORTHBRK",
+        "source_id": "170314201",
+        "source_record_id": "e4d5ab41c84b54e3a82cef4c5d9bb2024a5b77916cf69797c548736d4d396bd3",
+        "source_snapshot_id": "fb5669cee9cca027dc868cc2e752c4fa84575dc23ca96f0d835bbd83cb98bda3",
+        "usable_hours_in_lookback": 70
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 20:00:00.000",
+        "latitude": 42.2211,
+        "longitude": -88.2411,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "d370b0cbd893962be860d30578e3fed86a0e4f0bafbc020d1c50d1e4f4acf5d0",
+        "site_name": "CARY",
+        "source_id": "171110001",
+        "source_record_id": "15b0df86825a15e4402a47183feb5d750016e617b0227793a8c778f86b6e9bba",
+        "source_snapshot_id": "fb5669cee9cca027dc868cc2e752c4fa84575dc23ca96f0d835bbd83cb98bda3",
+        "usable_hours_in_lookback": 70
+      }
+    ],
+    "epa": [
+      {
+        "afternoon_hours": 1001,
+        "first_paired_date": "2025-06-01",
+        "last_paired_date": "2026-04-30",
+        "latitude": 41.60666,
+        "longitude": -87.30494,
+        "morning_hours": 1001,
+        "paired_dates": 334,
+        "paired_years": 2,
+        "site_key": "18-089-0022",
+        "source_id": "18-089-0022-88101-04"
+      },
+      {
+        "afternoon_hours": 1169,
+        "first_paired_date": "2022-10-01",
+        "last_paired_date": "2023-10-31",
+        "latitude": 41.96519,
+        "longitude": -87.87627,
+        "morning_hours": 1168,
+        "paired_dates": 389,
+        "paired_years": 2,
+        "site_key": "17-031-3103",
+        "source_id": "17-031-3103-88101-23"
+      },
+      {
+        "afternoon_hours": 1178,
+        "first_paired_date": "2025-04-01",
+        "last_paired_date": "2026-04-30",
+        "latitude": 41.78277,
+        "longitude": -87.80538,
+        "morning_hours": 1171,
+        "paired_dates": 390,
+        "paired_years": 2,
+        "site_key": "17-031-3301",
+        "source_id": "17-031-3301-88101-03"
+      },
+      {
+        "afternoon_hours": 1343,
+        "first_paired_date": "2025-01-01",
+        "last_paired_date": "2026-04-30",
+        "latitude": 41.7514,
+        "longitude": -87.71349,
+        "morning_hours": 1344,
+        "paired_dates": 446,
+        "paired_years": 2,
+        "site_key": "17-031-0076",
+        "source_id": "17-031-0076-88101-03"
+      },
+      {
+        "afternoon_hours": 1361,
+        "first_paired_date": "2025-02-01",
+        "last_paired_date": "2026-04-30",
+        "latitude": 41.67099,
+        "longitude": -87.73246,
+        "morning_hours": 1358,
+        "paired_dates": 454,
+        "paired_years": 2,
+        "site_key": "17-031-0001",
+        "source_id": "17-031-0001-88101-03"
+      },
+      {
+        "afternoon_hours": 1362,
+        "first_paired_date": "2025-02-01",
+        "last_paired_date": "2026-04-30",
+        "latitude": 41.86443,
+        "longitude": -87.7489,
+        "morning_hours": 1362,
+        "paired_dates": 454,
+        "paired_years": 2,
+        "site_key": "17-031-6005",
+        "source_id": "17-031-6005-88101-03"
+      },
+      {
+        "afternoon_hours": 1446,
+        "first_paired_date": "2025-01-01",
+        "last_paired_date": "2026-04-30",
+        "latitude": 41.68717,
+        "longitude": -87.53932,
+        "morning_hours": 1438,
+        "paired_dates": 480,
+        "paired_years": 2,
+        "site_key": "17-031-0022",
+        "source_id": "17-031-0022-88101-03"
+      },
+      {
+        "afternoon_hours": 1545,
+        "first_paired_date": "2024-12-03",
+        "last_paired_date": "2026-04-30",
+        "latitude": 41.91274,
+        "longitude": -87.72267,
+        "morning_hours": 1540,
+        "paired_dates": 514,
+        "paired_years": 3,
+        "site_key": "17-031-0057",
+        "source_id": "17-031-0057-88101-03"
+      },
+      {
+        "afternoon_hours": 1638,
+        "first_paired_date": "2024-11-01",
+        "last_paired_date": "2026-04-30",
+        "latitude": 41.78472,
+        "longitude": -88.32937,
+        "morning_hours": 1634,
+        "paired_dates": 545,
+        "paired_years": 3,
+        "site_key": "17-089-0007",
+        "source_id": "17-089-0007-88101-03"
+      },
+      {
+        "afternoon_hours": 16383,
+        "first_paired_date": "2009-10-10",
+        "last_paired_date": "2026-04-29",
+        "latitude": 41.60666,
+        "longitude": -87.30494,
+        "morning_hours": 16381,
+        "paired_dates": 5364,
+        "paired_years": 18,
+        "site_key": "18-089-0022",
+        "source_id": "18-089-0022-88101-03"
+      },
+      {
+        "afternoon_hours": 1671,
+        "first_paired_date": "2024-10-04",
+        "last_paired_date": "2026-04-30",
+        "latitude": 41.96549,
+        "longitude": -87.74993,
+        "morning_hours": 1667,
+        "paired_dates": 554,
+        "paired_years": 3,
+        "site_key": "17-031-0052",
+        "source_id": "17-031-0052-88101-03"
+      },
+      {
+        "afternoon_hours": 1725,
+        "first_paired_date": "2024-10-04",
+        "last_paired_date": "2026-04-30",
+        "latitude": 42.02131,
+        "longitude": -88.28299,
+        "morning_hours": 1716,
+        "paired_dates": 572,
+        "paired_years": 3,
+        "site_key": "17-089-0124",
+        "source_id": "17-089-0124-88101-03"
+      },
+      {
+        "afternoon_hours": 1902,
+        "first_paired_date": "2021-09-14",
+        "last_paired_date": "2023-06-30",
+        "latitude": 41.59443,
+        "longitude": -87.49504,
+        "morning_hours": 1889,
+        "paired_dates": 628,
+        "paired_years": 3,
+        "site_key": "18-089-0036",
+        "source_id": "18-089-0036-88101-24"
+      },
+      {
+        "afternoon_hours": 2310,
+        "first_paired_date": "2021-09-10",
+        "last_paired_date": "2023-10-31",
+        "latitude": 42.06029,
+        "longitude": -87.86323,
+        "morning_hours": 2302,
+        "paired_dates": 764,
+        "paired_years": 3,
+        "site_key": "17-031-4007",
+        "source_id": "17-031-4007-88101-23"
+      },
+      {
+        "afternoon_hours": 2355,
+        "first_paired_date": "2021-08-20",
+        "last_paired_date": "2023-10-31",
+        "latitude": 41.52689,
+        "longitude": -88.11647,
+        "morning_hours": 2348,
+        "paired_dates": 780,
+        "paired_years": 3,
+        "site_key": "17-197-1002",
+        "source_id": "17-197-1002-88101-23"
+      },
+      {
+        "afternoon_hours": 2385,
+        "first_paired_date": "2021-08-20",
+        "last_paired_date": "2023-11-06",
+        "latitude": 41.77107,
+        "longitude": -88.15253,
+        "morning_hours": 2384,
+        "paired_dates": 793,
+        "paired_years": 3,
+        "site_key": "17-043-4002",
+        "source_id": "17-043-4002-88101-23"
+      },
+      {
+        "afternoon_hours": 2495,
+        "first_paired_date": "2024-01-11",
+        "last_paired_date": "2026-04-30",
+        "latitude": 41.80118,
+        "longitude": -87.83235,
+        "morning_hours": 2488,
+        "paired_dates": 828,
+        "paired_years": 3,
+        "site_key": "17-031-1016",
+        "source_id": "17-031-1016-88101-03"
+      },
+      {
+        "afternoon_hours": 2575,
+        "first_paired_date": "2021-06-10",
+        "last_paired_date": "2023-10-31",
+        "latitude": 42.22144,
+        "longitude": -88.24221,
+        "morning_hours": 2571,
+        "paired_dates": 854,
+        "paired_years": 3,
+        "site_key": "17-111-0001",
+        "source_id": "17-111-0001-88101-23"
+      },
+      {
+        "afternoon_hours": 2575,
+        "first_paired_date": "2021-06-25",
+        "last_paired_date": "2023-10-31",
+        "latitude": 41.22154,
+        "longitude": -88.19097,
+        "morning_hours": 2570,
+        "paired_dates": 857,
+        "paired_years": 3,
+        "site_key": "17-197-1011",
+        "source_id": "17-197-1011-88101-23"
+      },
+      {
+        "afternoon_hours": 2577,
+        "first_paired_date": "2021-06-25",
+        "last_paired_date": "2023-10-31",
+        "latitude": 41.57862,
+        "longitude": -87.55741,
+        "morning_hours": 2575,
+        "paired_dates": 859,
+        "paired_years": 3,
+        "site_key": "17-031-0119",
+        "source_id": "17-031-0119-88101-23"
+      },
+      {
+        "afternoon_hours": 2610,
+        "first_paired_date": "2021-06-04",
+        "last_paired_date": "2023-10-31",
+        "latitude": 42.14,
+        "longitude": -87.79923,
+        "morning_hours": 2608,
+        "paired_dates": 869,
+        "paired_years": 3,
+        "site_key": "17-031-4201",
+        "source_id": "17-031-4201-88101-23"
+      },
+      {
+        "afternoon_hours": 2614,
+        "first_paired_date": "2023-11-01",
+        "last_paired_date": "2026-04-30",
+        "latitude": 42.22144,
+        "longitude": -88.24221,
+        "morning_hours": 2612,
+        "paired_dates": 868,
+        "paired_years": 4,
+        "site_key": "17-111-0001",
+        "source_id": "17-111-0001-88101-03"
+      },
+      {
+        "afternoon_hours": 2651,
+        "first_paired_date": "2023-11-01",
+        "last_paired_date": "2026-04-30",
+        "latitude": 41.96519,
+        "longitude": -87.87627,
+        "morning_hours": 2645,
+        "paired_dates": 882,
+        "paired_years": 4,
+        "site_key": "17-031-3103",
+        "source_id": "17-031-3103-88101-03"
+      },
+      {
+        "afternoon_hours": 3069,
+        "first_paired_date": "2023-07-01",
+        "last_paired_date": "2026-04-30",
+        "latitude": 41.6535,
+        "longitude": -87.43556,
+        "morning_hours": 3065,
+        "paired_dates": 1020,
+        "paired_years": 4,
+        "site_key": "18-089-0034",
+        "source_id": "18-089-0034-88101-03"
+      },
+      {
+        "afternoon_hours": 3074,
+        "first_paired_date": "2023-07-01",
+        "last_paired_date": "2026-04-30",
+        "latitude": 41.59443,
+        "longitude": -87.49504,
+        "morning_hours": 3067,
+        "paired_dates": 1021,
+        "paired_years": 4,
+        "site_key": "18-089-0036",
+        "source_id": "18-089-0036-88101-03"
+      },
+      {
+        "afternoon_hours": 3092,
+        "first_paired_date": "2023-07-01",
+        "last_paired_date": "2026-04-30",
+        "latitude": 41.59443,
+        "longitude": -87.49504,
+        "morning_hours": 3085,
+        "paired_dates": 1028,
+        "paired_years": 4,
+        "site_key": "18-089-0036",
+        "source_id": "18-089-0036-88101-04"
+      },
+      {
+        "afternoon_hours": 3836,
+        "first_paired_date": "2008-11-01",
+        "last_paired_date": "2014-05-20",
+        "latitude": 41.58639,
+        "longitude": -87.47554,
+        "morning_hours": 3556,
+        "paired_dates": 1146,
+        "paired_years": 7,
+        "site_key": "18-089-2004",
+        "source_id": "18-089-2004-88101-03"
+      },
+      {
+        "afternoon_hours": 3966,
+        "first_paired_date": "2019-11-01",
+        "last_paired_date": "2023-06-30",
+        "latitude": 41.6535,
+        "longitude": -87.43556,
+        "morning_hours": 3956,
+        "paired_dates": 1316,
+        "paired_years": 5,
+        "site_key": "18-089-0034",
+        "source_id": "18-089-0034-88101-23"
+      },
+      {
+        "afternoon_hours": 5132,
+        "first_paired_date": "2019-03-01",
+        "last_paired_date": "2026-04-30",
+        "latitude": 41.57862,
+        "longitude": -87.55741,
+        "morning_hours": 5157,
+        "paired_dates": 1716,
+        "paired_years": 7,
+        "site_key": "17-031-0119",
+        "source_id": "17-031-0119-88101-03"
+      },
+      {
+        "afternoon_hours": 5739,
+        "first_paired_date": "2018-02-01",
+        "last_paired_date": "2023-06-30",
+        "latitude": 41.59443,
+        "longitude": -87.49504,
+        "morning_hours": 5632,
+        "paired_dates": 1877,
+        "paired_years": 6,
+        "site_key": "18-089-0036",
+        "source_id": "18-089-0036-88101-23"
+      },
+      {
+        "afternoon_hours": 6118,
+        "first_paired_date": "2018-01-01",
+        "last_paired_date": "2026-04-30",
+        "latitude": 41.52689,
+        "longitude": -88.11647,
+        "morning_hours": 6217,
+        "paired_dates": 2054,
+        "paired_years": 8,
+        "site_key": "17-197-1002",
+        "source_id": "17-197-1002-88101-03"
+      },
+      {
+        "afternoon_hours": 6288,
+        "first_paired_date": "2016-12-01",
+        "last_paired_date": "2026-04-30",
+        "latitude": 42.14,
+        "longitude": -87.79923,
+        "morning_hours": 6434,
+        "paired_dates": 2110,
+        "paired_years": 9,
+        "site_key": "17-031-4201",
+        "source_id": "17-031-4201-88101-03"
+      },
+      {
+        "afternoon_hours": 6289,
+        "first_paired_date": "2017-10-01",
+        "last_paired_date": "2026-04-30",
+        "latitude": 41.77107,
+        "longitude": -88.15253,
+        "morning_hours": 6343,
+        "paired_dates": 2095,
+        "paired_years": 9,
+        "site_key": "17-043-4002",
+        "source_id": "17-043-4002-88101-03"
+      },
+      {
+        "afternoon_hours": 6659,
+        "first_paired_date": "2016-12-15",
+        "last_paired_date": "2026-04-30",
+        "latitude": 42.06029,
+        "longitude": -87.86323,
+        "morning_hours": 6671,
+        "paired_dates": 2191,
+        "paired_years": 10,
+        "site_key": "17-031-4007",
+        "source_id": "17-031-4007-88101-03"
+      },
+      {
+        "afternoon_hours": 6925,
+        "first_paired_date": "2016-10-19",
+        "last_paired_date": "2026-04-30",
+        "latitude": 41.22154,
+        "longitude": -88.19097,
+        "morning_hours": 7123,
+        "paired_dates": 2318,
+        "paired_years": 10,
+        "site_key": "17-197-1011",
+        "source_id": "17-197-1011-88101-03"
+      }
+    ],
+    "purpleair": [
+      {
+        "latest_usable_hour_utc": "2026-12-05 20:00:00.000",
+        "latitude": 41.51706,
+        "longitude": -88.1066,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "afb2070e4dd10e8de80e8091fb38bd35913f91ff207bee1f2d78511c2b21cbaf",
+        "source_id": "287190",
+        "usable_hours_in_lookback": 24
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 20:00:00.000",
+        "latitude": 41.53297,
+        "longitude": -88.09847,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "f871110494913a49d371c72b62d3253c5c063f95213dd54e08e22ea55fd7504b",
+        "source_id": "288452",
+        "usable_hours_in_lookback": 23
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 20:00:00.000",
+        "latitude": 41.67423,
+        "longitude": -87.82735,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "c6aff53149740842cfacde1c4dff185596c2d9c4e2b8d5e83ea03d81cbb0a6e7",
+        "source_id": "325302",
+        "usable_hours_in_lookback": 23
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 20:00:00.000",
+        "latitude": 41.71845,
+        "longitude": -87.55261,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "7138ba989ede51390a585a3b61e52b3cfcd4b95631f8ac51b705ff48d3fc7802",
+        "source_id": "175455",
+        "usable_hours_in_lookback": 23
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 20:00:00.000",
+        "latitude": 41.74395,
+        "longitude": -88.24929,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "6d1fb50368e66db217a5964dd9a518d537607ffe99f4c077ae1c594ac346f72a",
+        "source_id": "312091",
+        "usable_hours_in_lookback": 23
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 20:00:00.000",
+        "latitude": 41.75397,
+        "longitude": -88.13921,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "e303b9e6bfcd4538a090979ab019ea6c3c170a6af237b77c4b8bfb484bec8d4c",
+        "source_id": "314513",
+        "usable_hours_in_lookback": 22
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 20:00:00.000",
+        "latitude": 41.77707,
+        "longitude": -88.1565,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "3a241335aca4180574d87709754e4bbfd2a1e29ab9be05aa3a894a6094971aee",
+        "source_id": "164317",
+        "usable_hours_in_lookback": 19
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 20:00:00.000",
+        "latitude": 41.79569,
+        "longitude": -87.67447,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "502b921d61f6422f405e2af1cf7b46b9a099ba5287e5e8e002d785db59706a25",
+        "source_id": "244039",
+        "usable_hours_in_lookback": 12
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 20:00:00.000",
+        "latitude": 41.83136,
+        "longitude": -87.81279,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "1443d1542770adb4d1fda7014c86a02dc1ed8d00294b670bcc2cdd5c1fcf2afb",
+        "source_id": "254189",
+        "usable_hours_in_lookback": 24
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 20:00:00.000",
+        "latitude": 41.84722,
+        "longitude": -87.6936,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "254fbc3305801e30b5315118b9462b23562c51d4f849ba97b1910d127801fa01",
+        "source_id": "280642",
+        "usable_hours_in_lookback": 20
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 20:00:00.000",
+        "latitude": 41.90011,
+        "longitude": -87.68288,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "0be6ac359ac653de0152920493d41b89eb83aa86e97dfa90a0f0737cc0a699de",
+        "source_id": "87741",
+        "usable_hours_in_lookback": 24
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 20:00:00.000",
+        "latitude": 41.93369,
+        "longitude": -87.71961,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "8c4943631ce82ac72b93c96a7e53c6070d444d167d35a3d6d44c61725ab1df05",
+        "source_id": "192837",
+        "usable_hours_in_lookback": 24
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 20:00:00.000",
+        "latitude": 41.97209,
+        "longitude": -87.86852,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "90fde279f5a65f0404ff1d25bb6cf3895b5886b84b75fa5f32b418a806789d7d",
+        "source_id": "175417",
+        "usable_hours_in_lookback": 22
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 20:00:00.000",
+        "latitude": 42.07733,
+        "longitude": -87.82239,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "b7a3d2ff149ae60418e8b0bcfd8f397d6a5f4462c5d80ef712e86cdee65720f4",
+        "source_id": "247067",
+        "usable_hours_in_lookback": 24
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 20:00:00.000",
+        "latitude": 42.111,
+        "longitude": -87.75134,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "61fdcba80bdadbdaf5d58693f35b82c0768558e8911fd206f9cd98b356508503",
+        "source_id": "304088",
+        "usable_hours_in_lookback": 24
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 21:00:00.000",
+        "latitude": 41.64164,
+        "longitude": -87.46287,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "ffcd1570ed927f9e17fb047e331e307490bd29581a1685a730442a18544460f4",
+        "source_id": "185079",
+        "usable_hours_in_lookback": 25
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 21:00:00.000",
+        "latitude": 41.83532,
+        "longitude": -87.73518,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "a91b0fb7c26003050bb740b75ca3170d57278252062c93b985d2542b6c126f66",
+        "source_id": "195219",
+        "usable_hours_in_lookback": 23
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 21:00:00.000",
+        "latitude": 41.975,
+        "longitude": -87.712,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "dc61c066faf9ffcf6bdb61fffc3772736f53036ad896609a9a47acb98e2b6804",
+        "source_id": "271809",
+        "usable_hours_in_lookback": 25
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 21:00:00.000",
+        "latitude": 41.98028,
+        "longitude": -87.71708,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "bbe6901e63178a2dfe4dd7b635195dd29e22856c3b3ac7e78cfbf4a9ffa6b8f2",
+        "source_id": "101643",
+        "usable_hours_in_lookback": 25
+      },
+      {
+        "latest_usable_hour_utc": "2026-12-05 21:00:00.000",
+        "latitude": 42.09102,
+        "longitude": -87.86425,
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "row_hash": "05b217ebc1477633342e86b4b263f2427208b12d934f552726cd4726b4f4b5b4",
+        "source_id": "310731",
+        "usable_hours_in_lookback": 25
+      }
+    ],
+    "silver_batch": [
+      {
+        "batch": "aq-live-20261204202007-668f0773",
+        "bronze_row_count": 26335,
+        "commit_generation": "1796415826418222",
+        "commit_sha256": "e57b4542acb2a234529ad8ca76e884ff77a8545a506341dc2ca5050b06eb416f",
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "processed_at_utc": "2026-12-04 22:30:38.472"
+      },
+      {
+        "batch": "aq-live-20261204212850-76ae0f1b",
+        "bronze_row_count": 131120,
+        "commit_generation": "1796419917733035",
+        "commit_sha256": "6c9b5a6ad075e9327212c72f1313a51aa054b94673d31f5baefe406bd3004b45",
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "processed_at_utc": "2026-12-04 22:30:38.472"
+      },
+      {
+        "batch": "aq-live-20261204213746-ee47288d",
+        "bronze_row_count": 3126744,
+        "commit_generation": "1796421011722228",
+        "commit_sha256": "e918fcefb7455dd5ad2b5c6c31573ff2d2e2fa24ca26c754aeaf878f635819bd",
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "processed_at_utc": "2026-12-04 22:30:38.472"
+      },
+      {
+        "batch": "aq-live-20261204215126-f9c42ae8",
+        "bronze_row_count": 5108214,
+        "commit_generation": "1796422093064304",
+        "commit_sha256": "cc057e0450ff104f8e251e4409b7caf0d4da696d3f057e0a3a54fbdf78c35cec",
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "processed_at_utc": "2026-12-04 22:30:38.472"
+      },
+      {
+        "batch": "aq-live-20261204225152-7f468677",
+        "bronze_row_count": 4689494,
+        "commit_generation": "1796425655599424",
+        "commit_sha256": "26781a3de4c63e1ec3a0390d4a6b146cc15bf9ffa786a4086baa6ebc8a05cbff",
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "processed_at_utc": "2026-12-04 23:08:46.569"
+      },
+      {
+        "batch": "aq-live-20261204235153-f286c9c3",
+        "bronze_row_count": 4715664,
+        "commit_generation": "1796429286242701",
+        "commit_sha256": "47472b7591af36728066712e4955a0cebe16f68bcd2a66bcfb363cd5f16f8478",
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "processed_at_utc": "2026-12-05 00:09:15.001"
+      },
+      {
+        "batch": "aq-live-20261205005218-57b6d94f",
+        "bronze_row_count": 4715664,
+        "commit_generation": "1796432837284044",
+        "commit_sha256": "01439988162a49bb592450bf3bc6f1895baa4384e02489fa22407b90e3f76509",
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "processed_at_utc": "2026-12-05 01:08:26.284"
+      },
+      {
+        "batch": "aq-live-20261205015200-978f2f25",
+        "bronze_row_count": 4715940,
+        "commit_generation": "1796436512709878",
+        "commit_sha256": "ec86c7d09e434ccc7ed9bfd9a77a3117beab7b0c291817e8caf8cfd31adb13a4",
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "processed_at_utc": "2026-12-05 02:09:40.904"
+      },
+      {
+        "batch": "aq-live-20261205025158-32d94278",
+        "bronze_row_count": 4742488,
+        "commit_generation": "1796440140484157",
+        "commit_sha256": "3d4e8fd685fef5ff2d20c6470d00adbc1ed5525292224a9072dc51771099ae5b",
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "processed_at_utc": "2026-12-05 03:10:09.931"
+      },
+      {
+        "batch": "aq-live-20261205035148-e57ec94d",
+        "bronze_row_count": 4716312,
+        "commit_generation": "1796443649799973",
+        "commit_sha256": "4ece9082a2d2aee875f66ff4d443e7e1cffcf08584bf0d8c2cf0bd26aae5b363",
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "processed_at_utc": "2026-12-05 04:08:39.110"
+      },
+      {
+        "batch": "aq-live-20261205045143-9582104d",
+        "bronze_row_count": 4716312,
+        "commit_generation": "1796447232487026",
+        "commit_sha256": "ec3594d7b1fea7e6a089f8cb806a5204c0f959f0197c91fb617aab6346570952",
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "processed_at_utc": "2026-12-05 05:08:22.966"
+      },
+      {
+        "batch": "aq-live-20261205055138-559e793d",
+        "bronze_row_count": 4716312,
+        "commit_generation": "1796450793665201",
+        "commit_sha256": "3336a77e886d939acbd33644b20d05e1d571b08289b178f19ac6541b32e03ed2",
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "processed_at_utc": "2026-12-05 06:07:57.016"
+      },
+      {
+        "batch": "aq-live-20261205065152-e15a0d89",
+        "bronze_row_count": 4690136,
+        "commit_generation": "1796454481718411",
+        "commit_sha256": "248a7c2d2560aa8cc0e7a039e03f8993d8a2febb717e9770aa19347704c04ac6",
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "processed_at_utc": "2026-12-05 07:09:12.851"
+      },
+      {
+        "batch": "aq-live-20261205075155-86f8744e",
+        "bronze_row_count": 4716312,
+        "commit_generation": "1796457998145779",
+        "commit_sha256": "0ed82fcdc6e8e138389ebc1be156cc244a24faff43d44c8ed12511c96bdaaf89",
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "processed_at_utc": "2026-12-05 08:07:54.279"
+      },
+      {
+        "batch": "aq-live-20261205085205-f46f248e",
+        "bronze_row_count": 4716312,
+        "commit_generation": "1796461634117167",
+        "commit_sha256": "a840c8d9847d1b12097770a70d51419ffc99561ae19c7631edefdc681f1debc7",
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "processed_at_utc": "2026-12-05 09:08:27.417"
+      },
+      {
+        "batch": "aq-live-20261205095157-720cf475",
+        "bronze_row_count": 4716312,
+        "commit_generation": "1796465230265763",
+        "commit_sha256": "4491efa7a9303ca765b3a01d0e1882bc94944bb0fc17caf2f8af53c54365f804",
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "processed_at_utc": "2026-12-05 10:08:20.192"
+      },
+      {
+        "batch": "aq-live-20261205105158-a670aebd",
+        "bronze_row_count": 4716312,
+        "commit_generation": "1796468878158483",
+        "commit_sha256": "56112aef4cc3bb04cd9f4abc7d89a7dd530fa0830fce37bf11615b1900b5a146",
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "processed_at_utc": "2026-12-05 11:09:15.120"
+      },
+      {
+        "batch": "aq-live-20261205115206-7b24426c",
+        "bronze_row_count": 4716312,
+        "commit_generation": "1796472481701197",
+        "commit_sha256": "42b06fce1ced93a58f8f3d721ce0e919abd2932890179b456804d96f8288f37d",
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "processed_at_utc": "2026-12-05 12:09:14.699"
+      },
+      {
+        "batch": "aq-live-20261205125201-69b05afc",
+        "bronze_row_count": 4716312,
+        "commit_generation": "1796476065437049",
+        "commit_sha256": "6e66097a9d50a821d3a2e2928f3a38f4674069d21aa310ff963f9df240b521e4",
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "processed_at_utc": "2026-12-05 13:08:57.600"
+      },
+      {
+        "batch": "aq-live-20261205135207-d146505e",
+        "bronze_row_count": 4716312,
+        "commit_generation": "1796479701502784",
+        "commit_sha256": "b607eec3f5f6f5900b7d3e3f18b668eca1c7502dc7ec7865218613613522961c",
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "processed_at_utc": "2026-12-05 14:09:41.147"
+      },
+      {
+        "batch": "aq-live-20261205145212-cce65147",
+        "bronze_row_count": 4716312,
+        "commit_generation": "1796483248219488",
+        "commit_sha256": "d5d95839e9f9124d73040d64d7faeab898a805e8a232732d0ba68a626493e6a4",
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "processed_at_utc": "2026-12-05 15:08:39.889"
+      },
+      {
+        "batch": "aq-live-20261205155158-0eb1337c",
+        "bronze_row_count": 4742488,
+        "commit_generation": "1796486910504805",
+        "commit_sha256": "3354dc6607cf24d3192ceca06df178dcddf647cbd86c0c92461fea69183ca558",
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "processed_at_utc": "2026-12-05 16:09:44.145"
+      },
+      {
+        "batch": "aq-live-20261205165150-6bde512f",
+        "bronze_row_count": 4716924,
+        "commit_generation": "1796490518480231",
+        "commit_sha256": "a871a15cd08246a9591ef328339f899e6695b01cc8f029ff798cf6b2be733448",
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "processed_at_utc": "2026-12-05 17:09:53.839"
+      },
+      {
+        "batch": "aq-live-20261205175159-487c0dec",
+        "bronze_row_count": 4690778,
+        "commit_generation": "1796494032370910",
+        "commit_sha256": "37244c2adcf3a9639605ebd64d04bbf729b460cf985c3590af317411a069c3c6",
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "processed_at_utc": "2026-12-05 18:08:27.040"
+      },
+      {
+        "batch": "aq-live-20261205185156-2e6d54d0",
+        "bronze_row_count": 4743142,
+        "commit_generation": "1796497634509802",
+        "commit_sha256": "da18d067828d0927df0ca212eb02636366882731c40fecd7cd64882851bb4afb",
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "processed_at_utc": "2026-12-05 19:08:25.601"
+      },
+      {
+        "batch": "aq-live-20261205195206-c5ca3f07",
+        "bronze_row_count": 4690778,
+        "commit_generation": "1796501282349501",
+        "commit_sha256": "d27f8fc5b8e94bbe020e9532c6b5662f5820ba0bdde6f689fde76735b66ead54",
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "processed_at_utc": "2026-12-05 20:09:15.413"
+      },
+      {
+        "batch": "aq-live-20261205205150-bb90866e",
+        "bronze_row_count": 4743142,
+        "commit_generation": "1796504871457430",
+        "commit_sha256": "0f8958150f37e333489fbb1a15e4bfcb69c02c1ba9747af5f0baeade0f190b0c",
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "processed_at_utc": "2026-12-05 21:09:07.389"
+      },
+      {
+        "batch": "aq-live-20261205215149-8cdbb123",
+        "bronze_row_count": 4716960,
+        "commit_generation": "1796508411026829",
+        "commit_sha256": "2c9558fcbef5653239bf19c173ad79ff76839bc4d2c8af926295351fdd6da50f",
+        "method_version": "silver-v1-aa2418d6738f8135",
+        "processed_at_utc": "2026-12-05 22:08:30.100"
+      }
+    ],
+    "warehouse_commit": [
+      {
+        "commit_generation": "1794262923562000",
+        "commit_sha256": "fa74c51e23674369359504fdd4dfb9b1a9f3eba10b33fbeba20bbd9764f582b7",
+        "loaded_at_utc": "2026-12-04 21:23:55.469",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 6988009,
+        "s12_batch": "aq-s12-2026-20261109221230",
+        "year": 2026
+      },
+      {
+        "commit_generation": "1796425360679779",
+        "commit_sha256": "34969e184bd06d87feb6e2660d0d7f5e22a8820c97b82074a93cedcbea00d050",
+        "loaded_at_utc": "2026-12-04 23:06:54.559",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 30888996,
+        "s12_batch": "aq-s12-2025-20261204223512",
+        "year": 2025
+      },
+      {
+        "commit_generation": "1796426674359460",
+        "commit_sha256": "c1ce8823e81937e569f45ba3f36cc87b0bc959617fd6def0e7102b6bfb0ee2e5",
+        "loaded_at_utc": "2026-12-04 23:32:59.259",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 31117155,
+        "s12_batch": "aq-s12-2024-20261204230745",
+        "year": 2024
+      },
+      {
+        "commit_generation": "1796428457537212",
+        "commit_sha256": "0710cacffe146cab49fbb88625ac402188f02ecc71fa64f787c9a675bba0251e",
+        "loaded_at_utc": "2026-12-04 23:58:32.908",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 32594107,
+        "s12_batch": "aq-s12-2023-20261204233627",
+        "year": 2023
+      },
+      {
+        "commit_generation": "1796429807401219",
+        "commit_sha256": "ed859eb8ad2d3ac175e3dc7eecb5e1d0298a9d2c352ba27f9be83efeac2cae98",
+        "loaded_at_utc": "2026-12-05 00:21:19.350",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 33118747,
+        "s12_batch": "aq-s12-2022-20261204235843",
+        "year": 2022
+      },
+      {
+        "commit_generation": "1796431156440534",
+        "commit_sha256": "ac6dfdc3e2dbe583f80c86fb5f63c40a744c7abbf316b5c2cc16a1c435a144fb",
+        "loaded_at_utc": "2026-12-05 00:43:46.774",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 32737893,
+        "s12_batch": "aq-s12-2021-20261205002134",
+        "year": 2021
+      },
+      {
+        "commit_generation": "1796432481409042",
+        "commit_sha256": "4e9846e9ecc93751cd5a0db219113cbe488b393a7f88a74dca4d1689d63f7333",
+        "loaded_at_utc": "2026-12-05 01:05:52.361",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 31901221,
+        "s12_batch": "aq-s12-2020-20261205004402",
+        "year": 2020
+      },
+      {
+        "commit_generation": "1796433771144739",
+        "commit_sha256": "4ea4e7c8d909b5272af436c912203d71fd01051a48b89fac937ce252744d0e12",
+        "loaded_at_utc": "2026-12-05 01:26:57.506",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 31367205,
+        "s12_batch": "aq-s12-2019-20261205010605",
+        "year": 2019
+      },
+      {
+        "commit_generation": "1796435001354450",
+        "commit_sha256": "5b4ba0559b433cb0dc8fe20a0fa9262774a5d6eb2159aabf273efac95545205e",
+        "loaded_at_utc": "2026-12-05 01:47:14.231",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 30530351,
+        "s12_batch": "aq-s12-2018-20261205012707",
+        "year": 2018
+      },
+      {
+        "commit_generation": "1796436230091400",
+        "commit_sha256": "99f1664d0c408e219705613d4b98a194a8587100f005c01113b7161f4d22b102",
+        "loaded_at_utc": "2026-12-05 02:07:47.608",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 29709624,
+        "s12_batch": "aq-s12-2017-20261205014724",
+        "year": 2017
+      },
+      {
+        "commit_generation": "1796437492033427",
+        "commit_sha256": "2a11a9d66be2115703e05af518d45c595b68147f2fa2e24ce9706cc909323df7",
+        "loaded_at_utc": "2026-12-05 02:28:42.832",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 28572376,
+        "s12_batch": "aq-s12-2016-20261205020757",
+        "year": 2016
+      },
+      {
+        "commit_generation": "1796438683337783",
+        "commit_sha256": "10049a500a78b64aa287a96373a3c6d77d190d377d8f8d90abd1c9f290938fbb",
+        "loaded_at_utc": "2026-12-05 02:48:22.760",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 28141745,
+        "s12_batch": "aq-s12-2015-20261205022853",
+        "year": 2015
+      },
+      {
+        "commit_generation": "1796439860289914",
+        "commit_sha256": "761182b2bbcac36f0469bb7aca7baff483edeb3855907d06c95e990617c7c944",
+        "loaded_at_utc": "2026-12-05 03:08:09.152",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 27697760,
+        "s12_batch": "aq-s12-2014-20261205024834",
+        "year": 2014
+      },
+      {
+        "commit_generation": "1796441088395587",
+        "commit_sha256": "b86f0facb6ae50ad079e11297bf90354e4bde85a8ff25fc0cd1061af059299ae",
+        "loaded_at_utc": "2026-12-05 03:28:31.362",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 27282592,
+        "s12_batch": "aq-s12-2013-20261205030820",
+        "year": 2013
+      },
+      {
+        "commit_generation": "1796442241464469",
+        "commit_sha256": "13e8fc2eb4324637b0e33d5cc54c999956004f3ac8163d983ed13dd4c7abbfc4",
+        "loaded_at_utc": "2026-12-05 03:48:11.006",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 26597369,
+        "s12_batch": "aq-s12-2012-20261205032844",
+        "year": 2012
+      },
+      {
+        "commit_generation": "1796443417728300",
+        "commit_sha256": "2d764e49df43b3a1cf068d80e33194b6de34de95559c17e14c5b486cfbd35dfb",
+        "loaded_at_utc": "2026-12-05 04:07:14.608",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 25918683,
+        "s12_batch": "aq-s12-2011-20261205034824",
+        "year": 2011
+      },
+      {
+        "commit_generation": "1796444526131042",
+        "commit_sha256": "275effe47ad7b624aa7ca4f75d665f5aaff832292d865caf2d00460cfc81aeb0",
+        "loaded_at_utc": "2026-12-05 04:25:35.013",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 25151959,
+        "s12_batch": "aq-s12-2010-20261205040725",
+        "year": 2010
+      },
+      {
+        "commit_generation": "1796445595799390",
+        "commit_sha256": "846ab6ff2a919f6c0b0892c79b028d8a2e9ab9267874a01880af922c19b69e2e",
+        "loaded_at_utc": "2026-12-05 04:43:09.458",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 24367908,
+        "s12_batch": "aq-s12-2009-20261205042545",
+        "year": 2009
+      },
+      {
+        "commit_generation": "1796446621782688",
+        "commit_sha256": "5e54ebd4245da3d4f79f52528d3338bd379b98b53c2ef55a2cdd23cd88e6b5d2",
+        "loaded_at_utc": "2026-12-05 05:00:17.493",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 23982419,
+        "s12_batch": "aq-s12-2008-20261205044321",
+        "year": 2008
+      },
+      {
+        "commit_generation": "1796447647349486",
+        "commit_sha256": "91590a2a2a0bc88a45a3cc5505ad342374329d71080f11c557a6af7f11c7f97a",
+        "loaded_at_utc": "2026-12-05 05:17:31.293",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 23852307,
+        "s12_batch": "aq-s12-2007-20261205050030",
+        "year": 2007
+      },
+      {
+        "commit_generation": "1796448647568520",
+        "commit_sha256": "b54eb40f94dbeebd7ee9e5c28eb0cd27e1390a90aead4f5a9a6f1380c89e91f0",
+        "loaded_at_utc": "2026-12-05 05:34:05.633",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 23212164,
+        "s12_batch": "aq-s12-2006-20261205051741",
+        "year": 2006
+      },
+      {
+        "commit_generation": "1796449671544728",
+        "commit_sha256": "352300bc672d1f3d95cc58d8a6226233297cdd7cbc431c56442a0bffb73aa2cd",
+        "loaded_at_utc": "2026-12-05 05:51:13.000",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 23017103,
+        "s12_batch": "aq-s12-2005-20261205053416",
+        "year": 2005
+      },
+      {
+        "commit_generation": "1796450666592088",
+        "commit_sha256": "efb03777cc908c63d445667276760e0f9075a4017dda5dab8dbc9bb027b211c2",
+        "loaded_at_utc": "2026-12-05 06:07:50.586",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 22459358,
+        "s12_batch": "aq-s12-2004-20261205055122",
+        "year": 2004
+      },
+      {
+        "commit_generation": "1796451664863656",
+        "commit_sha256": "1dc0ae2abbae3f1e9445eb90136ebcacccc44d36da9bbd563f8b91eb3540e53c",
+        "loaded_at_utc": "2026-12-05 06:24:14.136",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 21886862,
+        "s12_batch": "aq-s12-2003-20261205060801",
+        "year": 2003
+      },
+      {
+        "commit_generation": "1796452648248697",
+        "commit_sha256": "ac3ab05f30a99c71984084fdfbf41b299407c13e28da4060730344a94fc3e6b3",
+        "loaded_at_utc": "2026-12-05 06:40:37.213",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 21774904,
+        "s12_batch": "aq-s12-2002-20261205062424",
+        "year": 2002
+      },
+      {
+        "commit_generation": "1796453630981809",
+        "commit_sha256": "26c4df94d90ac4b611aa691d76a557afeb37aae93962214998837cc6037699e2",
+        "loaded_at_utc": "2026-12-05 06:56:57.603",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 21496890,
+        "s12_batch": "aq-s12-2001-20261205064047",
+        "year": 2001
+      },
+      {
+        "commit_generation": "1796454581275895",
+        "commit_sha256": "6e6f343e2f6802a764d1f34e6330451cd9678a7bf1fe57fded6f2d046145ed7e",
+        "loaded_at_utc": "2026-12-05 07:12:36.216",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 21137073,
+        "s12_batch": "aq-s12-2000-20261205065707",
+        "year": 2000
+      },
+      {
+        "commit_generation": "1796455519017811",
+        "commit_sha256": "dbef86e2701ce51438ec7909ec3e21da52627679a744bca3681709d0b2cd4920",
+        "loaded_at_utc": "2026-12-05 07:28:16.765",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 20578171,
+        "s12_batch": "aq-s12-1999-20261205071247",
+        "year": 1999
+      },
+      {
+        "commit_generation": "1796456456797398",
+        "commit_sha256": "ec3c78319c32435f60dcda8245327657f35a91f038987dd9ca5f04e13d003496",
+        "loaded_at_utc": "2026-12-05 07:44:26.503",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 20867665,
+        "s12_batch": "aq-s12-1998-20261205072826",
+        "year": 1998
+      },
+      {
+        "commit_generation": "1796457456524440",
+        "commit_sha256": "349a751e5f7e7dd56efcd973348ca0ba8028add9f0bcbc8f43b690461edf3010",
+        "loaded_at_utc": "2026-12-05 08:00:41.453",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 20956633,
+        "s12_batch": "aq-s12-1997-20261205074435",
+        "year": 1997
+      },
+      {
+        "commit_generation": "1796458407796061",
+        "commit_sha256": "b17446ab1ecf8b91bfe7ac28f2e7788a528b809daeb62aaa730a2bda102f6104",
+        "loaded_at_utc": "2026-12-05 08:16:22.878",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 20587093,
+        "s12_batch": "aq-s12-1996-20261205080058",
+        "year": 1996
+      },
+      {
+        "commit_generation": "1796459283172617",
+        "commit_sha256": "e0f5f9a7544b40ffb925bdd3e314bdc881f46a1ccc3cdc29dab626fed359adaa",
+        "loaded_at_utc": "2026-12-05 08:30:56.019",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 20519849,
+        "s12_batch": "aq-s12-1995-20261205081633",
+        "year": 1995
+      },
+      {
+        "commit_generation": "1796460191455301",
+        "commit_sha256": "d29272c8d3acb640643f0e07cf12396466d08147c68be44c741c89463d2d64de",
+        "loaded_at_utc": "2026-12-05 08:46:07.119",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 20016747,
+        "s12_batch": "aq-s12-1994-20261205083107",
+        "year": 1994
+      },
+      {
+        "commit_generation": "1796462253570901",
+        "commit_sha256": "f8ec3b87706ce60f0cc708bbbb662ebabf475f0782c8e7ea84c71e0bfc7bc5e7",
+        "loaded_at_utc": "2026-12-05 21:38:29.039",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 19678642,
+        "s12_batch": "aq-s12-1993-20261205084616",
+        "year": 1993
+      },
+      {
+        "commit_generation": "1796507446442558",
+        "commit_sha256": "178624f1be838deec9be063b26dac34b26c162c5aad6a69b44a5164dced90c76",
+        "loaded_at_utc": "2026-12-05 21:53:32.038",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 19305580,
+        "s12_batch": "aq-s12-1992-20261205213843",
+        "year": 1992
+      },
+      {
+        "commit_generation": "1796508343735527",
+        "commit_sha256": "02d147a874da09c7445852c495b5beee1621ea4143b43f982e22fa6331b2d33c",
+        "loaded_at_utc": "2026-12-05 22:08:53.272",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 18728352,
+        "s12_batch": "aq-s12-1991-20261205215341",
+        "year": 1991
+      },
+      {
+        "commit_generation": "1796509204201537",
+        "commit_sha256": "2a666626f1ddab7656938f7131d2a6993282d923784cda89216109268a525c3d",
+        "loaded_at_utc": "2026-12-05 22:22:47.103",
+        "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+        "row_count": 18282990,
+        "s12_batch": "aq-s12-1990-20261205220904",
+        "year": 1990
+      }
+    ]
+  },
+  "venues": [
+    {
+      "activity_point": "Southfield",
+      "cpd_gisobjid": "3040",
+      "cpd_park_no": "100",
+      "latitude": 41.91407312,
+      "longitude": -87.62890447,
+      "region": "North",
+      "source_facility": "FOOTBALL/SOCCER COMBO FLD",
+      "source_sha256": "f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b",
+      "source_uri": "https://data.cityofchicago.org/d/eix4-gf83",
+      "venue_key": "lincoln_park",
+      "venue_name": "Lincoln Park"
+    },
+    {
+      "activity_point": "East football/soccer field",
+      "cpd_gisobjid": "3696",
+      "cpd_park_no": "147",
+      "latitude": 41.95509926,
+      "longitude": -87.76517469,
+      "region": "Northwest",
+      "source_facility": "FOOTBALL/SOCCER COMBO FLD",
+      "source_sha256": "f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b",
+      "source_uri": "https://data.cityofchicago.org/d/eix4-gf83",
+      "venue_key": "portage_park",
+      "venue_name": "Portage Park"
+    },
+    {
+      "activity_point": "Artificial turf field",
+      "cpd_gisobjid": "2669",
+      "cpd_park_no": "219",
+      "latitude": 41.90090963,
+      "longitude": -87.70307104,
+      "region": "West",
+      "source_facility": "ARTIFICIAL TURF REG",
+      "source_sha256": "f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b",
+      "source_uri": "https://data.cityofchicago.org/d/eix4-gf83",
+      "venue_key": "humboldt_park",
+      "venue_name": "Humboldt Park"
+    },
+    {
+      "activity_point": "Northwest football/soccer field",
+      "cpd_gisobjid": "2317",
+      "cpd_park_no": "204",
+      "latitude": 41.87791487,
+      "longitude": -87.71907187,
+      "region": "West",
+      "source_facility": "FOOTBALL/SOCCER COMBO FLD",
+      "source_sha256": "f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b",
+      "source_uri": "https://data.cityofchicago.org/d/eix4-gf83",
+      "venue_key": "garfield_park",
+      "venue_name": "Garfield Park"
+    },
+    {
+      "activity_point": "West football/soccer field",
+      "cpd_gisobjid": "2064",
+      "cpd_park_no": "218",
+      "latitude": 41.85795727,
+      "longitude": -87.69918896,
+      "region": "West",
+      "source_facility": "FOOTBALL/SOCCER COMBO FLD",
+      "source_sha256": "f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b",
+      "source_uri": "https://data.cityofchicago.org/d/eix4-gf83",
+      "venue_key": "douglass_park",
+      "venue_name": "Douglass Park"
+    },
+    {
+      "activity_point": "Central plaza",
+      "cpd_gisobjid": "6760",
+      "cpd_park_no": "24",
+      "latitude": 41.8758069054,
+      "longitude": -87.6197524975,
+      "region": "Downtown",
+      "source_facility": "PLAZA",
+      "source_sha256": "f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b",
+      "source_uri": "https://data.cityofchicago.org/d/eix4-gf83",
+      "venue_key": "grant_park",
+      "venue_name": "Grant Park"
+    },
+    {
+      "activity_point": "Boathouse riverfront anchor",
+      "cpd_gisobjid": "5791",
+      "cpd_park_no": "481",
+      "latitude": 41.8581774,
+      "longitude": -87.63453751,
+      "region": "Near South",
+      "source_facility": "BOAT LAUNCH NON-MOTORIZED",
+      "source_sha256": "f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b",
+      "source_uri": "https://data.cityofchicago.org/d/eix4-gf83",
+      "venue_key": "ping_tom_park",
+      "venue_name": "Ping Tom Memorial Park"
+    },
+    {
+      "activity_point": "Central football/soccer field",
+      "cpd_gisobjid": "4326",
+      "cpd_park_no": "21",
+      "latitude": 41.79793077,
+      "longitude": -87.61070262,
+      "region": "South",
+      "source_facility": "FOOTBALL/SOCCER COMBO FLD",
+      "source_sha256": "f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b",
+      "source_uri": "https://data.cityofchicago.org/d/eix4-gf83",
+      "venue_key": "washington_park",
+      "venue_name": "Washington Park"
+    },
+    {
+      "activity_point": "Southwest football/soccer field",
+      "cpd_gisobjid": "2747",
+      "cpd_park_no": "19",
+      "latitude": 41.77911604,
+      "longitude": -87.58283704,
+      "region": "South",
+      "source_facility": "FOOTBALL/SOCCER COMBO FLD",
+      "source_sha256": "f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b",
+      "source_uri": "https://data.cityofchicago.org/d/eix4-gf83",
+      "venue_key": "jackson_park",
+      "venue_name": "Jackson Park"
+    },
+    {
+      "activity_point": "Fitness course",
+      "cpd_gisobjid": "5735",
+      "cpd_park_no": "10",
+      "latitude": 41.77093983,
+      "longitude": -87.70071062,
+      "region": "Southwest",
+      "source_facility": "FITNESS COURSE",
+      "source_sha256": "f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b",
+      "source_uri": "https://data.cityofchicago.org/d/eix4-gf83",
+      "venue_key": "marquette_park",
+      "venue_name": "Marquette Park"
+    }
+  ],
+  "venues_sha256": "c223e57a2ce0e114cd31972b6d8c53bca1f8446607f2817814e5e380baa1ec12"
+}

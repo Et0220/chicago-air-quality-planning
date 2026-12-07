@@ -1,0 +1,163 @@
+{
+  "status": "verified",
+  "examples": [
+    {
+      "query_id": "01c8e0a6-020a-570b-0013-ceb200035156",
+      "rows": 6,
+      "sample": [
+        {
+          "venue_name": "Humboldt Park",
+          "session_window": "morning",
+          "mean_pm25_ug_m3": 10.537510137875099,
+          "paired_days": 411,
+          "epa_distance_km": 2.0883196736518146,
+          "shared_monitor": false
+        },
+        {
+          "venue_name": "Humboldt Park",
+          "session_window": "afternoon",
+          "mean_pm25_ug_m3": 9.497688564476887,
+          "paired_days": 411,
+          "epa_distance_km": 2.0883196736518146,
+          "shared_monitor": false
+        },
+        {
+          "venue_name": "Marquette Park",
+          "session_window": "morning",
+          "mean_pm25_ug_m3": 9.329886455798865,
+          "paired_days": 411,
+          "epa_distance_km": 2.4174980384245246,
+          "shared_monitor": false
+        },
+        {
+          "venue_name": "Marquette Park",
+          "session_window": "afternoon",
+          "mean_pm25_ug_m3": 8.282238442822385,
+          "paired_days": 411,
+          "epa_distance_km": 2.4174980384245246,
+          "shared_monitor": false
+        },
+        {
+          "venue_name": "Portage Park",
+          "session_window": "morning",
+          "mean_pm25_ug_m3": 10.159935117599352,
+          "paired_days": 411,
+          "epa_distance_km": 1.7099263932912192,
+          "shared_monitor": false
+        },
+        {
+          "venue_name": "Portage Park",
+          "session_window": "afternoon",
+          "mean_pm25_ug_m3": 9.162814274128143,
+          "paired_days": 411,
+          "epa_distance_km": 1.7099263932912192,
+          "shared_monitor": false
+        }
+      ]
+    },
+    {
+      "query_id": "01c8e0a6-020a-533d-0013-ceb20002fbce",
+      "rows": 5,
+      "sample": [
+        {
+          "venue_name": "Douglass Park",
+          "paired_days": 411,
+          "mean_diff_ug_m3": -1.5902676399026765,
+          "days_lower": 245,
+          "shared_monitor": true
+        },
+        {
+          "venue_name": "Garfield Park",
+          "paired_days": 411,
+          "mean_diff_ug_m3": -1.5902676399026765,
+          "days_lower": 245,
+          "shared_monitor": true
+        },
+        {
+          "venue_name": "Humboldt Park",
+          "paired_days": 411,
+          "mean_diff_ug_m3": -1.0398215733982157,
+          "days_lower": 225,
+          "shared_monitor": false
+        },
+        {
+          "venue_name": "Marquette Park",
+          "paired_days": 411,
+          "mean_diff_ug_m3": -1.04764801297648,
+          "days_lower": 242,
+          "shared_monitor": false
+        },
+        {
+          "venue_name": "Portage Park",
+          "paired_days": 411,
+          "mean_diff_ug_m3": -0.9971208434712086,
+          "days_lower": 223,
+          "shared_monitor": false
+        }
+      ]
+    },
+    {
+      "query_id": "01c8e0a6-020a-5382-0013-ceb2000374ca",
+      "rows": 29,
+      "sample": [
+        {
+          "epa_monitor_key": "17-031-6005-88101-03",
+          "venue_names": "[\n  \"Douglass Park\",\n  \"Garfield Park\"\n]",
+          "start_utc": "2025-03-15 15:00:00",
+          "end_exclusive_utc": "2025-03-15 20:00:00",
+          "observed_hours": 5
+        },
+        {
+          "epa_monitor_key": "17-031-6005-88101-03",
+          "venue_names": "[\n  \"Douglass Park\",\n  \"Garfield Park\"\n]",
+          "start_utc": "2025-04-22 12:00:00",
+          "end_exclusive_utc": "2025-04-22 13:00:00",
+          "observed_hours": 1
+        },
+        {
+          "epa_monitor_key": "17-031-6005-88101-03",
+          "venue_names": "[\n  \"Douglass Park\",\n  \"Garfield Park\"\n]",
+          "start_utc": "2025-05-17 01:00:00",
+          "end_exclusive_utc": "2025-05-17 02:00:00",
+          "observed_hours": 1
+        },
+        {
+          "epa_monitor_key": "17-031-6005-88101-03",
+          "venue_names": "[\n  \"Douglass Park\",\n  \"Garfield Park\"\n]",
+          "start_utc": "2025-06-04 13:00:00",
+          "end_exclusive_utc": "2025-06-04 16:00:00",
+          "observed_hours": 3
+        },
+        {
+          "epa_monitor_key": "17-031-6005-88101-03",
+          "venue_names": "[\n  \"Douglass Park\",\n  \"Garfield Park\"\n]",
+          "start_utc": "2025-06-05 05:00:00",
+          "end_exclusive_utc": "2025-06-06 05:00:00",
+          "observed_hours": 24
+        },
+        {
+          "epa_monitor_key": "17-031-6005-88101-03",
+          "venue_names": "[\n  \"Douglass Park\",\n  \"Garfield Park\"\n]",
+          "start_utc": "2025-06-06 08:00:00",
+          "end_exclusive_utc": "2025-06-06 23:00:00",
+          "observed_hours": 15
+        }
+      ]
+    },
+    {
+      "query_id": "01c8e0a6-020a-5382-0013-ceb2000374ce",
+      "rows": 1,
+      "sample": [
+        {
+          "venue_name": "Marquette Park",
+          "pm25_display_ug_m3": 14.645729411765,
+          "pa_hour_utc": "2026-12-05 20:00:00",
+          "pa_freshness": "stale",
+          "preliminary_nowcast_aqi": 56.0,
+          "airnow_hour_utc": "2026-12-05 21:00:00",
+          "airnow_freshness": "stale"
+        }
+      ]
+    }
+  ]
+}

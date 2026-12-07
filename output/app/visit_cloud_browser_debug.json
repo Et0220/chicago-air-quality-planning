@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "checked": [
+    "Visitor recommendations now and by future Chicago date",
+    "Grouped bars with PM2.5 on the vertical axis",
+    "411 shared dates and Marquette afternoon mean of 8.28",
+    "Year and season filters, empty state and recovery",
+    "PurpleAir and AirNow map layers and manual refresh",
+    "Data quality and methods pages",
+    "English and Chinese chatbot answers verified against the MCP release",
+    "MCP provenance, shared episodes, live values, and clear chat",
+    "Exact customer question for best current conditions and a future visit",
+    "390 px mobile layout without horizontal overflow"
+  ],
+  "browser_errors": []
+}

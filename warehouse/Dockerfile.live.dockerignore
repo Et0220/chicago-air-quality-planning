@@ -1,0 +1,14 @@
+**
+!warehouse/
+!warehouse/*.py
+!warehouse/requirements-live.txt
+!warehouse/Dockerfile.live
+!warehouse/cloudbuild-live.yaml
+!spark/
+!spark/*.py
+!config/
+!config/settings.yaml
+!config/collection_strategy.yaml
+!snowflake/
+!snowflake/ddl/
+!snowflake/ddl/004_live_bronze.sql

@@ -1,0 +1,16 @@
+{
+  "raw/airnow/": {
+    "objects": 4164,
+    "bytes": 4146910889,
+    "oldest_created": "2026-11-09T07:39:30.667000+00:00",
+    "newest_created": "2026-12-04T20:41:32.188000+00:00",
+    "receipts": 0
+  },
+  "raw/purpleair/": {
+    "objects": 78,
+    "bytes": 603263,
+    "oldest_created": "2026-11-09T07:39:31.360000+00:00",
+    "newest_created": "2026-12-04T21:07:54.523000+00:00",
+    "receipts": 0
+  }
+}

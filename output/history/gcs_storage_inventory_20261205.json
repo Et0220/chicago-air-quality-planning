@@ -1,0 +1,318 @@
+{
+  "checked_at_utc": "2026-12-05T21:42:37.476552+00:00",
+  "scope": "current live object generations; excludes noncurrent versions and soft-deleted objects",
+  "buckets": {
+    "final-team-514205-air-quality": {
+      "objects": 9577,
+      "bytes": 315032671082,
+      "decimal_GB": 315.033,
+      "GiB": 293.397,
+      "prefixes": {
+        "checks/s02": {
+          "objects": 4,
+          "bytes": 5002
+        },
+        "curated/epa_hourly": {
+          "objects": 2082,
+          "bytes": 63230030201
+        },
+        "raw/airnow": {
+          "objects": 6126,
+          "bytes": 4304735298
+        },
+        "raw/aqs": {
+          "objects": 2,
+          "bytes": 7937674
+        },
+        "raw/epa": {
+          "objects": 233,
+          "bytes": 6716684039
+        },
+        "raw/purpleair": {
+          "objects": 569,
+          "bytes": 1361940
+        },
+        "staging/epa": {
+          "objects": 233,
+          "bytes": 218661382349
+        },
+        "staging/live": {
+          "objects": 328,
+          "bytes": 22110534579
+        }
+      }
+    },
+    "final-team-514205-aq-spark-scratch": {
+      "objects": 13756,
+      "bytes": 571057655908,
+      "decimal_GB": 571.058,
+      "GiB": 531.839,
+      "prefixes": {
+        "038f990f-98e4-40bb-a96e-c9320c18f8fe": {
+          "objects": 2,
+          "bytes": 519752
+        },
+        "06688ee0-56bd-4481-8322-2bfa38cf9093": {
+          "objects": 2,
+          "bytes": 181718
+        },
+        "0a332384-37b7-442d-8a69-dce37e60cbde": {
+          "objects": 2,
+          "bytes": 537187
+        },
+        "0aeaceff-d334-4c1c-84a2-9df78a840a30": {
+          "objects": 2,
+          "bytes": 518279
+        },
+        "0bf7ed87-94b8-43eb-8777-dfe64f740f1a": {
+          "objects": 2,
+          "bytes": 181172
+        },
+        "1627276c-39f8-4fd7-a9b2-f07cc1b98043": {
+          "objects": 2,
+          "bytes": 182660
+        },
+        "17f4e515-f8dc-4468-aea2-3e799703e479": {
+          "objects": 2,
+          "bytes": 182369
+        },
+        "18a08a2b-d87f-4e67-87cd-8cb0bb74dfd9": {
+          "objects": 2,
+          "bytes": 518535
+        },
+        "1ad87821-5146-4637-baec-64c6af1771b8": {
+          "objects": 2,
+          "bytes": 181733
+        },
+        "1d1a4c28-c912-4687-9db6-eee1c824446c": {
+          "objects": 2,
+          "bytes": 533931
+        },
+        "2113235c-31c9-4986-963c-97c16af6f9c5": {
+          "objects": 2,
+          "bytes": 534762
+        },
+        "21419832-1762-44b8-89b6-a9df0a79c3c8": {
+          "objects": 2,
+          "bytes": 182212
+        },
+        "22b14f18-6b8c-4572-9a04-c37139e64b9c": {
+          "objects": 2,
+          "bytes": 521563
+        },
+        "2b14d7c3-e2cf-4207-8049-6caef40b25ee": {
+          "objects": 2,
+          "bytes": 181180
+        },
+        "2ef188bb-4b15-4bab-ba72-e2cd6c386cbb": {
+          "objects": 2,
+          "bytes": 182685
+        },
+        "35ed68c2-7542-4251-9f26-c5cf79e90451": {
+          "objects": 2,
+          "bytes": 182243
+        },
+        "3a03d535-f92a-433e-8845-15178d76a31b": {
+          "objects": 2,
+          "bytes": 534188
+        },
+        "44df0f87-d2d5-4771-b0b7-72582bc1a4b3": {
+          "objects": 2,
+          "bytes": 182674
+        },
+        "4c2d8f43-4f1d-4b5d-bbe6-20529c9a25cf": {
+          "objects": 2,
+          "bytes": 180944
+        },
+        "51bc341b-be4b-4e11-a46f-89551e16354a": {
+          "objects": 2,
+          "bytes": 506529
+        },
+        "58168638-82ce-40b0-aefd-8d8d0849d90f": {
+          "objects": 2,
+          "bytes": 147700
+        },
+        "58d12431-6d1e-4cea-bb21-cb0f3faaeef2": {
+          "objects": 2,
+          "bytes": 531860
+        },
+        "592a3f9e-35eb-45c9-aea2-1899b91c8562": {
+          "objects": 2,
+          "bytes": 181072
+        },
+        "5b830c99-c8e1-430a-8489-a9e78cb952d5": {
+          "objects": 2,
+          "bytes": 180856
+        },
+        "5fa17e1c-a113-4494-9815-c39d96da530a": {
+          "objects": 2,
+          "bytes": 535206
+        },
+        "6aa26853-8c12-431d-8035-eada07609a50": {
+          "objects": 2,
+          "bytes": 509441
+        },
+        "6b34a4b7-4cb6-4893-b334-0e0b781e3073": {
+          "objects": 2,
+          "bytes": 533120
+        },
+        "6b86098e-7649-42f4-a548-f1d60371ebbd": {
+          "objects": 2,
+          "bytes": 182468
+        },
+        "76569b75-f7f7-4cf1-bf6f-58bf132cbdcc": {
+          "objects": 2,
+          "bytes": 536002
+        },
+        "79d96248-929f-455f-af32-64f789b5691d": {
+          "objects": 2,
+          "bytes": 517298
+        },
+        "7de76177-1e72-4daf-acbe-5db34de634b3": {
+          "objects": 2,
+          "bytes": 181133
+        },
+        "8444f824-ec0e-49df-a8c5-837b5f66d15b": {
+          "objects": 2,
+          "bytes": 533862
+        },
+        "8639010f-fee5-44f0-842b-f3ca6e081c00": {
+          "objects": 2,
+          "bytes": 529479
+        },
+        "890885dd-9196-4152-80ff-b971be4c6fad": {
+          "objects": 2,
+          "bytes": 504512
+        },
+        "8b442e2e-3a34-4457-a009-b4283152d682": {
+          "objects": 2,
+          "bytes": 154428
+        },
+        "928d215c-f116-498b-8448-a3a58f0b7cbf": {
+          "objects": 2,
+          "bytes": 529360
+        },
+        "9616f5fe-7114-4957-8c6c-eba7148cb9d7": {
+          "objects": 1,
+          "bytes": 0
+        },
+        "9a3c0d07-91ea-49f5-8a4b-c193c069ce8a": {
+          "objects": 2,
+          "bytes": 181020
+        },
+        "a1e27dc8-5a52-4a16-8a52-49802f8c3cd1": {
+          "objects": 2,
+          "bytes": 182758
+        },
+        "a4f40f84-c7a7-4029-b1c0-eb9f51bfe32a": {
+          "objects": 2,
+          "bytes": 534524
+        },
+        "a5d4c760-9e7e-4dd9-8653-776c8a1683d4": {
+          "objects": 2,
+          "bytes": 530204
+        },
+        "a5eadbe0-ba8b-4fc3-84db-060d8a9502e9": {
+          "objects": 2,
+          "bytes": 421773
+        },
+        "aba2d0c0-7456-4c71-b06c-f99ae79cd35a": {
+          "objects": 2,
+          "bytes": 518425
+        },
+        "aca9407c-6edb-47a3-a003-9d32f8735859": {
+          "objects": 2,
+          "bytes": 519583
+        },
+        "af096af6-b422-486f-a3c6-13032a5b39c2": {
+          "objects": 2,
+          "bytes": 532145
+        },
+        "af68f1d3-ec1f-4056-812b-e36261c34d10": {
+          "objects": 2,
+          "bytes": 519143
+        },
+        "bba9eaa0-a2a2-4172-9435-5055c721b1c9": {
+          "objects": 2,
+          "bytes": 182477
+        },
+        "be04f97a-6956-495a-b049-c225d1524839": {
+          "objects": 2,
+          "bytes": 535577
+        },
+        "build-source": {
+          "objects": 12,
+          "bytes": 501197
+        },
+        "c54425fd-d94e-493c-9e24-921c196da2b3": {
+          "objects": 2,
+          "bytes": 49719
+        },
+        "c6d1f9d1-f880-4bd8-ae82-8ee0e5c3143f": {
+          "objects": 2,
+          "bytes": 180759
+        },
+        "c96f5020-90da-4c5b-9a34-1661dc48d390": {
+          "objects": 2,
+          "bytes": 529280
+        },
+        "ca71af89-b633-40ff-9ddc-30d182ae82c5": {
+          "objects": 2,
+          "bytes": 180927
+        },
+        "d33ba7e7-8a3e-4fb7-90a7-021cbe396883": {
+          "objects": 2,
+          "bytes": 517118
+        },
+        "d6010140-89b8-4c6f-9bca-60319ab4855f": {
+          "objects": 2,
+          "bytes": 182527
+        },
+        "e44d2205-0d1b-4b39-8402-1d9e4d3d92b7": {
+          "objects": 2,
+          "bytes": 516956
+        },
+        "e4b2e67f-1ef7-4729-ba29-a1350d227a5a": {
+          "objects": 2,
+          "bytes": 182635
+        },
+        "eb03da5d-b02d-4e9c-9977-efbf76332ba9": {
+          "objects": 2,
+          "bytes": 182111
+        },
+        "f1dc652f-621d-4272-87fe-0a15e6353889": {
+          "objects": 2,
+          "bytes": 505459
+        },
+        "f31e69f2-555b-49a7-a365-8b3a09e7faa2": {
+          "objects": 2,
+          "bytes": 182644
+        },
+        "f6da7d9f-1eee-441a-ad29-a4946f121bac": {
+          "objects": 2,
+          "bytes": 531710
+        },
+        "f715cb1d-4578-4ea6-b25e-efb177dcea45": {
+          "objects": 2,
+          "bytes": 505987
+        },
+        "fc4b1e93-9def-49cc-b04a-d7323ac4698b": {
+          "objects": 2,
+          "bytes": 182014
+        },
+        "google-cloud-dataproc-metainfo": {
+          "objects": 809,
+          "bytes": 74952603
+        },
+        "live": {
+          "objects": 10300,
+          "bytes": 299727108953
+        },
+        "s12": {
+          "objects": 2512,
+          "bytes": 271232991567
+        }
+      }
+    }
+  }
+}

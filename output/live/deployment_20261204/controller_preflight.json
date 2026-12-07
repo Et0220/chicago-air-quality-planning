@@ -1,0 +1,122 @@
+{
+  "requested_at_utc": "2026-12-04T21:20:11.587562+00:00",
+  "operation": {
+    "name": "projects/final-team-514205/locations/us-central1/operations/c492d43f-5da7-47a9-acaa-671208052c5c",
+    "metadata": {
+      "@type": "type.googleapis.com/google.cloud.run.v2.Execution",
+      "name": "projects/final-team-514205/locations/us-central1/jobs/aq-live-sync/executions/aq-live-sync-h4f6t",
+      "uid": "f9ce8ed0-4888-4715-b3f8-eb585c0271d7",
+      "generation": "1",
+      "createTime": "2026-12-04T21:20:11.812801Z",
+      "completionTime": "2026-12-04T21:21:26.924487Z",
+      "updateTime": "2026-12-04T21:20:11.812801Z",
+      "launchStage": "GA",
+      "job": "aq-live-sync",
+      "parallelism": 1,
+      "taskCount": 1,
+      "template": {
+        "containers": [
+          {
+            "image": "us-central1-docker.pkg.dev/final-team-514205/air-quality/live-sync@sha256:198e3b16ba2994dd15d98ce7ed6778502c646bfcef3be6cb6a99c3366b231b71",
+            "command": [
+              "python",
+              "-m",
+              "warehouse.live_pipeline"
+            ],
+            "env": [
+              {
+                "name": "AIR_QUALITY_SNOWFLAKE_CREDENTIALS_JSON",
+                "valueSource": {
+                  "secretKeyRef": {
+                    "secret": "aq-snowflake-creds",
+                    "version": "1"
+                  }
+                }
+              },
+              {
+                "name": "AIR_QUALITY_CLOUDSQL_DB",
+                "value": "air_quality"
+              },
+              {
+                "name": "AIR_QUALITY_GCP_PROJECT_ID",
+                "value": "final-team-514205"
+              },
+              {
+                "name": "AIR_QUALITY_GCS_BUCKET",
+                "value": "final-team-514205-air-quality"
+              },
+              {
+                "name": "AIR_QUALITY_CLOUDSQL_CONNECTION_NAME",
+                "value": "final-team-514205:us-central1:aq-operational"
+              },
+              {
+                "name": "AIR_QUALITY_LIVE_MAX_FILES",
+                "value": "10"
+              },
+              {
+                "name": "AIR_QUALITY_GCP_REGION",
+                "value": "us-central1"
+              },
+              {
+                "name": "AIR_QUALITY_SPARK_IMAGE",
+                "value": "us-central1-docker.pkg.dev/final-team-514205/air-quality/spark-python315@sha256:22bfeeadd8de25752a45e9617e3e4820b73870835e573f3d921af24efb96103b"
+              },
+              {
+                "name": "AIR_QUALITY_CLOUDSQL_IAM_USER",
+                "value": "aq-sync@final-team-514205.iam"
+              }
+            ],
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "1Gi"
+              }
+            }
+          }
+        ],
+        "maxRetries": 0,
+        "timeout": "3300s",
+        "serviceAccount": "aq-sync@final-team-514205.iam.gserviceaccount.com",
+        "executionEnvironment": "EXECUTION_ENVIRONMENT_GEN2"
+      },
+      "conditions": [
+        {
+          "type": "Started",
+          "state": "CONDITION_SUCCEEDED",
+          "message": "Started deployed execution in 56.19s.",
+          "lastTransitionTime": "2026-12-04T21:21:13.651950Z"
+        },
+        {
+          "type": "Completed",
+          "state": "CONDITION_FAILED",
+          "message": "Task aq-live-sync-h4f6t-task0 failed with exit code: 1 and message: The container exited with an error.",
+          "lastTransitionTime": "2026-12-04T21:21:26.924487Z",
+          "executionReason": "NON_ZERO_EXIT_CODE"
+        },
+        {
+          "type": "ContainerReady",
+          "state": "CONDITION_SUCCEEDED",
+          "message": "Imported container image in 5.54s.",
+          "lastTransitionTime": "2026-12-04T21:20:17.357342Z"
+        },
+        {
+          "type": "ResourcesAvailable",
+          "state": "CONDITION_SUCCEEDED",
+          "message": "Provisioned imported containers.",
+          "lastTransitionTime": "2026-12-04T21:20:17.453828Z"
+        }
+      ],
+      "observedGeneration": "1",
+      "failedCount": 1,
+      "startTime": "2026-12-04T21:20:22.011353Z",
+      "logUri": "https://console.cloud.google.com/logs/viewer?project=final-team-514205&advancedFilter=resource.type%3D%22cloud_run_job%22%0Aresource.labels.job_name%3D%22aq-live-sync%22%0Aresource.labels.location%3D%22us-central1%22%0Alabels.%22run.googleapis.com/execution_name%22%3D%22aq-live-sync-h4f6t%22",
+      "creator": "liu0220@uchicago.edu",
+      "etag": "\"CIvdzNgGEOi3yYMD/cHJvamVjdHMvZmluYWwtdGVhbS01MTQyMDUvbG9jYXRpb25zL3VzLWNlbnRyYWwxL2pvYnMvYXEtbGl2ZS1zeW5jL2V4ZWN1dGlvbnMvYXEtbGl2ZS1zeW5jLWg0ZjZ0\""
+    },
+    "done": true,
+    "error": {
+      "code": 10,
+      "message": "Task aq-live-sync-h4f6t-task0 failed with exit code: 1 and message: The container exited with an error."
+    }
+  }
+}

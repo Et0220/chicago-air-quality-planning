@@ -1,0 +1,87 @@
+{
+  "createTime": "2026-12-05T06:24:27.955592Z",
+  "creator": "liu0220@uchicago.edu",
+  "environmentConfig": {
+    "executionConfig": {
+      "authenticationConfig": {},
+      "networkTags": [
+        "aq-spark"
+      ],
+      "serviceAccount": "aq-spark@final-team-514205.iam.gserviceaccount.com",
+      "stagingBucket": "final-team-514205-aq-spark-scratch",
+      "subnetworkUri": "projects/final-team-514205/regions/us-central1/subnetworks/aq-spark",
+      "ttl": "3600s"
+    },
+    "peripheralsConfig": {
+      "sparkHistoryServerConfig": {}
+    }
+  },
+  "labels": {
+    "goog-dataproc-batch-id": "aq-s12-2002-20261205062424",
+    "goog-dataproc-batch-uuid": "0aeaceff-d334-4c1c-84a2-9df78a840a30",
+    "goog-dataproc-drz-resource-uuid": "batch-0aeaceff-d334-4c1c-84a2-9df78a840a30",
+    "goog-dataproc-location": "us-central1"
+  },
+  "name": "projects/final-team-514205/locations/us-central1/batches/aq-s12-2002-20261205062424",
+  "operation": "projects/final-team-514205/regions/us-central1/operations/4ac48cf0-5ac2-37be-97e0-0138d3c84cc4",
+  "pysparkBatch": {
+    "args": [
+      "--manifest=manifest.json",
+      "--output=gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2002-20261205062424/result"
+    ],
+    "fileUris": [
+      "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2002-20261205062424/manifest.json"
+    ],
+    "mainPythonFileUri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2002-20261205062424/run_epa.py",
+    "pythonFileUris": [
+      "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2002-20261205062424/epa_spark.zip"
+    ]
+  },
+  "runtimeConfig": {
+    "containerImage": "us-central1-docker.pkg.dev/final-team-514205/air-quality/spark-python315@sha256:22bfeeadd8de25752a45e9617e3e4820b73870835e573f3d921af24efb96103b",
+    "properties": {
+      "spark:spark.app.name": "projects/final-team-514205/locations/us-central1/batches/aq-s12-2002-20261205062424",
+      "spark:spark.dataproc.autotuning.cohortId": "0aeaceff-d334-4c1c-84a2-9df78a840a30",
+      "spark:spark.dataproc.engine": "default",
+      "spark:spark.dataproc.lightningEngine.runtime": "default",
+      "spark:spark.dataproc.scaling.version": "2",
+      "spark:spark.driver.cores": "4",
+      "spark:spark.driver.memory": "9600m",
+      "spark:spark.driverEnv.TZ": "UTC",
+      "spark:spark.dynamicAllocation.enabled": "false",
+      "spark:spark.dynamicAllocation.executorAllocationRatio": "0.3",
+      "spark:spark.executor.cores": "4",
+      "spark:spark.executor.instances": "3",
+      "spark:spark.executor.memory": "9600m",
+      "spark:spark.executorEnv.TZ": "UTC",
+      "spark:spark.sql.adaptive.enabled": "true",
+      "spark:spark.sql.shuffle.partitions": "64"
+    },
+    "version": "2.2.91"
+  },
+  "runtimeInfo": {
+    "approximateUsage": {
+      "acceleratorType": "UNSPECIFIED",
+      "milliDcuSeconds": "10128300",
+      "shuffleStorageGbSeconds": "1017600"
+    },
+    "cohortInfo": {
+      "cohort": "0aeaceff-d334-4c1c-84a2-9df78a840a30"
+    },
+    "outputUri": "gs://final-team-514205-aq-spark-scratch/google-cloud-dataproc-metainfo/9c7b5bdc-32ad-4ce3-91be-e9d364bae1fd/jobs/srvls-batch-0aeaceff-d334-4c1c-84a2-9df78a840a30/driveroutput",
+    "propertiesInfo": {}
+  },
+  "state": "SUCCEEDED",
+  "stateHistory": [
+    {
+      "state": "PENDING",
+      "stateStartTime": "2026-12-05T06:24:27.955592Z"
+    },
+    {
+      "state": "RUNNING",
+      "stateStartTime": "2026-12-05T06:25:26.692730Z"
+    }
+  ],
+  "stateTime": "2026-12-05T06:36:03.691207Z",
+  "uuid": "0aeaceff-d334-4c1c-84a2-9df78a840a30"
+}

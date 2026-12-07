@@ -1,0 +1,429 @@
+{
+  "catalog_rows": 907024502,
+  "checked_at_utc": "2026-12-04T22:58:08.657001+00:00",
+  "curated_commits": {
+    "2026": {
+      "batch": "aq-s12-2026-20261109221230",
+      "duplicate_rows": 0,
+      "generation": "1794262923562000",
+      "input_rows": 6988009,
+      "pollutants": {
+        "42101": 368027,
+        "42401": 741160,
+        "42602": 805803,
+        "44201": 1906626,
+        "81102": 850829,
+        "88101": 1979862,
+        "88502": 335702
+      },
+      "rejected_rows": 0,
+      "rows": 6988009
+    }
+  },
+  "current_staged_objects": 233,
+  "loaded_rows": 6988009,
+  "loaded_years": [
+    2026
+  ],
+  "mismatches": [],
+  "reconciliation_errors": [],
+  "remaining_years": [
+    1990,
+    1991,
+    1992,
+    1993,
+    1994,
+    1995,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "status": "verified_partial",
+  "warehouse_by_year_pollutant": [
+    {
+      "first_sample": "2026-01-01 04:00:00",
+      "last_sample": "2026-06-01 06:00:00",
+      "parameter_code": "42101",
+      "row_count": 368027,
+      "year": 2026
+    },
+    {
+      "first_sample": "2026-01-01 04:00:00",
+      "last_sample": "2026-06-01 06:00:00",
+      "parameter_code": "42401",
+      "row_count": 741160,
+      "year": 2026
+    },
+    {
+      "first_sample": "2026-01-01 05:00:00",
+      "last_sample": "2026-06-01 06:00:00",
+      "parameter_code": "42602",
+      "row_count": 805803,
+      "year": 2026
+    },
+    {
+      "first_sample": "2026-01-01 05:00:00",
+      "last_sample": "2026-06-01 07:00:00",
+      "parameter_code": "44201",
+      "row_count": 1906626,
+      "year": 2026
+    },
+    {
+      "first_sample": "2026-01-01 05:00:00",
+      "last_sample": "2026-06-01 07:00:00",
+      "parameter_code": "81102",
+      "row_count": 850829,
+      "year": 2026
+    },
+    {
+      "first_sample": "2026-01-01 05:00:00",
+      "last_sample": "2026-06-01 07:00:00",
+      "parameter_code": "88101",
+      "row_count": 1979862,
+      "year": 2026
+    },
+    {
+      "first_sample": "2026-01-01 04:00:00",
+      "last_sample": "2026-06-01 05:00:00",
+      "parameter_code": "88502",
+      "row_count": 335702,
+      "year": 2026
+    }
+  ],
+  "warehouse_commits": [
+    {
+      "commit_generation": "1794262923562000",
+      "commit_sha256": "fa74c51e23674369359504fdd4dfb9b1a9f3eba10b33fbeba20bbd9764f582b7",
+      "loaded_at_utc": "2026-12-04 21:23:55.469000",
+      "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+      "row_count": 6988009,
+      "s12_batch": "aq-s12-2026-20261109221230",
+      "year": 2026
+    }
+  ],
+  "years": {
+    "1990": {
+      "catalog_rows": 18282990,
+      "csv_bytes": 4106538368,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 5,
+      "staged_rows": 18282990
+    },
+    "1991": {
+      "catalog_rows": 18728352,
+      "csv_bytes": 4202135633,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 5,
+      "staged_rows": 18728352
+    },
+    "1992": {
+      "catalog_rows": 19305580,
+      "csv_bytes": 4328318116,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 5,
+      "staged_rows": 19305580
+    },
+    "1993": {
+      "catalog_rows": 19678642,
+      "csv_bytes": 4410139068,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 5,
+      "staged_rows": 19678642
+    },
+    "1994": {
+      "catalog_rows": 20016747,
+      "csv_bytes": 4495193781,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 5,
+      "staged_rows": 20016747
+    },
+    "1995": {
+      "catalog_rows": 20519849,
+      "csv_bytes": 4609090964,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 5,
+      "staged_rows": 20519849
+    },
+    "1996": {
+      "catalog_rows": 20587093,
+      "csv_bytes": 4621729533,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 5,
+      "staged_rows": 20587093
+    },
+    "1997": {
+      "catalog_rows": 20956633,
+      "csv_bytes": 4712304057,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 5,
+      "staged_rows": 20956633
+    },
+    "1998": {
+      "catalog_rows": 20867665,
+      "csv_bytes": 4689195855,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 6,
+      "staged_rows": 20867665
+    },
+    "1999": {
+      "catalog_rows": 20578171,
+      "csv_bytes": 4621158835,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 6,
+      "staged_rows": 20578171
+    },
+    "2000": {
+      "catalog_rows": 21137073,
+      "csv_bytes": 4757461661,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 6,
+      "staged_rows": 21137073
+    },
+    "2001": {
+      "catalog_rows": 21496890,
+      "csv_bytes": 4850677502,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 6,
+      "staged_rows": 21496890
+    },
+    "2002": {
+      "catalog_rows": 21774904,
+      "csv_bytes": 4924134268,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 6,
+      "staged_rows": 21774904
+    },
+    "2003": {
+      "catalog_rows": 21886862,
+      "csv_bytes": 4979953967,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 6,
+      "staged_rows": 21886862
+    },
+    "2004": {
+      "catalog_rows": 22459358,
+      "csv_bytes": 5144670045,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 6,
+      "staged_rows": 22459358
+    },
+    "2005": {
+      "catalog_rows": 23017103,
+      "csv_bytes": 5319452322,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 6,
+      "staged_rows": 23017103
+    },
+    "2006": {
+      "catalog_rows": 23212164,
+      "csv_bytes": 5390862244,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 6,
+      "staged_rows": 23212164
+    },
+    "2007": {
+      "catalog_rows": 23852307,
+      "csv_bytes": 5575252831,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 6,
+      "staged_rows": 23852307
+    },
+    "2008": {
+      "catalog_rows": 23982419,
+      "csv_bytes": 5640507273,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 7,
+      "staged_rows": 23982419
+    },
+    "2009": {
+      "catalog_rows": 24367908,
+      "csv_bytes": 5773606913,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 7,
+      "staged_rows": 24367908
+    },
+    "2010": {
+      "catalog_rows": 25151959,
+      "csv_bytes": 6201918951,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 7,
+      "staged_rows": 25151959
+    },
+    "2011": {
+      "catalog_rows": 25918683,
+      "csv_bytes": 6432556787,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 7,
+      "staged_rows": 25918683
+    },
+    "2012": {
+      "catalog_rows": 26597369,
+      "csv_bytes": 6611297289,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 7,
+      "staged_rows": 26597369
+    },
+    "2013": {
+      "catalog_rows": 27282592,
+      "csv_bytes": 6796107359,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 7,
+      "staged_rows": 27282592
+    },
+    "2014": {
+      "catalog_rows": 27697760,
+      "csv_bytes": 6909804903,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 7,
+      "staged_rows": 27697760
+    },
+    "2015": {
+      "catalog_rows": 28141745,
+      "csv_bytes": 7037852459,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 7,
+      "staged_rows": 28141745
+    },
+    "2016": {
+      "catalog_rows": 28572376,
+      "csv_bytes": 7155999648,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 7,
+      "staged_rows": 28572376
+    },
+    "2017": {
+      "catalog_rows": 29709624,
+      "csv_bytes": 7449093724,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 7,
+      "staged_rows": 29709624
+    },
+    "2018": {
+      "catalog_rows": 30530351,
+      "csv_bytes": 7682548225,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 7,
+      "staged_rows": 30530351
+    },
+    "2019": {
+      "catalog_rows": 31367205,
+      "csv_bytes": 7929456199,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 7,
+      "staged_rows": 31367205
+    },
+    "2020": {
+      "catalog_rows": 31901221,
+      "csv_bytes": 8085751871,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 7,
+      "staged_rows": 31901221
+    },
+    "2021": {
+      "catalog_rows": 32737893,
+      "csv_bytes": 8335537323,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 7,
+      "staged_rows": 32737893
+    },
+    "2022": {
+      "catalog_rows": 33118747,
+      "csv_bytes": 8461776354,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 7,
+      "staged_rows": 33118747
+    },
+    "2023": {
+      "catalog_rows": 32594107,
+      "csv_bytes": 8387850053,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 7,
+      "staged_rows": 32594107
+    },
+    "2024": {
+      "catalog_rows": 31117155,
+      "csv_bytes": 8108785808,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 7,
+      "staged_rows": 31117155
+    },
+    "2025": {
+      "catalog_rows": 30888996,
+      "csv_bytes": 8090353391,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 7,
+      "staged_rows": 30888996
+    },
+    "2026": {
+      "catalog_rows": 6988009,
+      "csv_bytes": 1832308769,
+      "curated_rows": 6988009,
+      "loaded_rows": 6988009,
+      "staged_files": 7,
+      "staged_rows": 6988009
+    }
+  }
+}

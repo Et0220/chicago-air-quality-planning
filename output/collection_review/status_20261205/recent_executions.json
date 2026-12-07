@@ -1,0 +1,1052 @@
+[
+  {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll/executions/aq-purpleair-poll-tbndn",
+    "createTime": "2026-12-05T21:51:16.851309Z",
+    "startTime": "2026-12-05T21:51:25.309692Z",
+    "completionTime": "2026-12-05T21:52:55.986981Z",
+    "succeededCount": 1,
+    "failedCount": null,
+    "runningCount": null,
+    "conditions": [
+      {
+        "type": "Started",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Started deployed execution in 1m28.57s.",
+        "lastTransitionTime": "2026-12-05T21:52:46.298901Z"
+      },
+      {
+        "type": "Completed",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Execution completed successfully in 1m30.67s.",
+        "lastTransitionTime": "2026-12-05T21:52:55.986981Z"
+      },
+      {
+        "type": "ContainerReady",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Imported container image.",
+        "lastTransitionTime": "2026-12-05T21:51:17.648842Z"
+      },
+      {
+        "type": "ResourcesAvailable",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Provisioned imported containers.",
+        "lastTransitionTime": "2026-12-05T21:51:17.728261Z"
+      }
+    ]
+  },
+  {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll/executions/aq-purpleair-poll-mrd2t",
+    "createTime": "2026-12-05T21:48:06.386653Z",
+    "startTime": "2026-12-05T21:48:15.171934Z",
+    "completionTime": "2026-12-05T21:48:33.961197Z",
+    "succeededCount": 1,
+    "failedCount": null,
+    "runningCount": null,
+    "conditions": [
+      {
+        "type": "Started",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Started deployed execution in 16.04s.",
+        "lastTransitionTime": "2026-12-05T21:48:23.322737Z"
+      },
+      {
+        "type": "Completed",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Execution completed successfully in 18.78s.",
+        "lastTransitionTime": "2026-12-05T21:48:33.961197Z"
+      },
+      {
+        "type": "ContainerReady",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Imported container image.",
+        "lastTransitionTime": "2026-12-05T21:48:07.175274Z"
+      },
+      {
+        "type": "ResourcesAvailable",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Provisioned imported containers.",
+        "lastTransitionTime": "2026-12-05T21:48:07.281077Z"
+      }
+    ]
+  },
+  {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll/executions/aq-purpleair-poll-hg7xt",
+    "createTime": "2026-12-05T21:45:15.340937Z",
+    "startTime": "2026-12-05T21:45:24.958596Z",
+    "completionTime": "2026-12-05T21:47:02.425529Z",
+    "succeededCount": 1,
+    "failedCount": null,
+    "runningCount": null,
+    "conditions": [
+      {
+        "type": "Started",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Started deployed execution in 1m36.03s.",
+        "lastTransitionTime": "2026-12-05T21:46:52.136997Z"
+      },
+      {
+        "type": "Completed",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Execution completed successfully in 1m37.46s.",
+        "lastTransitionTime": "2026-12-05T21:47:02.425529Z"
+      },
+      {
+        "type": "ContainerReady",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Imported container image.",
+        "lastTransitionTime": "2026-12-05T21:45:15.995628Z"
+      },
+      {
+        "type": "ResourcesAvailable",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Provisioned imported containers.",
+        "lastTransitionTime": "2026-12-05T21:45:16.098548Z"
+      }
+    ]
+  },
+  {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll/executions/aq-purpleair-poll-k5zkn",
+    "createTime": "2026-12-05T21:42:16.969796Z",
+    "startTime": "2026-12-05T21:42:24.769584Z",
+    "completionTime": "2026-12-05T21:44:08.020067Z",
+    "succeededCount": 1,
+    "failedCount": null,
+    "runningCount": null,
+    "conditions": [
+      {
+        "type": "Started",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Started deployed execution in 1m39.87s.",
+        "lastTransitionTime": "2026-12-05T21:43:57.795570Z"
+      },
+      {
+        "type": "Completed",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Execution completed successfully in 1m43.25s.",
+        "lastTransitionTime": "2026-12-05T21:44:08.020067Z"
+      },
+      {
+        "type": "ContainerReady",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Imported container image.",
+        "lastTransitionTime": "2026-12-05T21:42:17.795348Z"
+      },
+      {
+        "type": "ResourcesAvailable",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Provisioned imported containers.",
+        "lastTransitionTime": "2026-12-05T21:42:17.915958Z"
+      }
+    ]
+  },
+  {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll/executions/aq-purpleair-poll-xhcmp",
+    "createTime": "2026-12-05T21:39:10.618612Z",
+    "startTime": "2026-12-05T21:39:14.671699Z",
+    "completionTime": "2026-12-05T21:39:40.603850Z",
+    "succeededCount": 1,
+    "failedCount": null,
+    "runningCount": null,
+    "conditions": [
+      {
+        "type": "Started",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Started deployed execution in 15.16s.",
+        "lastTransitionTime": "2026-12-05T21:39:26.713292Z"
+      },
+      {
+        "type": "Completed",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Execution completed successfully in 25.93s.",
+        "lastTransitionTime": "2026-12-05T21:39:40.603850Z"
+      },
+      {
+        "type": "ContainerReady",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Imported container image.",
+        "lastTransitionTime": "2026-12-05T21:39:11.472735Z"
+      },
+      {
+        "type": "ResourcesAvailable",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Provisioned imported containers.",
+        "lastTransitionTime": "2026-12-05T21:39:11.552308Z"
+      }
+    ]
+  },
+  {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll/executions/aq-purpleair-poll-zgtpd",
+    "createTime": "2026-12-05T21:36:04.786486Z",
+    "startTime": "2026-12-05T21:36:14.528730Z",
+    "completionTime": "2026-12-05T21:36:38.505411Z",
+    "succeededCount": 1,
+    "failedCount": null,
+    "runningCount": null,
+    "conditions": [
+      {
+        "type": "Started",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Started deployed execution in 21.6s.",
+        "lastTransitionTime": "2026-12-05T21:36:27.384553Z"
+      },
+      {
+        "type": "Completed",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Execution completed successfully in 23.97s.",
+        "lastTransitionTime": "2026-12-05T21:36:38.505411Z"
+      },
+      {
+        "type": "ContainerReady",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Imported container image.",
+        "lastTransitionTime": "2026-12-05T21:36:05.687267Z"
+      },
+      {
+        "type": "ResourcesAvailable",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Provisioned imported containers.",
+        "lastTransitionTime": "2026-12-05T21:36:05.783343Z"
+      }
+    ]
+  },
+  {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll/executions/aq-purpleair-poll-p8nxp",
+    "createTime": "2026-12-05T21:33:05.096757Z",
+    "startTime": "2026-12-05T21:33:12.501411Z",
+    "completionTime": "2026-12-05T21:33:37.962867Z",
+    "succeededCount": 1,
+    "failedCount": null,
+    "runningCount": null,
+    "conditions": [
+      {
+        "type": "Started",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Started deployed execution in 19.94s.",
+        "lastTransitionTime": "2026-12-05T21:33:25.864687Z"
+      },
+      {
+        "type": "Completed",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Execution completed successfully in 25.46s.",
+        "lastTransitionTime": "2026-12-05T21:33:37.962867Z"
+      },
+      {
+        "type": "ContainerReady",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Imported container image.",
+        "lastTransitionTime": "2026-12-05T21:33:05.815153Z"
+      },
+      {
+        "type": "ResourcesAvailable",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Provisioned imported containers.",
+        "lastTransitionTime": "2026-12-05T21:33:05.916754Z"
+      }
+    ]
+  },
+  {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll/executions/aq-purpleair-poll-nh7zc",
+    "createTime": "2026-12-05T21:30:22.989912Z",
+    "startTime": "2026-12-05T21:30:34.511960Z",
+    "completionTime": "2026-12-05T21:32:09.906057Z",
+    "succeededCount": 1,
+    "failedCount": null,
+    "runningCount": null,
+    "conditions": [
+      {
+        "type": "Started",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Started deployed execution in 1m34.74s.",
+        "lastTransitionTime": "2026-12-05T21:31:58.704192Z"
+      },
+      {
+        "type": "Completed",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Execution completed successfully in 1m35.39s.",
+        "lastTransitionTime": "2026-12-05T21:32:09.906057Z"
+      },
+      {
+        "type": "ContainerReady",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Imported container image.",
+        "lastTransitionTime": "2026-12-05T21:30:23.838411Z"
+      },
+      {
+        "type": "ResourcesAvailable",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Provisioned imported containers.",
+        "lastTransitionTime": "2026-12-05T21:30:23.954573Z"
+      }
+    ]
+  },
+  {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll/executions/aq-purpleair-poll-zxlxm",
+    "createTime": "2026-12-05T21:27:12.824856Z",
+    "startTime": "2026-12-05T21:27:24.028158Z",
+    "completionTime": "2026-12-05T21:29:04.162552Z",
+    "succeededCount": 1,
+    "failedCount": null,
+    "runningCount": null,
+    "conditions": [
+      {
+        "type": "Started",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Started deployed execution in 1m41.54s.",
+        "lastTransitionTime": "2026-12-05T21:28:55.319751Z"
+      },
+      {
+        "type": "Completed",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Execution completed successfully in 1m40.13s.",
+        "lastTransitionTime": "2026-12-05T21:29:04.162552Z"
+      },
+      {
+        "type": "ContainerReady",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Imported container image.",
+        "lastTransitionTime": "2026-12-05T21:27:13.674686Z"
+      },
+      {
+        "type": "ResourcesAvailable",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Provisioned imported containers.",
+        "lastTransitionTime": "2026-12-05T21:27:13.779363Z"
+      }
+    ]
+  },
+  {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll/executions/aq-purpleair-poll-lvtln",
+    "createTime": "2026-12-05T21:24:21.393193Z",
+    "startTime": "2026-12-05T21:24:32.227108Z",
+    "completionTime": "2026-12-05T21:26:06.215635Z",
+    "succeededCount": 1,
+    "failedCount": null,
+    "runningCount": null,
+    "conditions": [
+      {
+        "type": "Started",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Started deployed execution in 1m34.47s.",
+        "lastTransitionTime": "2026-12-05T21:25:56.748743Z"
+      },
+      {
+        "type": "Completed",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Execution completed successfully in 1m33.98s.",
+        "lastTransitionTime": "2026-12-05T21:26:06.215635Z"
+      },
+      {
+        "type": "ContainerReady",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Imported container image.",
+        "lastTransitionTime": "2026-12-05T21:24:22.179016Z"
+      },
+      {
+        "type": "ResourcesAvailable",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Provisioned imported containers.",
+        "lastTransitionTime": "2026-12-05T21:24:22.278565Z"
+      }
+    ]
+  },
+  {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll/executions/aq-purpleair-poll-x6pbq",
+    "createTime": "2026-12-05T21:21:13.694316Z",
+    "startTime": "2026-12-05T21:21:21.994934Z",
+    "completionTime": "2026-12-05T21:23:05.683857Z",
+    "succeededCount": 1,
+    "failedCount": null,
+    "runningCount": null,
+    "conditions": [
+      {
+        "type": "Started",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Started deployed execution in 1m42.16s.",
+        "lastTransitionTime": "2026-12-05T21:22:56.652620Z"
+      },
+      {
+        "type": "Completed",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Execution completed successfully in 1m43.68s.",
+        "lastTransitionTime": "2026-12-05T21:23:05.683857Z"
+      },
+      {
+        "type": "ContainerReady",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Imported container image.",
+        "lastTransitionTime": "2026-12-05T21:21:14.395116Z"
+      },
+      {
+        "type": "ResourcesAvailable",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Provisioned imported containers.",
+        "lastTransitionTime": "2026-12-05T21:21:14.491438Z"
+      }
+    ]
+  },
+  {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll/executions/aq-purpleair-poll-xclkl",
+    "createTime": "2026-12-05T21:18:10.753477Z",
+    "startTime": "2026-12-05T21:18:20.628522Z",
+    "completionTime": "2026-12-05T21:20:01.215867Z",
+    "succeededCount": 1,
+    "failedCount": null,
+    "runningCount": null,
+    "conditions": [
+      {
+        "type": "Started",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Started deployed execution in 1m38.73s.",
+        "lastTransitionTime": "2026-12-05T21:19:50.291363Z"
+      },
+      {
+        "type": "Completed",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Execution completed successfully in 1m40.58s.",
+        "lastTransitionTime": "2026-12-05T21:20:01.215867Z"
+      },
+      {
+        "type": "ContainerReady",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Imported container image.",
+        "lastTransitionTime": "2026-12-05T21:18:11.466331Z"
+      },
+      {
+        "type": "ResourcesAvailable",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Provisioned imported containers.",
+        "lastTransitionTime": "2026-12-05T21:18:11.555166Z"
+      }
+    ]
+  },
+  {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll/executions/aq-purpleair-poll-5hzcj",
+    "createTime": "2026-12-05T21:15:22.382471Z",
+    "startTime": "2026-12-05T21:15:30.702762Z",
+    "completionTime": "2026-12-05T21:16:58.044184Z",
+    "succeededCount": 1,
+    "failedCount": null,
+    "runningCount": null,
+    "conditions": [
+      {
+        "type": "Started",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Started deployed execution in 1m24.6s.",
+        "lastTransitionTime": "2026-12-05T21:16:47.842589Z"
+      },
+      {
+        "type": "Completed",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Execution completed successfully in 1m27.34s.",
+        "lastTransitionTime": "2026-12-05T21:16:58.044184Z"
+      },
+      {
+        "type": "ContainerReady",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Imported container image.",
+        "lastTransitionTime": "2026-12-05T21:15:23.163324Z"
+      },
+      {
+        "type": "ResourcesAvailable",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Provisioned imported containers.",
+        "lastTransitionTime": "2026-12-05T21:15:23.237652Z"
+      }
+    ]
+  },
+  {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll/executions/aq-purpleair-poll-ntlfh",
+    "createTime": "2026-12-05T21:12:12.668449Z",
+    "startTime": "2026-12-05T21:12:20.421048Z",
+    "completionTime": "2026-12-05T21:14:05.881355Z",
+    "succeededCount": 1,
+    "failedCount": null,
+    "runningCount": null,
+    "conditions": [
+      {
+        "type": "Started",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Started deployed execution in 1m40.21s.",
+        "lastTransitionTime": "2026-12-05T21:13:53.944573Z"
+      },
+      {
+        "type": "Completed",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Execution completed successfully in 1m45.46s.",
+        "lastTransitionTime": "2026-12-05T21:14:05.881355Z"
+      },
+      {
+        "type": "ContainerReady",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Imported container image.",
+        "lastTransitionTime": "2026-12-05T21:12:13.619133Z"
+      },
+      {
+        "type": "ResourcesAvailable",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Provisioned imported containers.",
+        "lastTransitionTime": "2026-12-05T21:12:13.733851Z"
+      }
+    ]
+  },
+  {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll/executions/aq-purpleair-poll-xxn5g",
+    "createTime": "2026-12-05T21:09:08.368910Z",
+    "startTime": "2026-12-05T21:09:12.574685Z",
+    "completionTime": "2026-12-05T21:09:32.110743Z",
+    "succeededCount": 1,
+    "failedCount": null,
+    "runningCount": null,
+    "conditions": [
+      {
+        "type": "Started",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Started deployed execution in 10.77s.",
+        "lastTransitionTime": "2026-12-05T21:09:19.962284Z"
+      },
+      {
+        "type": "Completed",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Execution completed successfully in 19.53s.",
+        "lastTransitionTime": "2026-12-05T21:09:32.110743Z"
+      },
+      {
+        "type": "ContainerReady",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Imported container image.",
+        "lastTransitionTime": "2026-12-05T21:09:09.074237Z"
+      },
+      {
+        "type": "ResourcesAvailable",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Provisioned imported containers.",
+        "lastTransitionTime": "2026-12-05T21:09:09.190833Z"
+      }
+    ]
+  },
+  {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll/executions/aq-purpleair-poll-nl594",
+    "createTime": "2026-12-05T21:06:14.822048Z",
+    "startTime": "2026-12-05T21:06:20.689817Z",
+    "completionTime": "2026-12-05T21:08:00.231410Z",
+    "succeededCount": 1,
+    "failedCount": null,
+    "runningCount": null,
+    "conditions": [
+      {
+        "type": "Started",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Started deployed execution in 1m33.75s.",
+        "lastTransitionTime": "2026-12-05T21:07:49.595288Z"
+      },
+      {
+        "type": "Completed",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Execution completed successfully in 1m39.54s.",
+        "lastTransitionTime": "2026-12-05T21:08:00.231410Z"
+      },
+      {
+        "type": "ContainerReady",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Imported container image.",
+        "lastTransitionTime": "2026-12-05T21:06:15.743761Z"
+      },
+      {
+        "type": "ResourcesAvailable",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Provisioned imported containers.",
+        "lastTransitionTime": "2026-12-05T21:06:15.839677Z"
+      }
+    ]
+  },
+  {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll/executions/aq-purpleair-poll-dndbl",
+    "createTime": "2026-12-05T21:03:06.902289Z",
+    "startTime": "2026-12-05T21:03:12.936301Z",
+    "completionTime": "2026-12-05T21:04:59.515953Z",
+    "succeededCount": 1,
+    "failedCount": null,
+    "runningCount": null,
+    "conditions": [
+      {
+        "type": "Started",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Started deployed execution in 1m37s.",
+        "lastTransitionTime": "2026-12-05T21:04:44.868869Z"
+      },
+      {
+        "type": "Completed",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Execution completed successfully in 1m46.57s.",
+        "lastTransitionTime": "2026-12-05T21:04:59.515953Z"
+      },
+      {
+        "type": "ContainerReady",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Imported container image.",
+        "lastTransitionTime": "2026-12-05T21:03:07.748694Z"
+      },
+      {
+        "type": "ResourcesAvailable",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Provisioned imported containers.",
+        "lastTransitionTime": "2026-12-05T21:03:07.867542Z"
+      }
+    ]
+  },
+  {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll/executions/aq-purpleair-poll-f6n45",
+    "createTime": "2026-12-05T21:00:39.804336Z",
+    "startTime": "2026-12-05T21:00:50.771855Z",
+    "completionTime": "2026-12-05T21:01:58.098706Z",
+    "succeededCount": 1,
+    "failedCount": null,
+    "runningCount": null,
+    "conditions": [
+      {
+        "type": "Started",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Started deployed execution in 1m7.79s.",
+        "lastTransitionTime": "2026-12-05T21:01:48.409709Z"
+      },
+      {
+        "type": "Completed",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Execution completed successfully in 1m7.32s.",
+        "lastTransitionTime": "2026-12-05T21:01:58.098706Z"
+      },
+      {
+        "type": "ContainerReady",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Imported container image.",
+        "lastTransitionTime": "2026-12-05T21:00:40.533989Z"
+      },
+      {
+        "type": "ResourcesAvailable",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Provisioned imported containers.",
+        "lastTransitionTime": "2026-12-05T21:00:40.618470Z"
+      }
+    ]
+  },
+  {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll/executions/aq-purpleair-poll-zgzgk",
+    "createTime": "2026-12-05T20:57:16.438433Z",
+    "startTime": "2026-12-05T20:57:22.790221Z",
+    "completionTime": "2026-12-05T20:58:57.983824Z",
+    "succeededCount": 1,
+    "failedCount": null,
+    "runningCount": null,
+    "conditions": [
+      {
+        "type": "Started",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Started deployed execution in 1m32.06s.",
+        "lastTransitionTime": "2026-12-05T20:58:49.293839Z"
+      },
+      {
+        "type": "Completed",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Execution completed successfully in 1m35.19s.",
+        "lastTransitionTime": "2026-12-05T20:58:57.983824Z"
+      },
+      {
+        "type": "ContainerReady",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Imported container image.",
+        "lastTransitionTime": "2026-12-05T20:57:17.139071Z"
+      },
+      {
+        "type": "ResourcesAvailable",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Provisioned imported containers.",
+        "lastTransitionTime": "2026-12-05T20:57:17.230753Z"
+      }
+    ]
+  },
+  {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll/executions/aq-purpleair-poll-zpd59",
+    "createTime": "2026-12-05T20:54:10.054812Z",
+    "startTime": "2026-12-05T20:54:22.771895Z",
+    "completionTime": "2026-12-05T20:56:00.256458Z",
+    "succeededCount": 1,
+    "failedCount": null,
+    "runningCount": null,
+    "conditions": [
+      {
+        "type": "Started",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Started deployed execution in 1m39.76s.",
+        "lastTransitionTime": "2026-12-05T20:55:50.599229Z"
+      },
+      {
+        "type": "Completed",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Execution completed successfully in 1m37.48s.",
+        "lastTransitionTime": "2026-12-05T20:56:00.256458Z"
+      },
+      {
+        "type": "ContainerReady",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Imported container image.",
+        "lastTransitionTime": "2026-12-05T20:54:10.741425Z"
+      },
+      {
+        "type": "ResourcesAvailable",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Provisioned imported containers.",
+        "lastTransitionTime": "2026-12-05T20:54:10.835187Z"
+      }
+    ]
+  },
+  {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll/executions/aq-purpleair-poll-s5mzm",
+    "createTime": "2026-12-05T20:51:11.231115Z",
+    "startTime": "2026-12-05T20:51:22.389365Z",
+    "completionTime": "2026-12-05T20:53:07.912805Z",
+    "succeededCount": 1,
+    "failedCount": null,
+    "runningCount": null,
+    "conditions": [
+      {
+        "type": "Started",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Started deployed execution in 1m45.81s.",
+        "lastTransitionTime": "2026-12-05T20:52:57.829555Z"
+      },
+      {
+        "type": "Completed",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Execution completed successfully in 1m45.52s.",
+        "lastTransitionTime": "2026-12-05T20:53:07.912805Z"
+      },
+      {
+        "type": "ContainerReady",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Imported container image.",
+        "lastTransitionTime": "2026-12-05T20:51:11.930333Z"
+      },
+      {
+        "type": "ResourcesAvailable",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Provisioned imported containers.",
+        "lastTransitionTime": "2026-12-05T20:51:12.014813Z"
+      }
+    ]
+  },
+  {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll/executions/aq-purpleair-poll-w8xq6",
+    "createTime": "2026-12-05T20:48:19.472351Z",
+    "startTime": "2026-12-05T20:48:32.465170Z",
+    "completionTime": "2026-12-05T20:50:07.991050Z",
+    "succeededCount": 1,
+    "failedCount": null,
+    "runningCount": null,
+    "conditions": [
+      {
+        "type": "Started",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Started deployed execution in 1m34.46s.",
+        "lastTransitionTime": "2026-12-05T20:49:54.853572Z"
+      },
+      {
+        "type": "Completed",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Execution completed successfully in 1m35.52s.",
+        "lastTransitionTime": "2026-12-05T20:50:07.991050Z"
+      },
+      {
+        "type": "ContainerReady",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Imported container image.",
+        "lastTransitionTime": "2026-12-05T20:48:20.307817Z"
+      },
+      {
+        "type": "ResourcesAvailable",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Provisioned imported containers.",
+        "lastTransitionTime": "2026-12-05T20:48:20.385878Z"
+      }
+    ]
+  },
+  {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll/executions/aq-purpleair-poll-z5hsx",
+    "createTime": "2026-12-05T20:45:18.925355Z",
+    "startTime": "2026-12-05T20:45:30.037654Z",
+    "completionTime": "2026-12-05T20:47:08.046095Z",
+    "succeededCount": 1,
+    "failedCount": null,
+    "runningCount": null,
+    "conditions": [
+      {
+        "type": "Started",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Started deployed execution in 1m37.83s.",
+        "lastTransitionTime": "2026-12-05T20:46:57.725822Z"
+      },
+      {
+        "type": "Completed",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Execution completed successfully in 1m38s.",
+        "lastTransitionTime": "2026-12-05T20:47:08.046095Z"
+      },
+      {
+        "type": "ContainerReady",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Imported container image.",
+        "lastTransitionTime": "2026-12-05T20:45:19.796441Z"
+      },
+      {
+        "type": "ResourcesAvailable",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Provisioned imported containers.",
+        "lastTransitionTime": "2026-12-05T20:45:19.890655Z"
+      }
+    ]
+  },
+  {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll/executions/aq-purpleair-poll-wr5jl",
+    "createTime": "2026-12-05T20:42:11.254223Z",
+    "startTime": "2026-12-05T20:42:19.770158Z",
+    "completionTime": "2026-12-05T20:42:47.034873Z",
+    "succeededCount": 1,
+    "failedCount": null,
+    "runningCount": null,
+    "conditions": [
+      {
+        "type": "Started",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Started deployed execution in 22.01s.",
+        "lastTransitionTime": "2026-12-05T20:42:34.194182Z"
+      },
+      {
+        "type": "Completed",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Execution completed successfully in 27.26s.",
+        "lastTransitionTime": "2026-12-05T20:42:47.034873Z"
+      },
+      {
+        "type": "ContainerReady",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Imported container image.",
+        "lastTransitionTime": "2026-12-05T20:42:12.082313Z"
+      },
+      {
+        "type": "ResourcesAvailable",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Provisioned imported containers.",
+        "lastTransitionTime": "2026-12-05T20:42:12.180087Z"
+      }
+    ]
+  },
+  {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll/executions/aq-purpleair-poll-klwkk",
+    "createTime": "2026-12-05T20:39:08.107721Z",
+    "startTime": "2026-12-05T20:39:11.848073Z",
+    "completionTime": "2026-12-05T20:39:41.146436Z",
+    "succeededCount": 1,
+    "failedCount": null,
+    "runningCount": null,
+    "conditions": [
+      {
+        "type": "Started",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Started deployed execution in 21.77s.",
+        "lastTransitionTime": "2026-12-05T20:39:30.766330Z"
+      },
+      {
+        "type": "Completed",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Execution completed successfully in 29.29s.",
+        "lastTransitionTime": "2026-12-05T20:39:41.146436Z"
+      },
+      {
+        "type": "ContainerReady",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Imported container image.",
+        "lastTransitionTime": "2026-12-05T20:39:08.880956Z"
+      },
+      {
+        "type": "ResourcesAvailable",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Provisioned imported containers.",
+        "lastTransitionTime": "2026-12-05T20:39:08.989071Z"
+      }
+    ]
+  },
+  {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll/executions/aq-purpleair-poll-cvz2h",
+    "createTime": "2026-12-05T20:36:11.688367Z",
+    "startTime": "2026-12-05T20:36:22.114100Z",
+    "completionTime": "2026-12-05T20:36:43.753797Z",
+    "succeededCount": 1,
+    "failedCount": null,
+    "runningCount": null,
+    "conditions": [
+      {
+        "type": "Started",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Started deployed execution in 18.23s.",
+        "lastTransitionTime": "2026-12-05T20:36:30.826528Z"
+      },
+      {
+        "type": "Completed",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Execution completed successfully in 21.63s.",
+        "lastTransitionTime": "2026-12-05T20:36:43.753797Z"
+      },
+      {
+        "type": "ContainerReady",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Imported container image.",
+        "lastTransitionTime": "2026-12-05T20:36:12.485625Z"
+      },
+      {
+        "type": "ResourcesAvailable",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Provisioned imported containers.",
+        "lastTransitionTime": "2026-12-05T20:36:12.591290Z"
+      }
+    ]
+  },
+  {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll/executions/aq-purpleair-poll-fj4fw",
+    "createTime": "2026-12-05T20:33:16.494814Z",
+    "startTime": "2026-12-05T20:33:22.100686Z",
+    "completionTime": "2026-12-05T20:33:49.246540Z",
+    "succeededCount": 1,
+    "failedCount": null,
+    "runningCount": null,
+    "conditions": [
+      {
+        "type": "Started",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Started deployed execution in 18.47s.",
+        "lastTransitionTime": "2026-12-05T20:33:35.759870Z"
+      },
+      {
+        "type": "Completed",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Execution completed successfully in 27.14s.",
+        "lastTransitionTime": "2026-12-05T20:33:49.246540Z"
+      },
+      {
+        "type": "ContainerReady",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Imported container image.",
+        "lastTransitionTime": "2026-12-05T20:33:17.190804Z"
+      },
+      {
+        "type": "ResourcesAvailable",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Provisioned imported containers.",
+        "lastTransitionTime": "2026-12-05T20:33:17.283470Z"
+      }
+    ]
+  },
+  {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll/executions/aq-purpleair-poll-m5llc",
+    "createTime": "2026-12-05T20:30:35.642670Z",
+    "startTime": "2026-12-05T20:30:42.557153Z",
+    "completionTime": "2026-12-05T20:32:17.829251Z",
+    "succeededCount": 1,
+    "failedCount": null,
+    "runningCount": null,
+    "conditions": [
+      {
+        "type": "Started",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Started deployed execution in 1m25.42s.",
+        "lastTransitionTime": "2026-12-05T20:32:02.008150Z"
+      },
+      {
+        "type": "Completed",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Execution completed successfully in 1m35.27s.",
+        "lastTransitionTime": "2026-12-05T20:32:17.829251Z"
+      },
+      {
+        "type": "ContainerReady",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Imported container image.",
+        "lastTransitionTime": "2026-12-05T20:30:36.498143Z"
+      },
+      {
+        "type": "ResourcesAvailable",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Provisioned imported containers.",
+        "lastTransitionTime": "2026-12-05T20:30:36.583781Z"
+      }
+    ]
+  },
+  {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll/executions/aq-purpleair-poll-jbxw8",
+    "createTime": "2026-12-05T20:27:12.466263Z",
+    "startTime": "2026-12-05T20:27:22.217028Z",
+    "completionTime": "2026-12-05T20:27:41.622446Z",
+    "succeededCount": 1,
+    "failedCount": null,
+    "runningCount": null,
+    "conditions": [
+      {
+        "type": "Started",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Started deployed execution in 16.42s.",
+        "lastTransitionTime": "2026-12-05T20:27:29.926286Z"
+      },
+      {
+        "type": "Completed",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Execution completed successfully in 19.4s.",
+        "lastTransitionTime": "2026-12-05T20:27:41.622446Z"
+      },
+      {
+        "type": "ContainerReady",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Imported container image.",
+        "lastTransitionTime": "2026-12-05T20:27:13.355329Z"
+      },
+      {
+        "type": "ResourcesAvailable",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Provisioned imported containers.",
+        "lastTransitionTime": "2026-12-05T20:27:13.499441Z"
+      }
+    ]
+  },
+  {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll/executions/aq-purpleair-poll-pz826",
+    "createTime": "2026-12-05T20:24:16.584466Z",
+    "startTime": "2026-12-05T20:24:22.204369Z",
+    "completionTime": "2026-12-05T20:24:45.524454Z",
+    "succeededCount": 1,
+    "failedCount": null,
+    "runningCount": null,
+    "conditions": [
+      {
+        "type": "Started",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Started deployed execution in 16.31s.",
+        "lastTransitionTime": "2026-12-05T20:24:33.982490Z"
+      },
+      {
+        "type": "Completed",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Execution completed successfully in 23.32s.",
+        "lastTransitionTime": "2026-12-05T20:24:45.524454Z"
+      },
+      {
+        "type": "ContainerReady",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Imported container image.",
+        "lastTransitionTime": "2026-12-05T20:24:17.580373Z"
+      },
+      {
+        "type": "ResourcesAvailable",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Provisioned imported containers.",
+        "lastTransitionTime": "2026-12-05T20:24:17.665514Z"
+      }
+    ]
+  }
+]

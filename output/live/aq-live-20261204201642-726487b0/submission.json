@@ -1,0 +1,51 @@
+{
+  "batch": "aq-live-20261204201642-726487b0",
+  "bucket": "final-team-514205-air-quality",
+  "failure_reason": "Submission package omitted an imported EPA module; replaced dependency with self-contained Spark IO helpers",
+  "input_fingerprint": "b99fd2cc7f0d7399665ecb89c3a035253a4470cdfd4c8598a4332f23d629f673",
+  "lock_generation": "1796415403084375",
+  "output": "gs://final-team-514205-aq-spark-scratch/live/runs/aq-live-20261204201642-726487b0/result",
+  "project": "final-team-514205",
+  "region": "us-central1",
+  "request": {
+    "environmentConfig": {
+      "executionConfig": {
+        "networkTags": [
+          "aq-spark"
+        ],
+        "serviceAccount": "aq-spark@final-team-514205.iam.gserviceaccount.com",
+        "stagingBucket": "final-team-514205-aq-spark-scratch",
+        "subnetworkUri": "projects/final-team-514205/regions/us-central1/subnetworks/aq-spark",
+        "ttl": "600s"
+      }
+    },
+    "pysparkBatch": {
+      "args": [
+        "--manifest=manifest.json",
+        "--output=gs://final-team-514205-aq-spark-scratch/live/runs/aq-live-20261204201642-726487b0/result"
+      ],
+      "fileUris": [
+        "gs://final-team-514205-aq-spark-scratch/live/runs/aq-live-20261204201642-726487b0/manifest.json"
+      ],
+      "mainPythonFileUri": "gs://final-team-514205-aq-spark-scratch/live/runs/aq-live-20261204201642-726487b0/run_live.py",
+      "pythonFileUris": [
+        "gs://final-team-514205-aq-spark-scratch/live/runs/aq-live-20261204201642-726487b0/live_spark.zip"
+      ]
+    },
+    "runtimeConfig": {
+      "containerImage": "us-central1-docker.pkg.dev/final-team-514205/air-quality/spark-python315@sha256:22bfeeadd8de25752a45e9617e3e4820b73870835e573f3d921af24efb96103b",
+      "properties": {
+        "spark.driver.cores": "4",
+        "spark.driverEnv.TZ": "UTC",
+        "spark.dynamicAllocation.enabled": "false",
+        "spark.executor.cores": "4",
+        "spark.executor.instances": "2",
+        "spark.executorEnv.TZ": "UTC",
+        "spark.sql.shuffle.partitions": "8"
+      },
+      "version": "2.2"
+    }
+  },
+  "scratch": "final-team-514205-aq-spark-scratch",
+  "status": "failed_lock_released"
+}

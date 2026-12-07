@@ -45,17 +45,29 @@ def evaluate(strategy, records, raw_dir, start, hours, as_of):
         strategy["quality"],
         strategy["replacement"],
     )
-    if pa["interval_seconds"] != 600 or pa["cron"] != "5,15,25,35,45,55 * * * *":
-        raise ValueError(
-            "This gate expects the reviewed ten-minute :05/:15/... schedule"
-        )
+    schedules = {"5,15,25,35,45,55 * * * *": (600, 300), "*/3 * * * *": (180, 0)}
+    interval, offset = schedules.get(pa["cron"], (None, None))
+    if interval is None or pa["interval_seconds"] != interval:
+        raise ValueError("Gate requires a reviewed schedule with matching interval")
+    bin_minutes = qc.get("sample_bin_minutes", 10)
+    minimum_bins = qc.get(
+        "minimum_distinct_sample_bins", qc.get("minimum_distinct_10minute_bins")
+    )
+    if bin_minutes <= 0 or 60 % bin_minutes or minimum_bins is None:
+        raise ValueError("Use sample bins that divide the hour and a minimum count")
+    bin_basis = qc.get("sample_bin_basis", "report_timestamp")
+    if bin_basis not in {"report_timestamp", "response_timestamp_of_unique_report"}:
+        raise ValueError("Unknown sample-bin time basis")
     sensor_ids = pa["sensor_ids"]
     exploratory = set(strategy["study_scope"]["exploratory_sensor_ids"])
     end = start + timedelta(hours=hours)
-    slots = [start + timedelta(minutes=5 + 10 * i) for i in range(hours * 6)]
-    available_slots = [s for s in slots if s + timedelta(minutes=10) <= as_of]
+    slots = [
+        start + timedelta(seconds=offset + interval * i)
+        for i in range(hours * 3600 // interval)
+    ]
+    available_slots = [s for s in slots if s + timedelta(seconds=interval) <= as_of]
     successful, per_sensor_slots = set(), defaultdict(set)
-    samples = defaultdict(set)
+    samples = defaultdict(dict)
     errors, seen_polls = [], set()
     files = {}
     for path in raw_dir.rglob("*.json"):
@@ -72,7 +84,7 @@ def evaluate(strategy, records, raw_dir, start, hours, as_of):
         if poll_id in seen_polls:
             continue
         seen_polls.add(poll_id)
-        slot = slots[int((requested - slots[0]).total_seconds()) // 600]
+        slot = slots[int((requested - slots[0]).total_seconds()) // interval]
         if record.get("outcome") != "success":
             continue
         if set(record.get("details", {}).get("sensor_ids") or []) != set(sensor_ids):
@@ -83,9 +95,11 @@ def evaluate(strategy, records, raw_dir, start, hours, as_of):
             errors.append({"poll_id": poll_id, "reason": "raw_evidence_missing"})
             continue
         try:
+            payload = parse_payload(path.read_bytes())
             readings, unusable = readings_from(
-                parse_payload(path.read_bytes()), min(qc["maximum_age_seconds"], 180)
+                payload, min(qc["maximum_age_seconds"], 180)
             )
+            response_time = datetime.fromtimestamp(payload["time_stamp"], UTC)
             if unusable or any(r.sensor_id not in sensor_ids for r in readings):
                 raise ValueError("unusable_or_unexpected_raw_rows")
         except (ValueError, TypeError, KeyError, OverflowError) as exc:
@@ -97,18 +111,26 @@ def evaluate(strategy, records, raw_dir, start, hours, as_of):
                 continue
             per_sensor_slots[reading.sensor_id].add(slot)
             hour = reading.report_ts.replace(minute=0, second=0, microsecond=0)
-            samples[(reading.sensor_id, hour)].add(reading.report_ts)
+            observed = samples[(reading.sensor_id, hour)]
+            observed[reading.report_ts] = min(
+                observed.get(reading.report_ts, response_time), response_time
+            )
     per_sensor = []
     for sensor in sensor_ids:
         valid_hours = []
         for i in range(hours):
             hour = start + timedelta(hours=i)
             reports = sorted(samples[(sensor, hour)])
-            bins = {r.minute // 10 for r in reports}
+            bin_times = (
+                samples[(sensor, hour)].values()
+                if bin_basis == "response_timestamp_of_unique_report"
+                else reports
+            )
+            bins = {int(r.timestamp()) // (bin_minutes * 60) for r in bin_times}
             span = (reports[-1] - reports[0]).total_seconds() / 60 if reports else 0
             if (
                 len(reports) >= qc["minimum_distinct_samples_per_hour"]
-                and len(bins) >= qc["minimum_distinct_10minute_bins"]
+                and len(bins) >= minimum_bins
                 and span >= qc["minimum_sample_span_minutes"]
             ):
                 valid_hours.append(hour.isoformat())

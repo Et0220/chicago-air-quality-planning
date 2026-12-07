@@ -1,0 +1,79 @@
+[
+  {
+    "query_id": "01c8dadf-010a-375c-0013-ceb200018322",
+    "session_id": 85072154901,
+    "query_type": "SELECT",
+    "execution_status": "RUNNING",
+    "total_elapsed_time": -1796426875614,
+    "bytes_scanned": 0,
+    "start_time": "2026-12-04 23:27:55.614000+00:00",
+    "error_code": null,
+    "error_message": null
+  },
+  {
+    "query_id": "01c8dadc-010a-5109-0000-0013ceb24c9d",
+    "session_id": 85072154897,
+    "query_type": "COPY",
+    "execution_status": "FAILED_WITH_ERROR",
+    "total_elapsed_time": 120210,
+    "bytes_scanned": 2322528458,
+    "start_time": "2026-12-04 23:24:47.225000+00:00",
+    "error_code": 604,
+    "error_message": "SQL execution canceled"
+  },
+  {
+    "query_id": "01c8dadc-010a-375c-0013-ceb20001831a",
+    "session_id": 85072154897,
+    "query_type": "CREATE_TABLE",
+    "execution_status": "SUCCESS",
+    "total_elapsed_time": 169,
+    "bytes_scanned": 0,
+    "start_time": "2026-12-04 23:24:47.012000+00:00",
+    "error_code": null,
+    "error_message": null
+  },
+  {
+    "query_id": "01c8dadc-010a-5109-0000-0013ceb24c99",
+    "session_id": 85072154897,
+    "query_type": "INSERT",
+    "execution_status": "SUCCESS",
+    "total_elapsed_time": 819,
+    "bytes_scanned": 0,
+    "start_time": "2026-12-04 23:24:46.055000+00:00",
+    "error_code": null,
+    "error_message": null
+  },
+  {
+    "query_id": "01c8dadc-010a-375c-0013-ceb200018316",
+    "session_id": 85072154897,
+    "query_type": "CREATE_TABLE",
+    "execution_status": "SUCCESS",
+    "total_elapsed_time": 232,
+    "bytes_scanned": 0,
+    "start_time": "2026-12-04 23:24:45.781000+00:00",
+    "error_code": null,
+    "error_message": null
+  },
+  {
+    "query_id": "01c8dadc-010a-5382-0013-ceb2000155ee",
+    "session_id": 85072154897,
+    "query_type": "DESCRIBE",
+    "execution_status": "SUCCESS",
+    "total_elapsed_time": 74,
+    "bytes_scanned": 0,
+    "start_time": "2026-12-04 23:24:45.666000+00:00",
+    "error_code": null,
+    "error_message": null
+  },
+  {
+    "query_id": "01c8dadc-010a-5109-0000-0013ceb24c95",
+    "session_id": 85072154897,
+    "query_type": "SELECT",
+    "execution_status": "SUCCESS",
+    "total_elapsed_time": 220,
+    "bytes_scanned": 0,
+    "start_time": "2026-12-04 23:24:45.315000+00:00",
+    "error_code": null,
+    "error_message": null
+  }
+]

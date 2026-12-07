@@ -1,0 +1,859 @@
+{
+  "batch": "aq-s12-2018-20261205012707",
+  "completed_at_utc": "2026-12-05T01:41:53.566306+00:00",
+  "compute_and_shuffle_usd_estimate": 0.241089,
+  "compute_cost_usd_estimate": 0.220827,
+  "cost_note": "Standard DCU and reported shuffle-unit estimates; excludes GCS storage, build, operations, and credits.",
+  "elapsed_seconds": 802.967,
+  "exception_files": [],
+  "exception_reasons": [],
+  "files": [
+    {
+      "bytes": 23654466,
+      "generation": "1796434982507813",
+      "md5": "3Z7AEUnAEt21pLX6gKrY1g==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=42101/aq-s12-2018-20261205012707-part-00000-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 22195141,
+      "generation": "1796434983100969",
+      "md5": "wwK0vmvDlE+sow4RVcBlfw==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=42101/aq-s12-2018-20261205012707-part-00009-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 19703692,
+      "generation": "1796434983600437",
+      "md5": "HVQjLzJaP80lgGqbSfJC6A==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=42101/aq-s12-2018-20261205012707-part-00011-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 19164595,
+      "generation": "1796434984069286",
+      "md5": "ghivz4MiiytAOsVlJAmKVw==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=42101/aq-s12-2018-20261205012707-part-00023-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 37252734,
+      "generation": "1796434984558226",
+      "md5": "syJOfsItBvZvTuSOYvR4pA==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=42101/aq-s12-2018-20261205012707-part-00025-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 25034683,
+      "generation": "1796434984898865",
+      "md5": "3HMM44gSjEchskYrPj45Bw==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=42101/aq-s12-2018-20261205012707-part-00026-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 22971497,
+      "generation": "1796434985312920",
+      "md5": "DIA4sYAP+rV1DNHLeLvtzA==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=42101/aq-s12-2018-20261205012707-part-00035-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 58183215,
+      "generation": "1796434985608776",
+      "md5": "FgetDNp8AkCm9cQDD94ghQ==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=42401/aq-s12-2018-20261205012707-part-00001-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 34524614,
+      "generation": "1796434985881468",
+      "md5": "tY0nYIIc6pnn0yHGc04/Bg==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=42401/aq-s12-2018-20261205012707-part-00005-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 41751639,
+      "generation": "1796434986180753",
+      "md5": "y7S1/13OW0qkx3I86rwX6Q==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=42401/aq-s12-2018-20261205012707-part-00017-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 36750060,
+      "generation": "1796434986476113",
+      "md5": "dx0auCxnhT3wxTIYT1yCOA==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=42401/aq-s12-2018-20261205012707-part-00019-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 45407726,
+      "generation": "1796434986740644",
+      "md5": "oUQEkS9wCWzaMJWr5PuzWw==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=42401/aq-s12-2018-20261205012707-part-00033-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 33138722,
+      "generation": "1796434987041663",
+      "md5": "3rZcezv3pXrG2fZkVokpYQ==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=42401/aq-s12-2018-20261205012707-part-00037-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 39476045,
+      "generation": "1796434987322652",
+      "md5": "Fwb5+ZcafdZI5MCC0GKd8A==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=42401/aq-s12-2018-20261205012707-part-00038-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 36554613,
+      "generation": "1796434987597475",
+      "md5": "nfm0aq+p+SpZ0RmNggIzyQ==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=42602/aq-s12-2018-20261205012707-part-00000-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 36146727,
+      "generation": "1796434987884759",
+      "md5": "JOb/x9jp9Jl76WeH4A1wDw==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=42602/aq-s12-2018-20261205012707-part-00003-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 30059097,
+      "generation": "1796434988193178",
+      "md5": "8JjFZpeXZ4GdCw1ilyRacA==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=42602/aq-s12-2018-20261205012707-part-00007-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 41564504,
+      "generation": "1796434988451160",
+      "md5": "lJRe4H0j5bFFkHmzefIaOQ==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=42602/aq-s12-2018-20261205012707-part-00010-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 23998206,
+      "generation": "1796434988756345",
+      "md5": "koLPPFy6zAfeJpWaCIqp1w==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=42602/aq-s12-2018-20261205012707-part-00015-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 31501701,
+      "generation": "1796434989036282",
+      "md5": "ysH1MYxYRE+Lt1bLffdgEQ==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=42602/aq-s12-2018-20261205012707-part-00020-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 29823873,
+      "generation": "1796434989378701",
+      "md5": "B/G+rkODUyaNEfOKLYTP+g==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=42602/aq-s12-2018-20261205012707-part-00027-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 36402021,
+      "generation": "1796434989626332",
+      "md5": "dIPUN+QdEOCElusU2pAa/Q==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=42602/aq-s12-2018-20261205012707-part-00029-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 74101700,
+      "generation": "1796434989907186",
+      "md5": "VXPn0m3k10wrD1d0T0HbyA==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=44201/aq-s12-2018-20261205012707-part-00006-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 12297900,
+      "generation": "1796434990195169",
+      "md5": "4dvQXYUiWN741innaxb4CA==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=44201/aq-s12-2018-20261205012707-part-00006-a8078098-5656-4c1d-9d91-6b4f5b383485.c001.snappy.parquet"
+    },
+    {
+      "bytes": 74180418,
+      "generation": "1796434990482072",
+      "md5": "YNERehz4Eeam2Ghx0i2wcQ==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=44201/aq-s12-2018-20261205012707-part-00007-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 19121994,
+      "generation": "1796434990765887",
+      "md5": "3m0L5Rk89sM6speHuvlHYg==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=44201/aq-s12-2018-20261205012707-part-00007-a8078098-5656-4c1d-9d91-6b4f5b383485.c001.snappy.parquet"
+    },
+    {
+      "bytes": 74002846,
+      "generation": "1796434991046343",
+      "md5": "bjdM5gCzQOqJlcljkan//A==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=44201/aq-s12-2018-20261205012707-part-00009-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 17189283,
+      "generation": "1796434991343428",
+      "md5": "Hp3G8xsQPjyYh9ZCC+U5TA==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=44201/aq-s12-2018-20261205012707-part-00009-a8078098-5656-4c1d-9d91-6b4f5b383485.c001.snappy.parquet"
+    },
+    {
+      "bytes": 74064037,
+      "generation": "1796434991606810",
+      "md5": "Fx12AkD4xRH9ODklGZIa4w==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=44201/aq-s12-2018-20261205012707-part-00013-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 10394312,
+      "generation": "1796434991912190",
+      "md5": "ACP5a0H4iYgu59OKSe6lBg==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=44201/aq-s12-2018-20261205012707-part-00013-a8078098-5656-4c1d-9d91-6b4f5b383485.c001.snappy.parquet"
+    },
+    {
+      "bytes": 74421838,
+      "generation": "1796434992184068",
+      "md5": "CiAAEjko4OI4qeVHOsLvcQ==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=44201/aq-s12-2018-20261205012707-part-00019-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 22045620,
+      "generation": "1796434992460053",
+      "md5": "48JUO5bgM722b9PCzAAVnw==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=44201/aq-s12-2018-20261205012707-part-00019-a8078098-5656-4c1d-9d91-6b4f5b383485.c001.snappy.parquet"
+    },
+    {
+      "bytes": 74024664,
+      "generation": "1796434992704313",
+      "md5": "9r8uaLaZb3eTd7AVyOSv+g==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=44201/aq-s12-2018-20261205012707-part-00034-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 10493358,
+      "generation": "1796434992985057",
+      "md5": "PMXW6+3oM2eab7117eN9SQ==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=44201/aq-s12-2018-20261205012707-part-00034-a8078098-5656-4c1d-9d91-6b4f5b383485.c001.snappy.parquet"
+    },
+    {
+      "bytes": 74008441,
+      "generation": "1796434993259184",
+      "md5": "BiYkX8MdSLL3q2M/B4njmA==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=44201/aq-s12-2018-20261205012707-part-00035-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 9261783,
+      "generation": "1796434993520167",
+      "md5": "OzYZYNKcLzo3nirpnyObnw==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=44201/aq-s12-2018-20261205012707-part-00035-a8078098-5656-4c1d-9d91-6b4f5b383485.c001.snappy.parquet"
+    },
+    {
+      "bytes": 73894221,
+      "generation": "1796434993778619",
+      "md5": "9iRCxwEWyVIqiWz2SJDTZQ==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=44201/aq-s12-2018-20261205012707-part-00036-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 2664274,
+      "generation": "1796434994058782",
+      "md5": "JFaw+xLDfGrYd+uPrUiYOA==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=44201/aq-s12-2018-20261205012707-part-00036-a8078098-5656-4c1d-9d91-6b4f5b383485.c001.snappy.parquet"
+    },
+    {
+      "bytes": 32552418,
+      "generation": "1796434994398435",
+      "md5": "r3AADxIRdeDBhTBovFKMtQ==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=81102/aq-s12-2018-20261205012707-part-00000-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 30099141,
+      "generation": "1796434994645519",
+      "md5": "WU/JgTPTMTyFTD+g3t1qQw==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=81102/aq-s12-2018-20261205012707-part-00002-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 33164146,
+      "generation": "1796434994902134",
+      "md5": "RA6Z1pLnXWGbRuZVUdBHxQ==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=81102/aq-s12-2018-20261205012707-part-00006-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 27951282,
+      "generation": "1796434995192175",
+      "md5": "rDBV1rrWSGBiJpMgzt2OzQ==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=81102/aq-s12-2018-20261205012707-part-00008-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 28469467,
+      "generation": "1796434995484654",
+      "md5": "kwU4l8Uq5EoHhbI/RJbmjA==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=81102/aq-s12-2018-20261205012707-part-00014-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 33656179,
+      "generation": "1796434995797014",
+      "md5": "mP6oo/pvGBLBGKaxUZH8XA==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=81102/aq-s12-2018-20261205012707-part-00024-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 20000253,
+      "generation": "1796434996081072",
+      "md5": "YbJ1h7lzl6AG+e8IdsR+5A==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=81102/aq-s12-2018-20261205012707-part-00027-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 26884516,
+      "generation": "1796434996338367",
+      "md5": "sD3Hpcl2WxA3fQXNANHn5g==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=81102/aq-s12-2018-20261205012707-part-00038-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 48217206,
+      "generation": "1796434996633455",
+      "md5": "ynpJ+GxGt4Gke+z3ap7uKQ==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=88101/aq-s12-2018-20261205012707-part-00004-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 49683049,
+      "generation": "1796434996881844",
+      "md5": "GMgy/qmQu7ZHcGYmOlu+WQ==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=88101/aq-s12-2018-20261205012707-part-00010-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 52092040,
+      "generation": "1796434997191257",
+      "md5": "EvxcJFKHmd17vSpp1hlH2Q==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=88101/aq-s12-2018-20261205012707-part-00020-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 47840583,
+      "generation": "1796434997447210",
+      "md5": "Wz5MFzk56u3PMavGdsk5BQ==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=88101/aq-s12-2018-20261205012707-part-00021-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 47955100,
+      "generation": "1796434997708170",
+      "md5": "KzqM1c1ne+K7NKq+l+qXEQ==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=88101/aq-s12-2018-20261205012707-part-00026-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 62100825,
+      "generation": "1796434997954875",
+      "md5": "6wRhA5cAAUDJaGZLTAYhbQ==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=88101/aq-s12-2018-20261205012707-part-00028-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 56893934,
+      "generation": "1796434998397884",
+      "md5": "iZirOkrC7L8FzScL8GQGxg==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=88101/aq-s12-2018-20261205012707-part-00030-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 48325097,
+      "generation": "1796434998652431",
+      "md5": "1cfTi8QFWhhW0vjqQ2tMYQ==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=88101/aq-s12-2018-20261205012707-part-00039-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 25413607,
+      "generation": "1796434998915814",
+      "md5": "oc8EkeC/pOEoaZBsvXDIFw==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=88502/aq-s12-2018-20261205012707-part-00012-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 30418528,
+      "generation": "1796434999174287",
+      "md5": "8HLdUNOkSkH0cAzTjIVJYg==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=88502/aq-s12-2018-20261205012707-part-00016-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 28304570,
+      "generation": "1796434999423856",
+      "md5": "1x1r++bxFDGMWBuqpniA7Q==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=88502/aq-s12-2018-20261205012707-part-00018-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 21775469,
+      "generation": "1796434999695129",
+      "md5": "1Y+kw9O7D9dWOYmq0If0+g==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=88502/aq-s12-2018-20261205012707-part-00022-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 28225348,
+      "generation": "1796435000009270",
+      "md5": "+HJuhSF1pGkpAjs5gSURlg==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=88502/aq-s12-2018-20261205012707-part-00031-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 27665306,
+      "generation": "1796435000306343",
+      "md5": "Nzf3QuhYKUhED/RQ2imaDw==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=88502/aq-s12-2018-20261205012707-part-00032-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 24665251,
+      "generation": "1796435000554194",
+      "md5": "keFLf0xeyDvF0cT3sIWQyQ==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=88502/aq-s12-2018-20261205012707-part-00036-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 22287696,
+      "generation": "1796435000868512",
+      "md5": "ER2uM2juWLfXqy0MHPW9iw==",
+      "uri": "gs://final-team-514205-air-quality/curated/epa_hourly/year=2018/pollutant=88502/aq-s12-2018-20261205012707-part-00038-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    }
+  ],
+  "input_fingerprint": "85c227d0e6ad6939d9f7ca01826e1c8ae4a320fd40eb76241c2c73c353fdc676",
+  "output_bytes": 2276067271,
+  "parquet_files": [
+    {
+      "bytes": 23654466,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=42101/part-00000-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 22195141,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=42101/part-00009-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 19703692,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=42101/part-00011-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 19164595,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=42101/part-00023-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 37252734,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=42101/part-00025-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 25034683,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=42101/part-00026-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 22971497,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=42101/part-00035-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 58183215,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=42401/part-00001-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 34524614,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=42401/part-00005-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 41751639,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=42401/part-00017-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 36750060,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=42401/part-00019-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 45407726,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=42401/part-00033-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 33138722,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=42401/part-00037-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 39476045,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=42401/part-00038-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 36554613,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=42602/part-00000-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 36146727,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=42602/part-00003-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 30059097,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=42602/part-00007-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 41564504,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=42602/part-00010-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 23998206,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=42602/part-00015-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 31501701,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=42602/part-00020-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 29823873,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=42602/part-00027-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 36402021,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=42602/part-00029-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 74101700,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=44201/part-00006-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 12297900,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=44201/part-00006-a8078098-5656-4c1d-9d91-6b4f5b383485.c001.snappy.parquet"
+    },
+    {
+      "bytes": 74180418,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=44201/part-00007-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 19121994,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=44201/part-00007-a8078098-5656-4c1d-9d91-6b4f5b383485.c001.snappy.parquet"
+    },
+    {
+      "bytes": 74002846,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=44201/part-00009-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 17189283,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=44201/part-00009-a8078098-5656-4c1d-9d91-6b4f5b383485.c001.snappy.parquet"
+    },
+    {
+      "bytes": 74064037,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=44201/part-00013-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 10394312,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=44201/part-00013-a8078098-5656-4c1d-9d91-6b4f5b383485.c001.snappy.parquet"
+    },
+    {
+      "bytes": 74421838,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=44201/part-00019-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 22045620,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=44201/part-00019-a8078098-5656-4c1d-9d91-6b4f5b383485.c001.snappy.parquet"
+    },
+    {
+      "bytes": 74024664,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=44201/part-00034-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 10493358,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=44201/part-00034-a8078098-5656-4c1d-9d91-6b4f5b383485.c001.snappy.parquet"
+    },
+    {
+      "bytes": 74008441,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=44201/part-00035-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 9261783,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=44201/part-00035-a8078098-5656-4c1d-9d91-6b4f5b383485.c001.snappy.parquet"
+    },
+    {
+      "bytes": 73894221,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=44201/part-00036-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 2664274,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=44201/part-00036-a8078098-5656-4c1d-9d91-6b4f5b383485.c001.snappy.parquet"
+    },
+    {
+      "bytes": 32552418,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=81102/part-00000-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 30099141,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=81102/part-00002-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 33164146,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=81102/part-00006-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 27951282,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=81102/part-00008-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 28469467,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=81102/part-00014-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 33656179,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=81102/part-00024-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 20000253,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=81102/part-00027-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 26884516,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=81102/part-00038-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 48217206,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=88101/part-00004-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 49683049,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=88101/part-00010-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 52092040,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=88101/part-00020-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 47840583,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=88101/part-00021-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 47955100,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=88101/part-00026-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 62100825,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=88101/part-00028-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 56893934,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=88101/part-00030-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 48325097,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=88101/part-00039-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 25413607,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=88502/part-00012-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 30418528,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=88502/part-00016-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 28304570,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=88502/part-00018-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 21775469,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=88502/part-00022-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 28225348,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=88502/part-00031-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 27665306,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=88502/part-00032-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 24665251,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=88502/part-00036-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    },
+    {
+      "bytes": 22287696,
+      "uri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2018-20261205012707/result/data/year=2018/pollutant=88502/part-00038-a8078098-5656-4c1d-9d91-6b4f5b383485.c000.snappy.parquet"
+    }
+  ],
+  "pollutants": [
+    {
+      "advisory_rows": 0,
+      "negative_measurement_rows": 2422,
+      "non_hour_aligned_rows": 0,
+      "null_measurement_rows": 0,
+      "pollutant": "44201",
+      "rows": 9386374,
+      "year": 2018
+    },
+    {
+      "advisory_rows": 649392,
+      "negative_measurement_rows": 168876,
+      "non_hour_aligned_rows": 0,
+      "null_measurement_rows": 0,
+      "pollutant": "88101",
+      "rows": 5519661,
+      "year": 2018
+    },
+    {
+      "advisory_rows": 0,
+      "negative_measurement_rows": 232504,
+      "non_hour_aligned_rows": 0,
+      "null_measurement_rows": 0,
+      "pollutant": "42401",
+      "rows": 3905076,
+      "year": 2018
+    },
+    {
+      "advisory_rows": 0,
+      "negative_measurement_rows": 33051,
+      "non_hour_aligned_rows": 0,
+      "null_measurement_rows": 0,
+      "pollutant": "42602",
+      "rows": 3561269,
+      "year": 2018
+    },
+    {
+      "advisory_rows": 0,
+      "negative_measurement_rows": 10487,
+      "non_hour_aligned_rows": 0,
+      "null_measurement_rows": 0,
+      "pollutant": "42101",
+      "rows": 2276647,
+      "year": 2018
+    },
+    {
+      "advisory_rows": 0,
+      "negative_measurement_rows": 42126,
+      "non_hour_aligned_rows": 0,
+      "null_measurement_rows": 0,
+      "pollutant": "88502",
+      "rows": 2781136,
+      "year": 2018
+    },
+    {
+      "advisory_rows": 0,
+      "negative_measurement_rows": 29717,
+      "non_hour_aligned_rows": 0,
+      "null_measurement_rows": 0,
+      "pollutant": "81102",
+      "rows": 3100188,
+      "year": 2018
+    }
+  ],
+  "published_at_utc": "2026-12-05T01:43:21.169829+00:00",
+  "python_version": "3.15.2",
+  "shuffle_cost_usd_estimate": 0.020262,
+  "sources": [
+    {
+      "csv_bytes": 580464988,
+      "csv_columns": 24,
+      "csv_md5": "7af84cf467d2fe08688a72637106c9a5",
+      "duplicate_rows": 0,
+      "input_generation": "1796434028237522",
+      "input_rows": 2276647,
+      "input_uri": "gs://final-team-514205-aq-spark-scratch/s12/inputs/2018/carbon_monoxide/g1794210815187185.csv",
+      "listed_rows": 2276647,
+      "output_rows": 2276647,
+      "pollutant": "carbon_monoxide",
+      "raw_generation": "1794206662961868",
+      "raw_uri": "gs://final-team-514205-air-quality/raw/epa/2018/hourly_42101_2018.zip",
+      "rejected_rows": 0,
+      "stage_generation": "1794210815187185",
+      "stage_uri": "gs://final-team-514205-air-quality/staging/epa/42101/2018/hourly_42101_2018__g1794206662961868.csv",
+      "staged_rows": 2276647,
+      "year": 2018
+    },
+    {
+      "csv_bytes": 886127598,
+      "csv_columns": 24,
+      "csv_md5": "a2c7b6918dafdf91efd65393182483bb",
+      "duplicate_rows": 0,
+      "input_generation": "1796434028558442",
+      "input_rows": 3561269,
+      "input_uri": "gs://final-team-514205-aq-spark-scratch/s12/inputs/2018/nitrogen_dioxide/g1794210848201137.csv",
+      "listed_rows": 3561269,
+      "output_rows": 3561269,
+      "pollutant": "nitrogen_dioxide",
+      "raw_generation": "1794206683600538",
+      "raw_uri": "gs://final-team-514205-air-quality/raw/epa/2018/hourly_42602_2018.zip",
+      "rejected_rows": 0,
+      "stage_generation": "1794210848201137",
+      "stage_uri": "gs://final-team-514205-air-quality/staging/epa/42602/2018/hourly_42602_2018__g1794206683600538.csv",
+      "staged_rows": 3561269,
+      "year": 2018
+    },
+    {
+      "csv_bytes": 2137366892,
+      "csv_columns": 24,
+      "csv_md5": "0ef7810cf995d20de9271a8e6a2cb0a4",
+      "duplicate_rows": 0,
+      "input_generation": "1796434029008334",
+      "input_rows": 9386374,
+      "input_uri": "gs://final-team-514205-aq-spark-scratch/s12/inputs/2018/ozone/g1794210939470712.csv",
+      "listed_rows": 9386374,
+      "output_rows": 9386374,
+      "pollutant": "ozone",
+      "raw_generation": "1794207079801679",
+      "raw_uri": "gs://final-team-514205-air-quality/raw/epa/2018/hourly_44201_2018.zip",
+      "rejected_rows": 0,
+      "stage_generation": "1794210939470712",
+      "stage_uri": "gs://final-team-514205-air-quality/staging/epa/44201/2018/hourly_44201_2018__g1794207079801679.csv",
+      "staged_rows": 9386374,
+      "year": 2018
+    },
+    {
+      "csv_bytes": 820109553,
+      "csv_columns": 24,
+      "csv_md5": "39bcae391aa82778e9f94632014d5247",
+      "duplicate_rows": 0,
+      "input_generation": "1796434029313970",
+      "input_rows": 3100188,
+      "input_uri": "gs://final-team-514205-aq-spark-scratch/s12/inputs/2018/pm10/g1794210894900199.csv",
+      "listed_rows": 3100188,
+      "output_rows": 3100188,
+      "pollutant": "pm10",
+      "raw_generation": "1794206699558977",
+      "raw_uri": "gs://final-team-514205-air-quality/raw/epa/2018/hourly_81102_2018.zip",
+      "rejected_rows": 0,
+      "stage_generation": "1794210894900199",
+      "stage_uri": "gs://final-team-514205-air-quality/staging/epa/81102/2018/hourly_81102_2018__g1794206699558977.csv",
+      "staged_rows": 3100188,
+      "year": 2018
+    },
+    {
+      "csv_bytes": 1523429411,
+      "csv_columns": 24,
+      "csv_md5": "72da60a9c195f1243caa7a702c78f091",
+      "duplicate_rows": 0,
+      "input_generation": "1796434029618667",
+      "input_rows": 5519661,
+      "input_uri": "gs://final-team-514205-aq-spark-scratch/s12/inputs/2018/pm25_frm_fem/g1794211024191455.csv",
+      "listed_rows": 5519661,
+      "output_rows": 5519661,
+      "pollutant": "pm25_frm_fem",
+      "raw_generation": "1794207112290907",
+      "raw_uri": "gs://final-team-514205-air-quality/raw/epa/2018/hourly_88101_2018.zip",
+      "rejected_rows": 0,
+      "stage_generation": "1794211024191455",
+      "stage_uri": "gs://final-team-514205-air-quality/staging/epa/88101/2018/hourly_88101_2018__g1794207112290907.csv",
+      "staged_rows": 5519661,
+      "year": 2018
+    },
+    {
+      "csv_bytes": 806379571,
+      "csv_columns": 24,
+      "csv_md5": "e725d00ef1cd3e7a34c648999bf08c3d",
+      "duplicate_rows": 0,
+      "input_generation": "1796434029910724",
+      "input_rows": 2781136,
+      "input_uri": "gs://final-team-514205-aq-spark-scratch/s12/inputs/2018/pm25_non_frm_fem/g1794210940875857.csv",
+      "listed_rows": 2781136,
+      "output_rows": 2781136,
+      "pollutant": "pm25_non_frm_fem",
+      "raw_generation": "1794206717040367",
+      "raw_uri": "gs://final-team-514205-air-quality/raw/epa/2018/hourly_88502_2018.zip",
+      "rejected_rows": 0,
+      "stage_generation": "1794210940875857",
+      "stage_uri": "gs://final-team-514205-air-quality/staging/epa/88502/2018/hourly_88502_2018__g1794206717040367.csv",
+      "staged_rows": 2781136,
+      "year": 2018
+    },
+    {
+      "csv_bytes": 928670212,
+      "csv_columns": 24,
+      "csv_md5": "e12ee8d71b2e21fb346fb3a965125f73",
+      "duplicate_rows": 0,
+      "input_generation": "1796434030224042",
+      "input_rows": 3905076,
+      "input_uri": "gs://final-team-514205-aq-spark-scratch/s12/inputs/2018/sulfur_dioxide/g1794211077643033.csv",
+      "listed_rows": 3905076,
+      "output_rows": 3905076,
+      "pollutant": "sulfur_dioxide",
+      "raw_generation": "1794207131652758",
+      "raw_uri": "gs://final-team-514205-air-quality/raw/epa/2018/hourly_42401_2018.zip",
+      "rejected_rows": 0,
+      "stage_generation": "1794211077643033",
+      "stage_uri": "gs://final-team-514205-air-quality/staging/epa/42401/2018/hourly_42401_2018__g1794207131652758.csv",
+      "staged_rows": 3905076,
+      "year": 2018
+    }
+  ],
+  "spark_properties": {
+    "spark.driver.cores": "4",
+    "spark.driver.memory": "9600m",
+    "spark.driver.memoryOverhead": "3840m",
+    "spark.dynamicAllocation.enabled": "false",
+    "spark.executor.cores": "4",
+    "spark.executor.instances": "3",
+    "spark.executor.memory": "9600m",
+    "spark.executor.memoryOverhead": "3840m",
+    "spark.sql.adaptive.enabled": "true",
+    "spark.sql.shuffle.partitions": "64"
+  },
+  "spark_version": "3.5.3",
+  "status": "verified",
+  "usage": {
+    "acceleratorType": "UNSPECIFIED",
+    "milliDcuSeconds": "13249600",
+    "shuffleStorageGbSeconds": "1331200"
+  },
+  "year": 2018
+}

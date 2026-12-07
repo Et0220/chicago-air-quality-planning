@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "checked": [
+    "411 shared dates and Marquette afternoon mean of 8.28",
+    "Year and season filters, empty state and recovery",
+    "PurpleAir and AirNow map layers and manual refresh",
+    "Data quality and methods pages",
+    "390 px mobile layout without horizontal overflow"
+  ],
+  "browser_errors": []
+}

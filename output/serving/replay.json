@@ -1,0 +1,19 @@
+{
+  "backing_row_counts": {
+    "S19_DAY": 2055,
+    "S19_EPISODE": 121,
+    "S19_VENUE": 10
+  },
+  "commit_query_id": "01c8e0a6-020a-570b-0013-ceb200035136",
+  "historical_validation": {
+    "annual_checks": 20,
+    "coverage_rows": 10,
+    "episodes": 121,
+    "paired_rows_all_years": 345,
+    "season_rows_all_years": 120,
+    "window_rows_all_years": 150
+  },
+  "release_id": "95476bc6a7a50b5e3b0cce78cfda9e8d25f5fab842ed947fe61524d6dda570f9",
+  "snapshot_sha256": "7a7f474dd978c6b71fc37e1f613dba0b32ceaee84cee48bbd72eb9e0d1ad4fb5",
+  "status": "unchanged"
+}

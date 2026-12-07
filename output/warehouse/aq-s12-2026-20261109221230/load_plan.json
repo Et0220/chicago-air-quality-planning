@@ -1,6 +1,6 @@
 {
   "batch": "aq-s12-2026-20261109221230",
-  "checked_at_utc": "2026-11-09T22:48:52.855365+00:00",
+  "checked_at_utc": "2026-12-04T21:24:46.921985+00:00",
   "commit_generation": "1794262923562000",
   "commit_sha256": "fa74c51e23674369359504fdd4dfb9b1a9f3eba10b33fbeba20bbd9764f582b7",
   "commit_uri": "gs://final-team-514205-air-quality/curated/epa_hourly/_commits/2026.json",

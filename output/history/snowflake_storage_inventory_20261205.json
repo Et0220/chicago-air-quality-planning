@@ -1,0 +1,24 @@
+{
+  "checked_at_utc": "2026-12-05T21:48:27.568121+00:00",
+  "table_metadata": [
+    {
+      "table_catalog": "AIR_QUALITY",
+      "table_schema": "ANALYTICS",
+      "table_name": "FACT_EPA_HOURLY",
+      "row_count": 850707580,
+      "bytes": 40983750656,
+      "decimal_GB": 40.984,
+      "GiB": 38.169,
+      "stored_bytes_per_row": 48.176
+    }
+  ],
+  "metadata_query_id": "01c8e01c-010a-375c-0013-ceb200034492",
+  "exact_rows": 850707580,
+  "count_query_id": "01c8e01c-010a-533d-0013-ceb20002f912",
+  "ledger": {
+    "first_year": 1993,
+    "last_year": 2026,
+    "years": 34,
+    "rows": 850707580
+  }
+}

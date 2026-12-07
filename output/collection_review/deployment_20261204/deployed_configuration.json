@@ -1,0 +1,25 @@
+{
+  "scheduler": {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll",
+    "state": "ENABLED",
+    "schedule": "*/3 * * * *",
+    "timeZone": "Etc/UTC",
+    "scheduleTime": "2026-12-04T21:00:00Z",
+    "lastAttemptTime": null
+  },
+  "image": "us-central1-docker.pkg.dev/final-team-514205/air-quality/purpleair-poll@sha256:586c084a9e99193ad44c07e6fad6cbfeef14ea2477dded3cf24ab0540ba2c662",
+  "controls": {
+    "AIR_QUALITY_PURPLEAIR_STOP_AFTER_UTC": "2026-12-10T06:00:00Z",
+    "AIR_QUALITY_PURPLEAIR_TARGET_POLL_SECONDS": "180",
+    "AIR_QUALITY_PURPLEAIR_SENSOR_IDS": "164317,175417,287190,192837,185079,101643,310731,195219,175455,254189,312091,304088,244039,325302,288452,314513,271809,87741,247067,280642",
+    "AIR_QUALITY_PURPLEAIR_STALE_AFTER_SECONDS": "180",
+    "AIR_QUALITY_PURPLEAIR_NOT_BEFORE_UTC": "2026-12-04T21:00:00Z",
+    "AIR_QUALITY_PURPLEAIR_MAX_AGE_SECONDS": "300"
+  },
+  "max_retries": 0,
+  "generation": "6",
+  "terminal_condition": {
+    "type": "Ready",
+    "state": "CONDITION_SUCCEEDED"
+  }
+}

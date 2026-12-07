@@ -63,7 +63,7 @@ The rows below follow the order in which segments typically hand off their outpu
 | S11 | PySpark normalization | Breanna | Start on S01 contracts and fixtures while S06 and S10 run. | Representative S10 CSVs for validation, including older and recent observations. |
 | S12 | Cloud PySpark run and scale report | Breanna | Start with one representative year after S11 passes. Publish its Parquet and metrics before running the remaining partitions. | S02 Spark access, S10 staged inputs for each batch, and S11 tested transformations. Reconcile all processed partitions and document any shortfall. |
 | S13 | Snowflake warehouse schema and load | Bravo | Design the star schema after S01. Create live landing tables and test GCS integration before the full S12 run. Load the first S12 Parquet output as soon as it is ready. | Human access to a Snowflake trial, S02 GCS access, S07 reference data, and S12 outputs for the historical fact load. Live landing tables can be handed to S14 earlier. |
-| S14 | Live data sync to Snowflake | Bravo | Start once the S13 live landing tables and first S08/S09 rows exist. Run independently of the national backfill and historical fact load. | S08 and S09 source tables and S13 live landing tables. Verify incremental delivery and idempotency. |
+| S14 | Live raw → Spark → Snowflake Bronze | Bravo | Start from S08/S09 raw snapshots and the S12 Dataproc runtime. Run independently of the historical fact load. | Immutable raw files/retrieval receipts, reconciled Spark Parquet and a separate Bronze schema. Verify incremental delivery and idempotency. |
 | S15 | Data quality and reconciliation | Breanna | Develop assertions after S01. Run historical checks against each S12/S13 batch and live checks as S14 delivers data. | S12 processing counts, S13 warehouse counts for the loaded scope, and S14 live sync results. Publish Chicago coverage and quality results early for S19. |
 | S25 | Exploratory data analysis | Tongyan | Profile early S08/S09 rows and the first S12 output in parallel. Share initial coverage and sensor quality findings before S16 and S18 finalize their choices. | S12 historical outputs, S13 warehouse data, and S14 live data for final reproducible figures. Use early cross-source overlap checks without waiting for S17's final validation. |
 | S16 | PurpleAir QC, hourly aggregation, and EPA correction | Bravo | Implement on fixtures while S14 is being wired. Use preliminary S25 findings to assess data completeness and the documented EPA method for correction. | S14 PurpleAir rows and S04 measured cadence to verify hourly completeness. Publish raw and corrected hourly values for S17. |
@@ -162,11 +162,13 @@ Points per segment: S01 2, S02 4, S03 2, S04 2, S05 3, S06 4, S07 3, S08 4, S09 
 
 ## S12 — Full PySpark run on cloud + scale report
 
+- **Verified scope (December 5, 2026)**: all 233 nonempty catalog cells across 1990–2026 are processed: 907,024,502 input/output rows, zero quarantine rows or duplicate removals, and 67,390,360,649 Parquet bytes in 2,012 committed files. The 2026 catalog remains partial. All-attempt compute plus shuffle is estimated at $7.7945, excluding other services. See `docs/scale_report.md` and `docs/epa_backfill.md`.
 - **Deliverables**: Dataproc Serverless (or cluster) submit script; run on one year → all years; `docs/scale_report.md`: actual rows and bytes in/out by year × pollutant, reconciliation vs manifest listed_rows and staged counts, runtime, executor/worker config, cost.
 - **Acceptance**: every year × pollutant reconciled or discrepancy explained.
 
 ## S13 — Snowflake star schema (SCD2 dims) & load
 
+- **Verified scope (December 5, 2026)**: all 907,024,502 catalog rows across 1990–2025 and partial 2026 are loaded. Final year/pollutant counts and 2,012 exact file versions reconcile; global duplicate keys, null keys and incorrect lineage are zero. Benchmark replay is unchanged and actual SCD2/history fixtures passed. The final uncached Chicago monthly query took 2.508 seconds on XS; the maximum annual measurement was 3.308 seconds. All site/monitor dimension keys remain unknown pending earlier effective-date evidence. See `output/history/coverage_final.json` and `docs/warehouse_model.md`.
 - **Goal**: Build the OLAP dimensional model from the normalized sources (Cloud SQL `aqs_site`/`aqs_monitor`/`pa_sensor` + curated Parquet), with defensible grain and history-aware dimensions.
 - **Deliverables**: `snowflake/ddl/`: storage integration + external stage on `curated/`; COPY/Snowpipe or tasks for loading; clustering on date/pollutant; Chicago study subset views.
   - **Facts and stated grain** (documented in `docs/data_contracts.md`): `fact_epa_hourly` = one row per monitor key (`state-county-site-param-poc`) × UTC hour; `fact_pa_hourly` = one row per sensor × UTC hour (after S16 QC); `fact_airnow_hourly` = one row per AirNow monitor × UTC hour (latest value, revisions in a history table).
@@ -176,13 +178,15 @@ Points per segment: S01 2, S02 4, S03 2, S04 2, S05 3, S06 4, S07 3, S08 4, S09 
   - `docs/warehouse_model.md`: star-schema diagram, grain per fact, which dims are SCD2 and why (and why the others are not).
 - **Acceptance**: EPA fact counts reconcile to S12 by year and pollutant for the declared warehouse load scope; sample analytical query (Chicago PM2.5 monthly mean) runs < 10 s on XS warehouse; tests with synthetic changes (monitor moves, method code changes, monitor closes) produce exactly the expected dimension versions; re-running the load is a no-op; a point-in-time join returns the historical attribute, not the current one.
 
-## S14 — Live data sync Cloud SQL → Snowflake
+## S14 — Live raw snapshots → PySpark/Dataproc → Snowflake Bronze
 
-- **Deliverables**: incremental export job (watermark on arrival_ts / revision ts) from `pa_reading`, `airnow_obs` to Parquet in GCS → Snowflake MERGE task; freshness metadata table.
-- **Acceptance**: new PurpleAir readings visible in Snowflake within ≤15 min; re-run creates no duplicates.
+- **Verified deployment (December 4, 2026)**: AirNow retrieval receipts deployed and a normal 72-hour scheduled collection verified; hourly `aq-live-sync` enabled at minute 50 UTC. Cloud preflight recovered a failed preparation; the subsequent Scheduler-triggered 200-snapshot batch loaded 3,126,744 rows, with replay unchanged. Bronze continues incrementally, prioritizing recent inputs over the archive backlog. Silver transformations now run before normalization and after a new Bronze load; the deployed service identity passed its preflight and production replay changed no values. Current counts are in `docs/dq_report.md`; deployment evidence is in `output/silver/deployment_20261204/`.
+- **Deliverables**: read immutable GCS PurpleAir/AirNow snapshots and retrieval receipts; use native PySpark expressions on Dataproc for basic normalization and parse flags; publish reconciled Parquet; load committed files into `AIR_QUALITY.BRONZE` with an atomic MERGE/load ledger. Cloud SQL remains operational state. See `docs/live_bronze.md`.
+- **Acceptance**: hourly batch cadence with measured schedule/queue/processing/load latency (supersedes the earlier ≤15-minute target); no duplicate delivery on rerun; preserve raw report grain, malformed evidence, AirNow revision order and snapshot completeness. Analytical deduplication, QC, aggregation and correction remain downstream Silver work.
 
 ## S15 — Data quality & reconciliation suite
 
+- **Verified national reconciliation (December 5, 2026)**: `analysis.history_coverage --final` passed for all 37 catalog years, including cross-archive monitor-hour uniqueness, exact file versions, fact lineage and Chicago month/pollutant coverage. Live source and Silver quality profiles are published in `docs/eda_findings.md` and `docs/dq_report.md`. Monitor-level completeness, venue-specific screening and future AirNow–AQS comparisons remain separate analysis work.
 - **Deliverables**: `tests/dq/` (Great Expectations, dbt tests or SQL assertions): uniqueness, null/range checks per pollutant, duplicate and revision counts, coverage/missingness by monitor-year, AirNow-vs-AQS reconciliation when AQS catches up; `docs/dq_report.md` generator.
 - **Acceptance**: suite produces a reconciliation report with catalog, staged CSV, curated Parquet, and Snowflake fact counts by year and pollutant. Account for rejected rows, deduplication, and partitions outside the warehouse load scope. Reconcile live facts at their respective source and aggregation grains.
 
@@ -199,35 +203,49 @@ Points per segment: S01 2, S02 4, S03 2, S04 2, S05 3, S06 4, S07 3, S08 4, S09 
 
 ## S16 — PurpleAir QC, hourly aggregation, EPA correction
 
+- **Implementation and cloud verification (December 5, 2026)**: transactional incremental Silver tables, source-grain profiling and initial findings are implemented. Actual Snowflake fixtures cover QC, duplicate/conflict handling, revision/withdrawal semantics, idempotency and rollback. Natural hourly runs continue successfully during the historical backfill. The 22:23 UTC profile records 9,376 distinct campaign reports, 9,314 usable reports and 454 accepted sensor-hours across the loaded scope; recent hours can await ingestion. The first complete campaign hour passed for all 20 sensors. See `docs/dq_report.md`, `docs/purpleair_methods.md` and `output/silver/deployment_20261204/summary.json`.
+
 - **Deliverables**: Snowflake SQL or PySpark: drop readings with missing humidity, stale reports, A/B disagreement (documented EPA thresholds); aggregate to UTC hour with minimum completeness rule; apply the EPA humidity-based PurpleAir correction for hourly averages (cite Fire & Smoke Map methods doc); keep raw and corrected columns; `docs/purpleair_methods.md`.
 - **Acceptance**: unit tests on synthetic readings for each screen; share of readings dropped per rule reported.
 
 ## S17 — Sensor-to-monitor matching & calibration validation
+
+- **Implemented and verified (December 5, 2026)**: fixed pre-campaign nearest-site mapping, exact UTC-hour joins, date-based split, paired raw/corrected metrics, exclusion audit, immutable input snapshot and plots. At 22:41 UTC, 20 sensors map to 14 AirNow references (17 primary ≤5 km; 3 exploratory >5–10 km). There are 445 total sensor-hour pairs; primary holdout has 342 sensor-hours / 226 reference-hours, 11 references, 21 hours on one UTC date. Reference-hour MAE is 7.692 → 1.422 µg/m³ and bias +7.677 → +0.612. No local model is fitted; results are provisional nearby-site agreement, not collocation calibration. See `docs/calibration_report.md`; reproduce offline with `.venv/bin/python -m analysis.calibration`. Longer-period evidence can be refreshed without changing the protocol.
 
 - **Deliverables**: match each sensor to nearest eligible AQS/AirNow PM2.5 monitor within a documented distance limit (prefer collocations, record distance, leave others unmatched); join on overlapping UTC hours; date-based train/holdout split; raw vs corrected bias and MAE on holdout; optional local adjustment fit on train only; `docs/calibration_report.md` with tables/plots.
 - **Acceptance**: no holdout leakage (test); metrics reproducible from one command.
 
 ## S18 — Chicago venues & session windows **[HUMAN: confirm venues, windows, threshold]**
 
+- **Completed December 5, 2026**. The approved ten parks use fixed Park District facility coordinates. The morning and afternoon windows are 06:00–09:00 and 16:00–19:00 Chicago time, with hourly PM2.5 >35 µg/m³ as the analysis threshold. Historical EPA coverage is five primary, four exploratory, and one gap (Jackson Park). The ten current rows were loaded and verified in `DIM_VENUE`. See [S18 coverage and S19 handoff](../docs/venue_mapping.md).
+
 - **Deliverables**: `analysis/venues.csv` (8–15 candidate park venues across neighborhoods with lat/lon); session windows (e.g. morning 06–09, afternoon 16–19 local); analytical elevated threshold (e.g. hourly PM2.5 > 35 µg/m³, stated as analytical, not regulatory); venue → nearest monitor(s) mapping with distance; load `dim_venue`.
 - **Acceptance**: every venue has a mapped monitor or is flagged as a coverage gap.
 
 ## S19 — Historical scheduling analysis
+
+- **Five-park comparison verified (December 5, 2026)**. Portage, Humboldt, Garfield, Douglass, and Marquette share 411 eligible dates from February 1, 2025 through April 30, 2026. Garfield and Douglass share the Liberty School monitor (17-031-6005-88101-03). PM2.5 means were lower in the afternoon across the four distinct series. Marquette's afternoon mean was lowest at 8.28 µg/m³. See the [five-park findings](../docs/analysis_findings.md) and the [initial 494-date Portage–Humboldt comparison](../docs/analysis_findings_portage_humboldt.md).
 
 - **Deliverables**: `analysis/` SQL + notebook: seasonal PM2.5 distributions per venue/window; paired morning vs afternoon differences within same monitor and date; episode detection (consecutive elevated hours, missing hour breaks run) with counts and durations; sample counts, monitor proximity, coverage gaps beside every comparison; findings summary `docs/analysis_findings.md`.
 - **Acceptance**: episode logic unit-tested on synthetic series; results reproducible.
 
 ## S20 — Curated serving views
 
+- **Published and verified December 5, 2026**. Seven secure views in `AIR_QUALITY.SERVING` expose the frozen five-park S19 release and current Silver live hours. Historical results reconcile with all S19 all-year scope rows and 121 distinct episodes. The `APP_READER` role grants select on the serving views, with account tests confirming isolation from project source and backing tables. Representative queries met the five-second target with the result cache disabled. See [the serving contract](../docs/serving_views.md).
+
 - **Deliverables**: `snowflake/views/serving_*.sql`: `venue_window_summary`, `venue_season_distribution`, `paired_window_diff`, `episodes`, `live_sensor_latest` (corrected PM2.5, freshness), `airnow_latest` (preliminary AQI), `coverage`; read-only role `APP_READER`.
 - **Acceptance**: each view documented (columns, grain) in `docs/serving_views.md`; queries < 5 s.
 
 ## S21 — Streamlit application
 
+- **Implemented and verified December 5, 2026**. Chicago Air Planner has four areas for comparisons, live conditions, quality and methods. The private Cloud Run service `aq-streamlit` authenticates to Snowflake with Google workload identity and `APP_READER`. The browser flow passed on desktop and mobile locally and on the deployed revision. The local regression selection passed 55 tests. See [dashboard access, screenshots and debug evidence](../docs/app/README.md).
+
 - **Deliverables**: `app/` multi-page Streamlit: (1) Venue & session comparison (filters season/years, distributions, paired diffs, episode counts, coverage notes), (2) Live conditions map (corrected PurpleAir clearly labeled separate from preliminary AirNow AQI, freshness/staleness badges), (3) Data quality, EDA highlights & coverage (from S25), (4) About/methods & attributions; cached Snowflake queries; Dockerfile; deploy to Cloud Run.
 - **Acceptance**: app loads against `APP_READER`; live page updates on refresh; screenshot set in `docs/app/`.
 
 ## S22 — MCP server for Claude
+
+- **Implemented and connected December 5, 2026**. Claude Desktop starts the local `chicago-air-planner` server and receives its tool listing. The six read-only tools use the S20 views and `APP_READER`. Five operator cases passed through the stdio protocol against Snowflake, and the SELECT guard rejected write statements and reads outside the allowed views. See [MCP setup and evidence](../docs/mcp.md).
 
 - **Deliverables**: `mcp/server.py` (Python MCP SDK) exposing read-only tools: `list_venues`, `compare_venues(season, window)`, `get_episodes(venue, years)`, `live_conditions(venue)`, `coverage(venue)`, plus a guarded `run_sql` limited to serving views with row limit; config for Claude Desktop; `docs/mcp.md` with example questions.
 - **Acceptance**: Claude answers 5 scripted operator questions correctly via the tools; non-SELECT SQL rejected (test).

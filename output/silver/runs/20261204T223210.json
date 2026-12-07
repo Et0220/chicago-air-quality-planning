@@ -1,0 +1,53 @@
+{
+  "accepted_campaign_hours": 0,
+  "as_of_utc": "2026-12-04T22:31:50.890063+00:00",
+  "counts": {
+    "AIRNOW_HOURLY": 38304,
+    "AIRNOW_HOUR_STATUS": 168,
+    "PA_HOURLY": 8417,
+    "PA_REPORT": 10032
+  },
+  "ledger_batches": 4,
+  "merges": {
+    "AIRNOW_HOURLY": [
+      0,
+      0
+    ],
+    "AIRNOW_HOUR_STATUS": [
+      0,
+      0
+    ],
+    "PA_HOURLY": [
+      0,
+      0
+    ],
+    "PA_REPORT": [
+      0,
+      0
+    ]
+  },
+  "method_version": "silver-v1-aa2418d6738f8135",
+  "new_batches": 0,
+  "new_bronze_rows": 0,
+  "stages": {
+    "air_choice": "01c8daa7-010a-4e0a-0000-0013ceb25a3d",
+    "air_history": "01c8daa8-010a-5109-0000-0013ceb24b21",
+    "air_hours": "01c8daa7-010a-375c-0013-ceb200018172",
+    "air_known": "01c8daa8-010a-375c-0013-ceb200018176",
+    "air_recent_metadata": "01c8daa8-010a-5382-0013-ceb2000154ce",
+    "air_snapshots": "01c8daa7-010a-5382-0013-ceb2000154ca",
+    "air_values": "01c8daa8-010a-4e0a-0000-0013ceb25a41",
+    "airnow_hourly": "01c8daa8-010a-4e0a-0000-0013ceb25a45",
+    "airnow_status": "01c8daa8-010a-5382-0013-ceb2000154d2",
+    "new_batches": "01c8daa7-010a-4e0a-0000-0013ceb25a31",
+    "new_records": "01c8daa7-010a-5109-0000-0013ceb24b1d",
+    "pa_all": "01c8daa7-010a-4e0a-0000-0013ceb25a39",
+    "pa_hourly": "01c8daa7-010a-375c-0013-ceb20001816e",
+    "pa_hours": "01c8daa7-010a-5382-0013-ceb2000154c6",
+    "pa_keys": "01c8daa7-010a-375c-0013-ceb200018166",
+    "pa_observations": "01c8daa7-010a-375c-0013-ceb20001816a",
+    "pa_reports": "01c8daa7-010a-4e0a-0000-0013ceb25a35",
+    "scope": "01c8daa7-010a-375c-0013-ceb200018162"
+  },
+  "status": "unchanged"
+}

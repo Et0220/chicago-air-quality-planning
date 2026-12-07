@@ -1,20 +1,23 @@
-# S08: PurpleAir poller (3-day hourly test)
+# S08: PurpleAir poller
 
-**Status: deployed 2026-11-09 UTC; hourly schedule enabled for a 72-hour test.**
+**Active since December 4, 15:00 Chicago:** 20 fixed sensors, every three minutes (`*/3 * * * *`),
+through December 10 06:00 UTC. See [the campaign runbook](collection_campaign.md)
+and `output/collection_review/deployment_20261204/` for activation evidence.
+The following trial results describe the earlier November hourly collection.
 
 **Follow-up, November 16 (Chicago time):** the trial finished at its cutoff.
 All 71 eligible scheduled calls and three manual calls succeeded; raw records
 reconcile to 9,672 inserted reports and 29 skipped duplicates in job logs.
-The scheduler remains enabled but the stop guard prevents new sensor calls.
+After the trial, the old stop guard prevented new sensor calls.
 See [the complete review and proposed next campaign](collection_review.md).
-The proposed 20-sensor ten-minute campaign has not been deployed.
+The November ten-minute proposal was superseded by the December three-minute campaign.
 
-The deployed trial image makes one `/v1/sensors` call per run for the whole
+The November trial image made one `/v1/sensors` call per run for the whole
 Chicago bounding box (outdoor sensors, 7 requested fields plus sensor ID), stores the response unchanged
 under `raw/purpleair/dt=YYYY-MM-DD/hh=HH/`, upserts `pa_sensor`,
 `pa_sensor_history` and `pa_reading`, and writes one `pa_poll_log` row.
 
-**Prepared locally, not deployed:** the current source also accepts an exact
+**Fixed-cohort collector:** the current source accepts an exact
 fixed roster with `--sensor-ids` / `AIR_QUALITY_PURPLEAIR_SENSOR_IDS`. Fixed-roster
 requests use `show_only`, omit the discovery bounding box, and cap freshness at
 180 seconds relative to response `time_stamp`. Missing/indoor status, invalid
@@ -27,7 +30,7 @@ Rows with unknown indoor/outdoor status or future report timestamps stay raw-onl
 with explicit flags, so they cannot overwrite sensor metadata/history with a
 guessed status or advance the operational last-seen timestamp into the future.
 
-## Test configuration
+## Historical November test configuration
 
 | Item | Value |
 | --- | --- |

@@ -1,0 +1,340 @@
+[
+  {
+    "protoPayload": {
+      "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+      "status": {},
+      "authenticationInfo": {
+        "principalEmail": "liu0220@uchicago.edu",
+        "principalSubject": "user:liu0220@uchicago.edu",
+        "oauthInfo": {
+          "oauthClientId": "764086051850-6qr4p6gpi6hn506pt8ejuq83di341hur.apps.googleusercontent.com"
+        }
+      },
+      "requestMetadata": {
+        "callerIp": "65.50.172.22",
+        "callerSuppliedUserAgent": "Terraform/1.13.5 (+https://www.terraform.io) Terraform-Plugin-SDK/2.40.1 terraform-provider-google/7.46.2,gzip(gfe)",
+        "requestAttributes": {
+          "time": "2026-12-04T21:19:32.582343Z",
+          "auth": {}
+        },
+        "destinationAttributes": {}
+      },
+      "serviceName": "run.googleapis.com",
+      "methodName": "google.cloud.run.v2.Jobs.SetIamPolicy",
+      "authorizationInfo": [
+        {
+          "resource": "projects/final-team-514205/locations/us-central1/jobs/aq-live-sync",
+          "permission": "run.jobs.setIamPolicy",
+          "granted": true,
+          "resourceAttributes": {},
+          "permissionType": "ADMIN_WRITE"
+        },
+        {
+          "permission": "run.jobs.setIamPolicy",
+          "granted": true,
+          "resourceAttributes": {},
+          "permissionType": "ADMIN_WRITE"
+        }
+      ],
+      "resourceName": "projects/final-team-514205/locations/us-central1/jobs/aq-live-sync",
+      "request": {
+        "@type": "type.googleapis.com/google.iam.v1.SetIamPolicyRequest",
+        "policy": {
+          "bindings": [
+            {
+              "members": [
+                "serviceAccount:aq-scheduler@final-team-514205.iam.gserviceaccount.com"
+              ],
+              "role": "roles/run.invoker"
+            },
+            {
+              "role": "roles/run.viewer",
+              "members": [
+                "serviceAccount:aq-sync@final-team-514205.iam.gserviceaccount.com"
+              ]
+            }
+          ],
+          "etag": "BwZf0TpqTQ0="
+        },
+        "resource": "projects/final-team-514205/locations/us-central1/jobs/aq-live-sync"
+      },
+      "resourceLocation": {
+        "currentLocations": [
+          "us-central1"
+        ]
+      }
+    },
+    "insertId": "s1wr20dvo62",
+    "resource": {
+      "type": "cloud_run_job",
+      "labels": {
+        "location": "us-central1",
+        "project_id": "final-team-514205",
+        "job_name": "aq-live-sync"
+      }
+    },
+    "timestamp": "2026-12-04T21:19:32.403499Z",
+    "severity": "NOTICE",
+    "logName": "projects/final-team-514205/logs/cloudaudit.googleapis.com%2Factivity",
+    "receiveTimestamp": "2026-12-04T21:19:33.268193829Z"
+  },
+  {
+    "protoPayload": {
+      "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+      "status": {
+        "message": "Ready condition status changed to True for Job aq-live-sync."
+      },
+      "serviceName": "run.googleapis.com",
+      "methodName": "/Jobs.UpdateJob",
+      "resourceName": "namespaces/final-team-514205/jobs/aq-live-sync",
+      "response": {
+        "metadata": {
+          "name": "aq-live-sync",
+          "namespace": "1071566625900",
+          "selfLink": "/apis/run.googleapis.com/v1/namespaces/1071566625900/jobs/aq-live-sync",
+          "uid": "397f272b-0f1e-45ba-98ac-2ac14838479d",
+          "resourceVersion": "AAZh1W4Afw8",
+          "generation": 3,
+          "creationTimestamp": "2026-11-09T05:28:01.992015Z",
+          "labels": {
+            "goog-terraform-provisioned": "true",
+            "managed_by": "terraform",
+            "project": "air-quality",
+            "segment": "s02",
+            "cloud.googleapis.com/location": "us-central1",
+            "run.googleapis.com/lastUpdatedTime": "2026-12-04T21:19:21.366799Z"
+          },
+          "annotations": {
+            "run.googleapis.com/creator": "liu0220@uchicago.edu",
+            "run.googleapis.com/lastModifier": "liu0220@uchicago.edu",
+            "run.googleapis.com/operation-id": "b0a225f5-8158-4bcc-ac4a-367504f03eee"
+          }
+        },
+        "apiVersion": "run.googleapis.com/v1",
+        "kind": "Job",
+        "spec": {
+          "template": {
+            "metadata": {
+              "annotations": {
+                "run.googleapis.com/execution-environment": "gen2",
+                "run.googleapis.com/cloudsql-instances": "final-team-514205:us-central1:aq-operational"
+              }
+            },
+            "spec": {
+              "parallelism": 1,
+              "taskCount": 1,
+              "template": {
+                "spec": {
+                  "containers": [
+                    {
+                      "image": "us-central1-docker.pkg.dev/final-team-514205/air-quality/live-sync@sha256:198e3b16ba2994dd15d98ce7ed6778502c646bfcef3be6cb6a99c3366b231b71",
+                      "command": [
+                        "python",
+                        "-m",
+                        "warehouse.live_pipeline"
+                      ],
+                      "env": [
+                        {
+                          "name": "AIR_QUALITY_SNOWFLAKE_CREDENTIALS_JSON",
+                          "valueFrom": {
+                            "secretKeyRef": {
+                              "key": "1",
+                              "name": "aq-snowflake-creds"
+                            }
+                          }
+                        },
+                        {
+                          "name": "AIR_QUALITY_CLOUDSQL_DB",
+                          "value": "air_quality"
+                        },
+                        {
+                          "name": "AIR_QUALITY_GCP_PROJECT_ID",
+                          "value": "final-team-514205"
+                        },
+                        {
+                          "name": "AIR_QUALITY_GCS_BUCKET",
+                          "value": "final-team-514205-air-quality"
+                        },
+                        {
+                          "name": "AIR_QUALITY_CLOUDSQL_CONNECTION_NAME",
+                          "value": "final-team-514205:us-central1:aq-operational"
+                        },
+                        {
+                          "name": "AIR_QUALITY_LIVE_MAX_FILES",
+                          "value": "200"
+                        },
+                        {
+                          "name": "AIR_QUALITY_GCP_REGION",
+                          "value": "us-central1"
+                        },
+                        {
+                          "name": "AIR_QUALITY_SPARK_IMAGE",
+                          "value": "us-central1-docker.pkg.dev/final-team-514205/air-quality/spark-python315@sha256:22bfeeadd8de25752a45e9617e3e4820b73870835e573f3d921af24efb96103b"
+                        },
+                        {
+                          "name": "AIR_QUALITY_CLOUDSQL_IAM_USER",
+                          "value": "aq-sync@final-team-514205.iam"
+                        }
+                      ],
+                      "resources": {
+                        "limits": {
+                          "cpu": "1",
+                          "memory": "1Gi"
+                        }
+                      }
+                    }
+                  ],
+                  "maxRetries": 0,
+                  "timeoutSeconds": "3300",
+                  "serviceAccountName": "aq-sync@final-team-514205.iam.gserviceaccount.com"
+                }
+              }
+            }
+          }
+        },
+        "status": {
+          "observedGeneration": 3,
+          "conditions": [
+            {
+              "type": "Ready",
+              "status": "True"
+            }
+          ],
+          "executionCount": 1,
+          "latestCreatedExecution": {
+            "name": "aq-live-sync-pj7h2",
+            "completionTimestamp": "2026-11-09T05:29:28.990221Z",
+            "creationTimestamp": "2026-11-09T05:28:47.162484Z",
+            "completionStatus": "EXECUTION_SUCCEEDED"
+          }
+        },
+        "@type": "type.googleapis.com/google.cloud.run.v1.Job"
+      }
+    },
+    "insertId": "9ql8ime1268g",
+    "resource": {
+      "type": "cloud_run_job",
+      "labels": {
+        "job_name": "aq-live-sync",
+        "location": "us-central1",
+        "project_id": "final-team-514205"
+      }
+    },
+    "timestamp": "2026-12-04T21:19:21.737026Z",
+    "severity": "INFO",
+    "logName": "projects/final-team-514205/logs/cloudaudit.googleapis.com%2Fsystem_event",
+    "receiveTimestamp": "2026-12-04T21:19:22.386905572Z"
+  },
+  {
+    "protoPayload": {
+      "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+      "status": {},
+      "authenticationInfo": {
+        "principalEmail": "liu0220@uchicago.edu",
+        "principalSubject": "user:liu0220@uchicago.edu",
+        "oauthInfo": {
+          "oauthClientId": "764086051850-6qr4p6gpi6hn506pt8ejuq83di341hur.apps.googleusercontent.com"
+        }
+      },
+      "requestMetadata": {
+        "callerIp": "65.50.172.22",
+        "callerSuppliedUserAgent": "Terraform/1.13.5 (+https://www.terraform.io) Terraform-Plugin-SDK/2.40.1 terraform-provider-google/7.46.2,gzip(gfe)",
+        "requestAttributes": {
+          "time": "2026-12-04T21:19:21.392785Z",
+          "auth": {}
+        },
+        "destinationAttributes": {}
+      },
+      "serviceName": "run.googleapis.com",
+      "methodName": "google.cloud.run.v2.Jobs.UpdateJob",
+      "authorizationInfo": [
+        {
+          "resource": "projects/final-team-514205/locations/us-central1/jobs/aq-live-sync",
+          "permission": "run.jobs.update",
+          "granted": true,
+          "resourceAttributes": {},
+          "permissionType": "ADMIN_WRITE"
+        },
+        {
+          "resource": "projects/final-team-514205/locations/us-central1/jobs/aq-live-sync",
+          "permission": "run.jobs.update",
+          "granted": true,
+          "resourceAttributes": {
+            "service": "run.googleapis.com/",
+            "name": "projects/final-team-514205/locations/us-central1/jobs/aq-live-sync",
+            "type": "run.googleapis.com/Job"
+          },
+          "permissionType": "ADMIN_WRITE"
+        }
+      ],
+      "resourceName": "projects/final-team-514205/locations/us-central1/jobs/aq-live-sync",
+      "request": {
+        "@type": "type.googleapis.com/google.cloud.run.v2.UpdateJobRequest",
+        "job": {
+          "template": {
+            "parallelism": 1,
+            "taskCount": 1,
+            "template": {
+              "containers": [
+                {
+                  "image": "us-central1-docker.pkg.dev/final-team-514205/air-quality/live-sync@sha256:198e3b16ba2994dd15d98ce7ed6778502c646bfcef3be6cb6a99c3366b231b71",
+                  "resources": {
+                    "limits": {
+                      "cpu": "1",
+                      "memory": "1Gi"
+                    }
+                  },
+                  "volumeMounts": [
+                    {
+                      "mountPath": "/cloudsql",
+                      "name": "cloudsql"
+                    }
+                  ]
+                }
+              ],
+              "timeout": "3300s",
+              "executionEnvironment": "EXECUTION_ENVIRONMENT_GEN2",
+              "serviceAccount": "aq-sync@final-team-514205.iam.gserviceaccount.com",
+              "maxRetries": 0,
+              "volumes": [
+                {
+                  "name": "cloudsql",
+                  "cloudSqlInstance": {
+                    "instances": [
+                      "final-team-514205:us-central1:aq-operational"
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "labels": {
+            "goog-terraform-provisioned": "true",
+            "project": "air-quality",
+            "managed_by": "terraform",
+            "segment": "s02"
+          },
+          "name": "projects/final-team-514205/locations/us-central1/jobs/aq-live-sync"
+        }
+      },
+      "resourceLocation": {
+        "currentLocations": [
+          "us-central1"
+        ]
+      }
+    },
+    "insertId": "4gqff3dw8n3",
+    "resource": {
+      "type": "cloud_run_job",
+      "labels": {
+        "location": "us-central1",
+        "job_name": "aq-live-sync",
+        "project_id": "final-team-514205"
+      }
+    },
+    "timestamp": "2026-12-04T21:19:21.216911Z",
+    "severity": "NOTICE",
+    "logName": "projects/final-team-514205/logs/cloudaudit.googleapis.com%2Factivity",
+    "receiveTimestamp": "2026-12-04T21:19:22.265704236Z"
+  }
+]

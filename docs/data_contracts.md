@@ -185,6 +185,14 @@ monitors and all raw ZIP versions rather than deleting them.
 
 ## PurpleAir current readings
 
+**S14 Bronze extension (December 4):** operational keys below are unchanged.
+Warehouse Bronze preserves each raw snapshot and physical row, including repeated
+reports and parse failures. AirNow additionally preserves retrieval receipts and
+all six pollutant slots per physical site row, including null values. Parquet is
+published under `staging/live/bronze/`; exact immutable commits drive Snowflake
+delivery. See [live Bronze contracts](live_bronze.md) for identities, typed views,
+legacy timestamp limitations and the downstream Silver boundary.
+
 **Raw grain:** one API response per successful poll, stored unchanged.
 **Operational grain:** one row per `(sensor_id, report_ts_utc)`, with the
 latest arrival used for duplicate detection. `sensor_id` is PurpleAir's
@@ -266,6 +274,8 @@ and record its GCS generation. Use UTC dates and hours in live prefixes.
 | EPA curated | `curated/epa_hourly/year={YYYY}/pollutant={code}/*.parquet` | S12 -> S13; pollutant is observed parameter code |
 | PurpleAir raw | `raw/purpleair/dt=YYYY-MM-DD/hh=HH/*.json` | S08 -> S14/S16 |
 | AirNow raw | `raw/airnow/dt=YYYY-MM-DD/hh=HH/*.dat` | S09 -> S14 |
+| AirNow retrieval receipts | `raw/airnow/_receipts/dt=YYYY-MM-DD/hh=HH/*.json` | S09 -> S14; partition date is retrieval date |
+| Live Bronze Parquet | `staging/live/bronze/batches/<batch>/*.parquet` | S14 Spark -> Snowflake BRONZE; exact files in `_commits/<batch>.json` |
 
 Raw, staging, and curated objects should carry producer run ID, source URI,
 source version, UTC ingestion time, row count, and checksum in an ingestion

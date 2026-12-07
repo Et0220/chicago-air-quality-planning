@@ -1,0 +1,16 @@
+{
+  "python_tests": {
+    "command": ".venv/bin/pytest -q tests/test_purpleair_poll.py tests/test_collection_gate.py tests/test_purpleair_check.py",
+    "passed": 54,
+    "skipped": 1,
+    "skip_reason": "Optional local PostgreSQL integration fixture is not configured"
+  },
+  "terraform_mock_tests": {
+    "passed": 21,
+    "failed": 0
+  },
+  "ruff_check": "passed",
+  "ruff_format": "passed",
+  "git_diff_check": "passed",
+  "image_build_and_python_315_smoke": "passed"
+}

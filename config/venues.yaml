@@ -1,0 +1,11 @@
+timezone: America/Chicago
+windows:
+  morning: [6, 9]
+  afternoon: [16, 19]
+elevated_pm25_ug_m3: 35
+primary_distance_km: 5
+maximum_distance_km: 10
+historical_parameter_code: '88101'
+minimum_hours_per_window: 2
+minimum_paired_dates: 30
+live_lookback_hours: 72

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "chicago-air-planner": {
+      "command": "/Users/peter_liu/Documents/ChicagoUniversity/Q1/31011/Final Project/.venv/bin/python",
+      "args": [
+        "-I",
+        "/Users/peter_liu/Documents/ChicagoUniversity/Q1/31011/Final Project/mcp/server.py"
+      ]
+    }
+  }
+}

@@ -112,6 +112,27 @@ def test_bad_or_incomplete_files_cannot_withdraw_data():
     assert airnow.parse_file(old_date, HOUR, airnow.Bounds())[0].observed_at_utc == HOUR
 
 
+def test_receipts_preserve_a_b_a_retrieval_order():
+    bucket = MemoryBucket()
+    first = snapshot()
+    second = replace(
+        first,
+        content=source({"PM25": "4"}),
+        retrieved_at_utc=first.retrieved_at_utc + timedelta(hours=1),
+    )
+    third = replace(first, retrieved_at_utc=first.retrieved_at_utc + timedelta(hours=2))
+    artifacts, receipts = [], []
+    for i, snap in enumerate((first, second, third)):
+        artifact = airnow.archive_snapshot(bucket, snap, "raw/airnow")
+        artifacts.append(artifact)
+        receipts.append(
+            airnow.archive_receipt(bucket, snap, artifact, "raw/airnow", str(i))
+        )
+    assert artifacts[0]["raw_uri"] == artifacts[2]["raw_uri"]
+    assert len(set(receipts)) == 3
+    assert len(bucket.objects) == 5  # two immutable contents, three retrievals
+
+
 def test_window_crosses_midnight_and_dst_without_local_conversion():
     end = HOUR + timedelta(hours=1)
     hours = airnow.hour_window(end, 72)

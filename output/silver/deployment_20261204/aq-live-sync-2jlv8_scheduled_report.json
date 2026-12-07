@@ -1,0 +1,137 @@
+{
+  "event": "live_pipeline",
+  "started_at_utc": "2026-12-05T00:51:46.075106+00:00",
+  "execution": "aq-live-sync-2jlv8",
+  "loads": [
+    {
+      "status": "loaded",
+      "batch": "aq-live-20261205005218-57b6d94f",
+      "rows": 4715664
+    }
+  ],
+  "silver_before": {
+    "as_of_utc": "2026-12-05T00:51:48.978654+00:00",
+    "method_version": "silver-v1-aa2418d6738f8135",
+    "stages": {
+      "scope": "01c8db33-010a-5382-0013-ceb200015866",
+      "new_batches": "01c8db33-010a-5382-0013-ceb20001586a",
+      "new_records": "01c8db33-010a-5382-0013-ceb20001586e",
+      "pa_keys": "01c8db33-010a-5382-0013-ceb200015872",
+      "pa_observations": "01c8db33-010a-5109-0000-0013ceb24fcd",
+      "pa_reports": "01c8db33-010a-5382-0013-ceb200015876",
+      "pa_all": "01c8db33-010a-375c-0013-ceb2000185de",
+      "pa_hours": "01c8db33-010a-5109-0000-0013ceb24fd1",
+      "pa_hourly": "01c8db33-010a-5109-0000-0013ceb24fd5",
+      "air_hours": "01c8db33-010a-5109-0000-0013ceb24fd9",
+      "air_snapshots": "01c8db33-010a-5382-0013-ceb20001587a",
+      "air_choice": "01c8db33-010a-375c-0013-ceb2000185e2",
+      "air_known": "01c8db33-010a-375c-0013-ceb2000185e6",
+      "air_history": "01c8db34-010a-5382-0013-ceb20001587e",
+      "air_recent_metadata": "01c8db34-010a-5382-0013-ceb200015882",
+      "air_values": "01c8db34-010a-5382-0013-ceb200015886",
+      "airnow_hourly": "01c8db34-010a-5382-0013-ceb20001588a",
+      "airnow_status": "01c8db34-010a-375c-0013-ceb2000185ea"
+    },
+    "merges": {
+      "PA_REPORT": [
+        0,
+        0
+      ],
+      "PA_HOURLY": [
+        0,
+        0
+      ],
+      "AIRNOW_HOURLY": [
+        0,
+        0
+      ],
+      "AIRNOW_HOUR_STATUS": [
+        0,
+        0
+      ]
+    },
+    "new_batches": 0,
+    "new_bronze_rows": 0,
+    "counts": {
+      "PA_REPORT": 10785,
+      "PA_HOURLY": 8457,
+      "AIRNOW_HOURLY": 46056,
+      "AIRNOW_HOUR_STATUS": 202
+    },
+    "accepted_campaign_hours": 50,
+    "ledger_batches": 6,
+    "status": "unchanged"
+  },
+  "submission": {
+    "batch": "aq-live-20261205005218-57b6d94f",
+    "status": "submitted",
+    "snapshots": 200
+  },
+  "normalization": {
+    "status": "published",
+    "batch": "aq-live-20261205005218-57b6d94f",
+    "rows": 4715664
+  },
+  "silver_after": {
+    "as_of_utc": "2026-12-05T01:08:26.284793+00:00",
+    "method_version": "silver-v1-aa2418d6738f8135",
+    "stages": {
+      "scope": "01c8db44-010a-5382-0013-ceb20001590e",
+      "new_batches": "01c8db44-010a-5109-0013-ceb20001e032",
+      "new_records": "01c8db44-010a-375c-0013-ceb200018672",
+      "pa_keys": "01c8db44-010a-5109-0013-ceb20001e036",
+      "pa_observations": "01c8db44-010a-5109-0013-ceb20001e03a",
+      "pa_reports": "01c8db44-010a-5109-0013-ceb20001e03e",
+      "pa_all": "01c8db44-010a-5382-0013-ceb200015912",
+      "pa_hours": "01c8db44-010a-5382-0013-ceb200015916",
+      "pa_hourly": "01c8db44-010a-5109-0013-ceb20001e042",
+      "air_hours": "01c8db44-010a-5109-0013-ceb20001e046",
+      "air_snapshots": "01c8db44-010a-5382-0013-ceb20001591a",
+      "air_choice": "01c8db44-010a-5382-0013-ceb20001591e",
+      "air_known": "01c8db44-010a-5536-0013-ceb20001d056",
+      "air_history": "01c8db44-010a-5382-0013-ceb200015922",
+      "air_recent_metadata": "01c8db44-010a-5109-0013-ceb20001e04e",
+      "air_values": "01c8db44-010a-375c-0013-ceb200018676",
+      "airnow_hourly": "01c8db44-010a-5109-0013-ceb20001e052",
+      "airnow_status": "01c8db44-010a-5382-0013-ceb200015926"
+    },
+    "merges": {
+      "PA_REPORT": [
+        385,
+        0
+      ],
+      "PA_HOURLY": [
+        20,
+        40
+      ],
+      "AIRNOW_HOURLY": [
+        4104,
+        17100
+      ],
+      "AIRNOW_HOUR_STATUS": [
+        18,
+        75
+      ]
+    },
+    "new_batches": 1,
+    "new_bronze_rows": 4715664,
+    "counts": {
+      "PA_REPORT": 11170,
+      "PA_HOURLY": 8477,
+      "AIRNOW_HOURLY": 50160,
+      "AIRNOW_HOUR_STATUS": 220
+    },
+    "accepted_campaign_hours": 69,
+    "ledger_batches": 7,
+    "status": "refreshed"
+  },
+  "snapshots_by_source": {
+    "purpleair": 20,
+    "airnow": 180
+  },
+  "latest_snapshot_retrieved_at_utc": "2026-12-05T00:51:48.502000+00:00",
+  "latest_snapshot_to_completed_seconds": 1031.612111,
+  "status": "success",
+  "completed_at_utc": "2026-12-05T01:09:00.181000+00:00",
+  "controller_seconds": 1034.105909
+}

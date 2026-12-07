@@ -1,0 +1,14 @@
+{
+  "status": "connected",
+  "registered_server": "chicago-air-planner",
+  "connected_at_utc": "2026-12-06T00:51:11.148Z",
+  "tools_list_response_at_utc": "2026-12-06T00:51:13.041Z",
+  "tools_verified_by_protocol_test": [
+    "compare_venues",
+    "coverage",
+    "get_episodes",
+    "list_venues",
+    "live_conditions",
+    "run_sql"
+  ]
+}

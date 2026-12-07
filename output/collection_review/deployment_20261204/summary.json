@@ -1,0 +1,73 @@
+{
+  "status": "active_verified",
+  "verified_at_utc": "2026-12-04T21:02:05.119140+00:00",
+  "job": "aq-purpleair-poll",
+  "region": "us-central1",
+  "scheduler_state": "ENABLED",
+  "schedule": "*/3 * * * *",
+  "timezone": "Etc/UTC",
+  "sensor_count": 20,
+  "sensor_ids": [
+    164317,
+    175417,
+    287190,
+    192837,
+    185079,
+    101643,
+    310731,
+    195219,
+    175455,
+    254189,
+    312091,
+    304088,
+    244039,
+    325302,
+    288452,
+    314513,
+    271809,
+    87741,
+    247067,
+    280642
+  ],
+  "activation": {
+    "activation_utc": "2026-12-04T21:00:00Z",
+    "first_full_hour_utc": "2026-12-04T21:00:00+00:00",
+    "first_72h_review_after_utc": "2026-12-07T21:05:00+00:00",
+    "stop_after_utc": "2026-12-10T06:00:00+00:00",
+    "expected_scheduled_calls": 2580,
+    "points_including_preflight_and_10pct": 468435,
+    "projected_balance_after_allowance": 451263,
+    "status": "active_verified",
+    "first_scheduled_poll_id": "4bbb3d65-dbd9-4a10-afd6-d7aff3f98d20",
+    "first_scheduled_requested_at_utc": "2026-12-04T21:00:26.300261+00:00"
+  },
+  "image": "us-central1-docker.pkg.dev/final-team-514205/air-quality/purpleair-poll@sha256:586c084a9e99193ad44c07e6fad6cbfeef14ea2477dded3cf24ab0540ba2c662",
+  "max_retries": 0,
+  "preflight_polls": 1,
+  "scheduled_polls_verified": 1,
+  "valid_readings_per_verified_poll": 20,
+  "rows_inserted_verified": 40,
+  "raw_files_independently_verified": 2,
+  "measured_points_per_poll": 165,
+  "points_used_so_far": 330,
+  "balance_after_verification": 919368,
+  "sql_write_evidence": "Collector structured success after transaction commit; independent SQL SELECT unavailable with existing local IAM.",
+  "cutoff_behavior": "Collector skips API calls after cutoff; scheduler itself remains enabled until paused.",
+  "bronze_recurring_sync": "not_enabled_by_this_collection_deployment",
+  "tests": {
+    "python_tests": {
+      "command": ".venv/bin/pytest -q tests/test_purpleair_poll.py tests/test_collection_gate.py tests/test_purpleair_check.py",
+      "passed": 54,
+      "skipped": 1,
+      "skip_reason": "Optional local PostgreSQL integration fixture is not configured"
+    },
+    "terraform_mock_tests": {
+      "passed": 21,
+      "failed": 0
+    },
+    "ruff_check": "passed",
+    "ruff_format": "passed",
+    "git_diff_check": "passed",
+    "image_build_and_python_315_smoke": "passed"
+  }
+}

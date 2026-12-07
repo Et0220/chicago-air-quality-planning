@@ -1,9 +1,33 @@
 # Fixed-cohort collection: deployment and review
 
-Status: source code and offline checks prepared; **no new image built or cloud
-deployment performed in this review**. Python is 3.15. The source of the
-20-device roster is [collection_strategy.yaml](../config/collection_strategy.yaml).
+Status: **active and verified** from December 4 at 21:00 UTC / 15:00 Chicago; deployment verification
+is recorded under `output/collection_review/deployment_20261204/`. Python is 3.15.
+The source of the 20-device roster is [collection_strategy.yaml](../config/collection_strategy.yaml).
 The former November 17 00:05 CST start is not an activation deadline.
+
+## December 4 activation record
+
+- Existing job and scheduler: `aq-purpleair-poll`, `us-central1`.
+- Start: December 4 at 21:00 UTC / 15:00 Chicago; cron `*/3 * * * *`.
+- End: December 10 at 06:00 UTC / 00:00 Chicago. The in-job guard stops
+  sensor API requests after this time, even if Scheduler is still enabled.
+- Same reviewed 20 IDs; client freshness cap 180 seconds; task retries zero.
+- Preflight: HTTP 200, 20 returned/valid/inserted, no missing or flagged rows;
+  raw bytes downloaded back from GCS and checked; measured cost 165 points.
+- First automatic execution: dispatched at 21:00:00 UTC, polled at
+  21:00:26 UTC, succeeded at 21:00:34 UTC; all 20 sensors valid and inserted.
+  Preflight plus automatic call used 330 points; verified balance 919,368.
+- Remaining scheduled calls at activation: 2,580. With 10% contingency and
+  the preflight, budget is 468,435 points, leaving 451,263 from 919,698.
+- First complete 72-hour review: December 7 after 21:05 UTC / 15:05 Chicago.
+  Reviews and budget alerts remain operator-run; this deployment does not
+  create a separate alert delivery service.
+- Independent local SQL audit was unavailable with the existing ADC IAM
+  permissions. SQL commit evidence is the collector success log, emitted
+  after its transaction commits; raw storage was independently read back.
+
+The immutable image, preflight, automatic-cycle evidence, and test results are
+saved in `output/collection_review/deployment_20261204/`.
 
 ## 1. Review the cohort and prerequisites
 
@@ -11,8 +35,9 @@ Read [the review](collection_review.md), including its coverage gaps and
 [per-device replacement rules](../output/collection_review/replacement_plan.json).
 The four checked backups serve only CHI_SP and Joliet, and two are exploratory
 distance pairs. Other failed slots are held unless a new backup is qualified.
-Confirm the December 10 06:00 UTC final cutoff is still appropriate before
-starting; an already-expired cutoff must not be extended automatically.
+The user confirmed the December 10 06:00 UTC final cutoff for this campaign.
+A future campaign must confirm its end date; never extend an expired cutoff
+automatically.
 
 From the repository root, prepare local evidence:
 
@@ -24,7 +49,7 @@ make lint
 ```
 
 The generated `output/collection_review/campaign.tfvars.json` contains exactly
-the reviewed roster, ten-minute cadence, thresholds and cutoff. It **sets
+the reviewed roster, three-minute cadence, thresholds and cutoff. It **sets
 `purpleair_poll_enabled=false`** and leaves activation time unset. It intentionally
 does not supply an image digest: use the newly built image in step 3.
 
@@ -118,19 +143,18 @@ WHERE p.poll_id = 'ACTUAL_PREFLIGHT_POLL_ID';
 
 ## 4. Enable at a future slot, then verify the first scheduled cycle
 
-After all preflight checks pass, set the next feasible **future** :05/:15/:25/
-:35/:45/:55 UTC slot as `purpleair_poll_not_before_utc`. Update the reviewed
+After all preflight checks pass, set the next feasible **future** minute divisible by three (UTC) as `purpleair_poll_not_before_utc`. Update the reviewed
 overlay and ignored local tfvars with that activation time, the pinned image
 and `purpleair_poll_enabled=true`; inspect and apply a new plan. Do not
 regenerate the overlay afterward without reviewing it: generation deliberately
 returns it to the paused state.
 
-Verify the existing scheduler now has the ten-minute cron and the first
+Verify the existing scheduler now has the `*/3 * * * *` cron and the first
 scheduled event is successful. Record the **first fully sampled UTC hour** as
-`campaign_review_start`, for example `2026-11-18T07:00:00Z` if activation was
-07:05 UTC. An activation halfway through an hour starts quality acceptance
+`campaign_review_start`, for example `2026-12-04T22:00:00Z` if activation was
+21:30 UTC. An activation halfway through an hour starts quality acceptance
 at the following full hour; record partial-hour observations separately.
-Recalculate the remaining duration and points at 23,760/day plus 10% allowance.
+Recalculate the remaining duration and points at 79,200/day plus 10% allowance.
 The final cutoff stays fixed. No automatic points purchase or quota expansion.
 
 ## 5. Evaluate the first 72 hours, then daily
@@ -152,11 +176,12 @@ gcloud storage rsync --recursive \
   --out output/collection_review/campaign_gate.json
 ```
 
-Run at least five minutes after the window ends. Exit 0 = pass, 1 = review
-required, 2 = window incomplete. The first gate requires **411/432** successful
-scheduled slots, **411/432 usable reports per retained sensor**, and **65/72**
-accepted hours per sensor. An accepted hour needs five distinct event-time
-reports in five distinct ten-minute bins spanning at least 35 minutes, all
+Run at least five minutes after the window ends. The current cadence expects
+20 calls per hour, 480 per day, and 1,440 per 72-hour window. Exit 0 = pass, 1 = review
+required, 2 = window incomplete. The first gate requires **1,368/1,440** successful
+scheduled slots, **1,368/1,440 usable reports per retained sensor**, and **65/72**
+accepted hours per sensor. An accepted hour needs seventeen distinct event-time
+reports in seventeen distinct three-minute response-time bins spanning at least 35 minutes, all
 passing freshness, outdoor, humidity and provisional A/B checks. Missing calls
 and hours count against the denominator. Preflights and duplicate log entries
 do not improve coverage. Missing raw evidence or a changed roster prevents a
@@ -168,7 +193,7 @@ changes distance class. These sensor-hour counts do not imply independent
 spatial replication and must not be pooled into one validation score.
 
 For daily reviews, use `--hours 24` and the completed day's UTC start: minimum
-137/144 successful/usable calls and 22/24 accepted hours. Check both the JSON
+456/480 successful/usable calls and 22/24 accepted hours. Check both the JSON
 details and exit status. A per-sensor three-poll unusable streak is reported
 by the gate when invoked; **no live alert delivery service is deployed** by
 this change. Review logs promptly when a missing/stale-device issue is seen.
@@ -183,8 +208,10 @@ primary and exploratory validation metrics. Freeze each reviewed roster and
 evaluate changes in separate windows.
 
 At 09:00 Chicago time also check organization balance and daily consumption.
-The 610,000-point campaign cap, 250,000-point reserve and >28,512/day burn alert
+The 610,000-point campaign cap, 250,000-point reserve and >95,040/day burn alert
 are **operator-enforced budget rules**, not automated account billing controls.
-Pause and investigate before breaching them. At December 10 06:00 UTC, pause
+Pause and investigate before breaching them. A conservative six-day ceiling
+is 475,200 points, or 522,720 including 10% contingency; actual activation
+leaves fewer than six days. The collector itself refuses API calls after the cutoff. At December 10 06:00 UTC, pause
 both PurpleAir and AirNow schedulers, record final balance/counts, and retain
 raw versions plus the cohort-change log for the December 10 analysis day.

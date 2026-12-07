@@ -1,0 +1,474 @@
+{
+  "operation": {
+    "name": "operations/build/final-team-514205/YzFmOTRiMDktZDA0ZS00YTQzLTgwNDMtNDJiNmNmMDA0NWQ1",
+    "metadata": {
+      "@type": "type.googleapis.com/google.devtools.cloudbuild.v1.BuildOperationMetadata",
+      "build": {
+        "id": "c1f94b09-d04e-4a43-8043-42b6cf0045d5",
+        "status": "SUCCESS",
+        "source": {
+          "storageSource": {
+            "bucket": "final-team-514205-aq-spark-scratch",
+            "object": "build-source/live-sync-ce7d93ad3d49c77ba0b36f34a6ae7afdf87e9de3569aaf6d71538684cf35c456.tar.gz",
+            "generation": "1796419402805641"
+          }
+        },
+        "createTime": "2026-12-04T21:23:22.975338031Z",
+        "startTime": "2026-12-04T21:23:23.964047067Z",
+        "finishTime": "2026-12-04T21:24:12.544370Z",
+        "results": {
+          "images": [
+            {
+              "name": "us-central1-docker.pkg.dev/final-team-514205/air-quality/live-sync:hourly-ce7d93ad3d49",
+              "digest": "sha256:ff77b002b1458843c0e5133333347936d576673cc2acddcd13b97dd48c934670",
+              "pushTiming": {
+                "startTime": "2026-12-04T21:24:00.900726644Z",
+                "endTime": "2026-12-04T21:24:12.705404821Z"
+              },
+              "artifactRegistryPackage": "projects/final-team-514205/locations/us-central1/repositories/air-quality/packages/live-sync/versions/sha256:ff77b002b1458843c0e5133333347936d576673cc2acddcd13b97dd48c934670"
+            }
+          ],
+          "buildStepImages": [
+            "sha256:91eaff0806a70dc0b3c853191a2da9995b2aa88d9b24196182344a4cef633603",
+            "sha256:91eaff0806a70dc0b3c853191a2da9995b2aa88d9b24196182344a4cef633603"
+          ],
+          "buildStepOutputs": [
+            "",
+            ""
+          ],
+          "resourceUsage": {
+            "totalCpuDuration": "47.260s",
+            "averageCpuUtilization": 0.52026206,
+            "peakCpuUtilization": 0.995,
+            "averageMemoryUtilization": 0.08721755,
+            "peakMemoryUtilization": 0.1135203
+          }
+        },
+        "steps": [
+          {
+            "name": "gcr.io/cloud-builders/docker",
+            "args": [
+              "build",
+              "-f",
+              "warehouse/Dockerfile.live",
+              "-t",
+              "us-central1-docker.pkg.dev/final-team-514205/air-quality/live-sync:hourly-ce7d93ad3d49",
+              "."
+            ],
+            "timing": {
+              "startTime": "2026-12-04T21:23:27.646101074Z",
+              "endTime": "2026-12-04T21:23:58.309404609Z"
+            },
+            "status": "SUCCESS",
+            "pullTiming": {
+              "startTime": "2026-12-04T21:23:27.646101074Z",
+              "endTime": "2026-12-04T21:23:27.652517508Z"
+            }
+          },
+          {
+            "name": "gcr.io/cloud-builders/docker",
+            "args": [
+              "run",
+              "--rm",
+              "--entrypoint",
+              "python",
+              "us-central1-docker.pkg.dev/final-team-514205/air-quality/live-sync:hourly-ce7d93ad3d49",
+              "-c",
+              "import sys; from warehouse import live_pipeline; import snowflake.connector; assert sys.version_info[:2] == (3, 15); print(sys.version)"
+            ],
+            "timing": {
+              "startTime": "2026-12-04T21:23:58.309598556Z",
+              "endTime": "2026-12-04T21:24:00.862063394Z"
+            },
+            "status": "SUCCESS",
+            "pullTiming": {
+              "startTime": "2026-12-04T21:23:58.309598556Z",
+              "endTime": "2026-12-04T21:23:58.311124871Z"
+            }
+          }
+        ],
+        "timeout": "1200s",
+        "images": [
+          "us-central1-docker.pkg.dev/final-team-514205/air-quality/live-sync:hourly-ce7d93ad3d49"
+        ],
+        "projectId": "final-team-514205",
+        "sourceProvenance": {
+          "resolvedStorageSource": {
+            "bucket": "final-team-514205-aq-spark-scratch",
+            "object": "build-source/live-sync-ce7d93ad3d49c77ba0b36f34a6ae7afdf87e9de3569aaf6d71538684cf35c456.tar.gz",
+            "generation": "1796419402805641"
+          },
+          "fileHashes": {
+            "gs://final-team-514205-aq-spark-scratch/build-source/live-sync-ce7d93ad3d49c77ba0b36f34a6ae7afdf87e9de3569aaf6d71538684cf35c456.tar.gz#1796419402805641": {
+              "fileHash": [
+                {
+                  "type": "MD5",
+                  "value": "lmjVWqYZDB/XVmv+FIWGfw=="
+                },
+                {
+                  "type": "SHA256",
+                  "value": "zn2TrT1Jx3ugs280pq56/fh+neNWmq9tcVOGhM81xFY="
+                }
+              ]
+            }
+          }
+        },
+        "options": {
+          "logging": "CLOUD_LOGGING_ONLY",
+          "pool": {},
+          "workerRelease": "legacy"
+        },
+        "logUrl": "https://console.cloud.google.com/cloud-build/builds/c1f94b09-d04e-4a43-8043-42b6cf0045d5?project=1071566625900",
+        "timing": {
+          "BUILD": {
+            "startTime": "2026-12-04T21:23:27.088357604Z",
+            "endTime": "2026-12-04T21:24:00.900546448Z"
+          },
+          "FETCHSOURCE": {
+            "startTime": "2026-12-04T21:23:26.008451064Z",
+            "endTime": "2026-12-04T21:23:27.087912245Z"
+          },
+          "PUSH": {
+            "startTime": "2026-12-04T21:24:00.900714408Z",
+            "endTime": "2026-12-04T21:24:12.707220251Z"
+          },
+          "STORAGE_SOURCE": {
+            "startTime": "2026-12-04T21:23:26.008451064Z",
+            "endTime": "2026-12-04T21:23:27.087912245Z"
+          }
+        },
+        "artifacts": {
+          "images": [
+            "us-central1-docker.pkg.dev/final-team-514205/air-quality/live-sync:hourly-ce7d93ad3d49"
+          ]
+        },
+        "queueTtl": "3600s",
+        "serviceAccount": "projects/final-team-514205/serviceAccounts/aq-build@final-team-514205.iam.gserviceaccount.com",
+        "name": "projects/1071566625900/locations/global/builds/c1f94b09-d04e-4a43-8043-42b6cf0045d5"
+      }
+    },
+    "done": true,
+    "response": {
+      "@type": "type.googleapis.com/google.devtools.cloudbuild.v1.Build",
+      "id": "c1f94b09-d04e-4a43-8043-42b6cf0045d5",
+      "status": "SUCCESS",
+      "source": {
+        "storageSource": {
+          "bucket": "final-team-514205-aq-spark-scratch",
+          "object": "build-source/live-sync-ce7d93ad3d49c77ba0b36f34a6ae7afdf87e9de3569aaf6d71538684cf35c456.tar.gz",
+          "generation": "1796419402805641"
+        }
+      },
+      "createTime": "2026-12-04T21:23:22.975338031Z",
+      "startTime": "2026-12-04T21:23:23.964047067Z",
+      "finishTime": "2026-12-04T21:24:12.544370Z",
+      "results": {
+        "images": [
+          {
+            "name": "us-central1-docker.pkg.dev/final-team-514205/air-quality/live-sync:hourly-ce7d93ad3d49",
+            "digest": "sha256:ff77b002b1458843c0e5133333347936d576673cc2acddcd13b97dd48c934670",
+            "pushTiming": {
+              "startTime": "2026-12-04T21:24:00.900726644Z",
+              "endTime": "2026-12-04T21:24:12.705404821Z"
+            },
+            "artifactRegistryPackage": "projects/final-team-514205/locations/us-central1/repositories/air-quality/packages/live-sync/versions/sha256:ff77b002b1458843c0e5133333347936d576673cc2acddcd13b97dd48c934670"
+          }
+        ],
+        "buildStepImages": [
+          "sha256:91eaff0806a70dc0b3c853191a2da9995b2aa88d9b24196182344a4cef633603",
+          "sha256:91eaff0806a70dc0b3c853191a2da9995b2aa88d9b24196182344a4cef633603"
+        ],
+        "buildStepOutputs": [
+          "",
+          ""
+        ],
+        "resourceUsage": {
+          "totalCpuDuration": "47.260s",
+          "averageCpuUtilization": 0.52026206,
+          "peakCpuUtilization": 0.995,
+          "averageMemoryUtilization": 0.08721755,
+          "peakMemoryUtilization": 0.1135203
+        }
+      },
+      "steps": [
+        {
+          "name": "gcr.io/cloud-builders/docker",
+          "args": [
+            "build",
+            "-f",
+            "warehouse/Dockerfile.live",
+            "-t",
+            "us-central1-docker.pkg.dev/final-team-514205/air-quality/live-sync:hourly-ce7d93ad3d49",
+            "."
+          ],
+          "timing": {
+            "startTime": "2026-12-04T21:23:27.646101074Z",
+            "endTime": "2026-12-04T21:23:58.309404609Z"
+          },
+          "status": "SUCCESS",
+          "pullTiming": {
+            "startTime": "2026-12-04T21:23:27.646101074Z",
+            "endTime": "2026-12-04T21:23:27.652517508Z"
+          }
+        },
+        {
+          "name": "gcr.io/cloud-builders/docker",
+          "args": [
+            "run",
+            "--rm",
+            "--entrypoint",
+            "python",
+            "us-central1-docker.pkg.dev/final-team-514205/air-quality/live-sync:hourly-ce7d93ad3d49",
+            "-c",
+            "import sys; from warehouse import live_pipeline; import snowflake.connector; assert sys.version_info[:2] == (3, 15); print(sys.version)"
+          ],
+          "timing": {
+            "startTime": "2026-12-04T21:23:58.309598556Z",
+            "endTime": "2026-12-04T21:24:00.862063394Z"
+          },
+          "status": "SUCCESS",
+          "pullTiming": {
+            "startTime": "2026-12-04T21:23:58.309598556Z",
+            "endTime": "2026-12-04T21:23:58.311124871Z"
+          }
+        }
+      ],
+      "timeout": "1200s",
+      "images": [
+        "us-central1-docker.pkg.dev/final-team-514205/air-quality/live-sync:hourly-ce7d93ad3d49"
+      ],
+      "projectId": "final-team-514205",
+      "sourceProvenance": {
+        "resolvedStorageSource": {
+          "bucket": "final-team-514205-aq-spark-scratch",
+          "object": "build-source/live-sync-ce7d93ad3d49c77ba0b36f34a6ae7afdf87e9de3569aaf6d71538684cf35c456.tar.gz",
+          "generation": "1796419402805641"
+        },
+        "fileHashes": {
+          "gs://final-team-514205-aq-spark-scratch/build-source/live-sync-ce7d93ad3d49c77ba0b36f34a6ae7afdf87e9de3569aaf6d71538684cf35c456.tar.gz#1796419402805641": {
+            "fileHash": [
+              {
+                "type": "MD5",
+                "value": "lmjVWqYZDB/XVmv+FIWGfw=="
+              },
+              {
+                "type": "SHA256",
+                "value": "zn2TrT1Jx3ugs280pq56/fh+neNWmq9tcVOGhM81xFY="
+              }
+            ]
+          }
+        }
+      },
+      "options": {
+        "logging": "CLOUD_LOGGING_ONLY",
+        "pool": {},
+        "workerRelease": "legacy"
+      },
+      "logUrl": "https://console.cloud.google.com/cloud-build/builds/c1f94b09-d04e-4a43-8043-42b6cf0045d5?project=1071566625900",
+      "timing": {
+        "BUILD": {
+          "startTime": "2026-12-04T21:23:27.088357604Z",
+          "endTime": "2026-12-04T21:24:00.900546448Z"
+        },
+        "FETCHSOURCE": {
+          "startTime": "2026-12-04T21:23:26.008451064Z",
+          "endTime": "2026-12-04T21:23:27.087912245Z"
+        },
+        "PUSH": {
+          "startTime": "2026-12-04T21:24:00.900714408Z",
+          "endTime": "2026-12-04T21:24:12.707220251Z"
+        },
+        "STORAGE_SOURCE": {
+          "startTime": "2026-12-04T21:23:26.008451064Z",
+          "endTime": "2026-12-04T21:23:27.087912245Z"
+        }
+      },
+      "artifacts": {
+        "images": [
+          "us-central1-docker.pkg.dev/final-team-514205/air-quality/live-sync:hourly-ce7d93ad3d49"
+        ]
+      },
+      "queueTtl": "3600s",
+      "serviceAccount": "projects/final-team-514205/serviceAccounts/aq-build@final-team-514205.iam.gserviceaccount.com",
+      "name": "projects/1071566625900/locations/global/builds/c1f94b09-d04e-4a43-8043-42b6cf0045d5"
+    }
+  },
+  "source_files": {
+    "warehouse/__init__.py": "063fe2941ffda4d76642afbe3d3273e1020b19159c7c724e85b69774ef264e62",
+    "warehouse/check_history.py": "bdd4e4dc985e04cee885cf6740fed84f9f73ebc8e908ed194f723e64d2a15ebb",
+    "warehouse/connection.py": "4df9afe43ee9ddc51d1d47f516c51d9ab2a084861cc3e27751375aa970d60294",
+    "warehouse/live.py": "0d7abf9086eaf5fb79102043caaff0c603f2ffa11484454ecfd673fba660daf5",
+    "warehouse/live_pipeline.py": "239380c6ed01fe9ad1bf6f0eb88d495d10fa5fbf505cc0cceb6568af081ca928",
+    "warehouse/load.py": "d5416d984a4e21c52a64a8812290491bd627cc5b7e21480ef70b54008c6df060",
+    "warehouse/manifest.py": "8559256a75224bf857b39c10eb33b497970da5ae61afa4f8ff5603561fd2d0d0",
+    "warehouse/model.py": "32ff4e3ebf877b649c47359797d97a9265f796e0601fa9d21a0c3b27dde4951e",
+    "warehouse/references.py": "f72033f2694c400eae1cd704d74685908497ed74b091344ea2b36b3f380e1b61",
+    "warehouse/scd.py": "e92c77c8d034915e6d601850727ff4df79958842a1fd607de2f3169dd9841811",
+    "warehouse/sql.py": "e95ac98df29b9fb7576def155057449253ab878352c41eda152d6081d549bb6b",
+    "spark/__init__.py": "9061551a4b9a5c2be579c4cbb05e7a2b27428945cbe47c372dd6a9eb96737a4c",
+    "spark/cloud_epa.py": "e58df2c0f46490380c15271dd6e7a051fb8aaa469eb46122af94d3633e3a0e98",
+    "spark/cloud_live.py": "d134fa0f5068d3eeb0b00b65a21602de01d207605f6d73097d19dbafeda10d85",
+    "spark/curated_cleanup.py": "32b883fa0f10e2f1ad3525056b39425e29bfdaabcb8d3816f7873d9eaf8fbcbb",
+    "spark/dataproc_api.py": "15747e0cfb2ac7a7e62bca7d2a6d5f0155c757966525bc6af5b5c9467ef8d4f8",
+    "spark/io.py": "ef66b2efa4e88474efc1e582f3f078db72e674aec37bcd40e8d8514f5babe200",
+    "spark/live_contract.py": "1d5692f1c861cdeb3385935ae7754d49d1143e068587f3e61e78a0e542073352",
+    "spark/normalize_epa.py": "185911060d1f7105079ba89debebcb7b72ace4d9fad9a733fcac80ad69b23ffa",
+    "spark/normalize_live.py": "dcba8a7ad6008cdc020112b6beee4a9d093a7f20a577b1d84105ad7d33cd9501",
+    "spark/run_epa.py": "cc093223be64a67783f52a963ef01b1798f672c379a6f1c0d3c2a2dad9571c64",
+    "spark/run_live.py": "ce61fd5ea3558161daf583b5d5f82b3c4d6088257e71aa415b37a03318b19af9",
+    "spark/scale_report.py": "7691d70ca32a3b78d3a4d71bc2a1174e3b9101d4c77fda6a3fa83444bcf9d687",
+    "spark/schemas.py": "f394e1972876b6e85970a37749fe1e52893a9933474d9ee4397e56d403526e95",
+    "warehouse/requirements-live.txt": "5cd4122022a7790f0083ed7370d69becfb891859962251e89859b454111b3d3c",
+    "warehouse/Dockerfile.live": "7be9bda048e182d2ec4a937f23dc3c25cdfb69faead28dcbc1a22dd349ee00d7",
+    "warehouse/Dockerfile.live.dockerignore": "1c8d93e6713d858abc4d2ce0f51baf217de33fd22af28b18628ae7a0be83b9ef",
+    "warehouse/cloudbuild-live.yaml": "9a5ec454fa11a4aa8ac3664b9e7949ac595beac81598d694c233eb54cd95da81",
+    "config/settings.yaml": "53fa75ba24e81fa658b10e124b7203e25ef038b5c3238323de9369be7c2a33ae",
+    "snowflake/ddl/004_live_bronze.sql": "f6801872e1b804d1c9ef2aa73e295cfaaa9f2ec9a422f66b099b483c77fd246e"
+  },
+  "image_tag": "us-central1-docker.pkg.dev/final-team-514205/air-quality/live-sync:hourly-ce7d93ad3d49",
+  "build": {
+    "@type": "type.googleapis.com/google.devtools.cloudbuild.v1.Build",
+    "id": "c1f94b09-d04e-4a43-8043-42b6cf0045d5",
+    "status": "SUCCESS",
+    "source": {
+      "storageSource": {
+        "bucket": "final-team-514205-aq-spark-scratch",
+        "object": "build-source/live-sync-ce7d93ad3d49c77ba0b36f34a6ae7afdf87e9de3569aaf6d71538684cf35c456.tar.gz",
+        "generation": "1796419402805641"
+      }
+    },
+    "createTime": "2026-12-04T21:23:22.975338031Z",
+    "startTime": "2026-12-04T21:23:23.964047067Z",
+    "finishTime": "2026-12-04T21:24:12.544370Z",
+    "results": {
+      "images": [
+        {
+          "name": "us-central1-docker.pkg.dev/final-team-514205/air-quality/live-sync:hourly-ce7d93ad3d49",
+          "digest": "sha256:ff77b002b1458843c0e5133333347936d576673cc2acddcd13b97dd48c934670",
+          "pushTiming": {
+            "startTime": "2026-12-04T21:24:00.900726644Z",
+            "endTime": "2026-12-04T21:24:12.705404821Z"
+          },
+          "artifactRegistryPackage": "projects/final-team-514205/locations/us-central1/repositories/air-quality/packages/live-sync/versions/sha256:ff77b002b1458843c0e5133333347936d576673cc2acddcd13b97dd48c934670"
+        }
+      ],
+      "buildStepImages": [
+        "sha256:91eaff0806a70dc0b3c853191a2da9995b2aa88d9b24196182344a4cef633603",
+        "sha256:91eaff0806a70dc0b3c853191a2da9995b2aa88d9b24196182344a4cef633603"
+      ],
+      "buildStepOutputs": [
+        "",
+        ""
+      ],
+      "resourceUsage": {
+        "totalCpuDuration": "47.260s",
+        "averageCpuUtilization": 0.52026206,
+        "peakCpuUtilization": 0.995,
+        "averageMemoryUtilization": 0.08721755,
+        "peakMemoryUtilization": 0.1135203
+      }
+    },
+    "steps": [
+      {
+        "name": "gcr.io/cloud-builders/docker",
+        "args": [
+          "build",
+          "-f",
+          "warehouse/Dockerfile.live",
+          "-t",
+          "us-central1-docker.pkg.dev/final-team-514205/air-quality/live-sync:hourly-ce7d93ad3d49",
+          "."
+        ],
+        "timing": {
+          "startTime": "2026-12-04T21:23:27.646101074Z",
+          "endTime": "2026-12-04T21:23:58.309404609Z"
+        },
+        "status": "SUCCESS",
+        "pullTiming": {
+          "startTime": "2026-12-04T21:23:27.646101074Z",
+          "endTime": "2026-12-04T21:23:27.652517508Z"
+        }
+      },
+      {
+        "name": "gcr.io/cloud-builders/docker",
+        "args": [
+          "run",
+          "--rm",
+          "--entrypoint",
+          "python",
+          "us-central1-docker.pkg.dev/final-team-514205/air-quality/live-sync:hourly-ce7d93ad3d49",
+          "-c",
+          "import sys; from warehouse import live_pipeline; import snowflake.connector; assert sys.version_info[:2] == (3, 15); print(sys.version)"
+        ],
+        "timing": {
+          "startTime": "2026-12-04T21:23:58.309598556Z",
+          "endTime": "2026-12-04T21:24:00.862063394Z"
+        },
+        "status": "SUCCESS",
+        "pullTiming": {
+          "startTime": "2026-12-04T21:23:58.309598556Z",
+          "endTime": "2026-12-04T21:23:58.311124871Z"
+        }
+      }
+    ],
+    "timeout": "1200s",
+    "images": [
+      "us-central1-docker.pkg.dev/final-team-514205/air-quality/live-sync:hourly-ce7d93ad3d49"
+    ],
+    "projectId": "final-team-514205",
+    "sourceProvenance": {
+      "resolvedStorageSource": {
+        "bucket": "final-team-514205-aq-spark-scratch",
+        "object": "build-source/live-sync-ce7d93ad3d49c77ba0b36f34a6ae7afdf87e9de3569aaf6d71538684cf35c456.tar.gz",
+        "generation": "1796419402805641"
+      },
+      "fileHashes": {
+        "gs://final-team-514205-aq-spark-scratch/build-source/live-sync-ce7d93ad3d49c77ba0b36f34a6ae7afdf87e9de3569aaf6d71538684cf35c456.tar.gz#1796419402805641": {
+          "fileHash": [
+            {
+              "type": "MD5",
+              "value": "lmjVWqYZDB/XVmv+FIWGfw=="
+            },
+            {
+              "type": "SHA256",
+              "value": "zn2TrT1Jx3ugs280pq56/fh+neNWmq9tcVOGhM81xFY="
+            }
+          ]
+        }
+      }
+    },
+    "options": {
+      "logging": "CLOUD_LOGGING_ONLY",
+      "pool": {},
+      "workerRelease": "legacy"
+    },
+    "logUrl": "https://console.cloud.google.com/cloud-build/builds/c1f94b09-d04e-4a43-8043-42b6cf0045d5?project=1071566625900",
+    "timing": {
+      "BUILD": {
+        "startTime": "2026-12-04T21:23:27.088357604Z",
+        "endTime": "2026-12-04T21:24:00.900546448Z"
+      },
+      "FETCHSOURCE": {
+        "startTime": "2026-12-04T21:23:26.008451064Z",
+        "endTime": "2026-12-04T21:23:27.087912245Z"
+      },
+      "PUSH": {
+        "startTime": "2026-12-04T21:24:00.900714408Z",
+        "endTime": "2026-12-04T21:24:12.707220251Z"
+      },
+      "STORAGE_SOURCE": {
+        "startTime": "2026-12-04T21:23:26.008451064Z",
+        "endTime": "2026-12-04T21:23:27.087912245Z"
+      }
+    },
+    "artifacts": {
+      "images": [
+        "us-central1-docker.pkg.dev/final-team-514205/air-quality/live-sync:hourly-ce7d93ad3d49"
+      ]
+    },
+    "queueTtl": "3600s",
+    "serviceAccount": "projects/final-team-514205/serviceAccounts/aq-build@final-team-514205.iam.gserviceaccount.com",
+    "name": "projects/1071566625900/locations/global/builds/c1f94b09-d04e-4a43-8043-42b6cf0045d5"
+  },
+  "pinned_image": "us-central1-docker.pkg.dev/final-team-514205/air-quality/live-sync@sha256:ff77b002b1458843c0e5133333347936d576673cc2acddcd13b97dd48c934670"
+}

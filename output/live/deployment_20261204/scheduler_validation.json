@@ -1,0 +1,276 @@
+{
+  "trigger": "CloudScheduler.jobs.run",
+  "requested_at_utc": "2026-12-04T21:35:57.000096+00:00",
+  "scheduler_before": {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-live-sync",
+    "httpTarget": {
+      "uri": "https://run.googleapis.com/v2/projects/final-team-514205/locations/us-central1/jobs/aq-live-sync:run",
+      "httpMethod": "POST",
+      "headers": {
+        "User-Agent": "Google-Cloud-Scheduler",
+        "Content-Type": "application/json"
+      },
+      "body": "e30=",
+      "oauthToken": {
+        "serviceAccountEmail": "aq-scheduler@final-team-514205.iam.gserviceaccount.com",
+        "scope": "https://www.googleapis.com/auth/cloud-platform"
+      }
+    },
+    "userUpdateTime": "2026-12-04T21:35:42.929358Z",
+    "state": "ENABLED",
+    "status": {
+      "code": -1
+    },
+    "scheduleTime": "2026-12-04T21:50:00Z",
+    "schedule": "50 * * * *",
+    "timeZone": "Etc/UTC",
+    "attemptDeadline": "180s"
+  },
+  "scheduler_response": {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-live-sync",
+    "httpTarget": {
+      "uri": "https://run.googleapis.com/v2/projects/final-team-514205/locations/us-central1/jobs/aq-live-sync:run",
+      "httpMethod": "POST",
+      "headers": {
+        "Content-Type": "application/json",
+        "User-Agent": "Google-Cloud-Scheduler"
+      },
+      "body": "e30=",
+      "oauthToken": {
+        "serviceAccountEmail": "aq-scheduler@final-team-514205.iam.gserviceaccount.com",
+        "scope": "https://www.googleapis.com/auth/cloud-platform"
+      }
+    },
+    "userUpdateTime": "2026-12-04T21:35:42.929358Z",
+    "state": "ENABLED",
+    "status": {
+      "code": -1
+    },
+    "scheduleTime": "2026-12-04T21:50:00Z",
+    "schedule": "50 * * * *",
+    "timeZone": "Etc/UTC",
+    "attemptDeadline": "180s"
+  },
+  "execution_name": "projects/final-team-514205/locations/us-central1/jobs/aq-live-sync/executions/aq-live-sync-2588t",
+  "execution": {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-live-sync/executions/aq-live-sync-2588t",
+    "uid": "13300a67-7e0f-4199-af9e-669c3d4fe01e",
+    "generation": "1",
+    "createTime": "2026-12-04T21:35:57.773248Z",
+    "completionTime": "2026-12-04T21:51:05.172539Z",
+    "updateTime": "2026-12-04T21:35:57.773248Z",
+    "launchStage": "GA",
+    "job": "aq-live-sync",
+    "parallelism": 1,
+    "taskCount": 1,
+    "template": {
+      "containers": [
+        {
+          "image": "us-central1-docker.pkg.dev/final-team-514205/air-quality/live-sync@sha256:b81713fad6cffb0685d07b9253a0bb23d281a3a6e39e913f69b0d14303991af1",
+          "command": [
+            "python",
+            "-m",
+            "warehouse.live_pipeline"
+          ],
+          "env": [
+            {
+              "name": "AIR_QUALITY_SNOWFLAKE_CREDENTIALS_JSON",
+              "valueSource": {
+                "secretKeyRef": {
+                  "secret": "aq-snowflake-creds",
+                  "version": "1"
+                }
+              }
+            },
+            {
+              "name": "AIR_QUALITY_CLOUDSQL_DB",
+              "value": "air_quality"
+            },
+            {
+              "name": "AIR_QUALITY_GCP_PROJECT_ID",
+              "value": "final-team-514205"
+            },
+            {
+              "name": "AIR_QUALITY_GCS_BUCKET",
+              "value": "final-team-514205-air-quality"
+            },
+            {
+              "name": "AIR_QUALITY_CLOUDSQL_CONNECTION_NAME",
+              "value": "final-team-514205:us-central1:aq-operational"
+            },
+            {
+              "name": "AIR_QUALITY_LIVE_MAX_FILES",
+              "value": "200"
+            },
+            {
+              "name": "AIR_QUALITY_GCP_REGION",
+              "value": "us-central1"
+            },
+            {
+              "name": "AIR_QUALITY_SPARK_IMAGE",
+              "value": "us-central1-docker.pkg.dev/final-team-514205/air-quality/spark-python315@sha256:22bfeeadd8de25752a45e9617e3e4820b73870835e573f3d921af24efb96103b"
+            },
+            {
+              "name": "AIR_QUALITY_CLOUDSQL_IAM_USER",
+              "value": "aq-sync@final-team-514205.iam"
+            }
+          ],
+          "resources": {
+            "limits": {
+              "cpu": "1",
+              "memory": "1Gi"
+            }
+          }
+        }
+      ],
+      "maxRetries": 0,
+      "timeout": "3300s",
+      "serviceAccount": "aq-sync@final-team-514205.iam.gserviceaccount.com",
+      "executionEnvironment": "EXECUTION_ENVIRONMENT_GEN2"
+    },
+    "conditions": [
+      {
+        "type": "Started",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Started deployed execution in 1m37.59s.",
+        "lastTransitionTime": "2026-12-04T21:37:41.394582Z"
+      },
+      {
+        "type": "Completed",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Execution completed successfully in 14m50.24s.",
+        "lastTransitionTime": "2026-12-04T21:51:05.172539Z"
+      },
+      {
+        "type": "ContainerReady",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Imported container image in 5.95s.",
+        "lastTransitionTime": "2026-12-04T21:36:03.722369Z"
+      },
+      {
+        "type": "ResourcesAvailable",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Provisioned imported containers.",
+        "lastTransitionTime": "2026-12-04T21:36:03.802090Z"
+      }
+    ],
+    "observedGeneration": "1",
+    "succeededCount": 1,
+    "startTime": "2026-12-04T21:36:14.931818Z",
+    "logUri": "https://console.cloud.google.com/logs/viewer?project=final-team-514205&advancedFilter=resource.type%3D%22cloud_run_job%22%0Aresource.labels.job_name%3D%22aq-live-sync%22%0Aresource.labels.location%3D%22us-central1%22%0Alabels.%22run.googleapis.com/execution_name%22%3D%22aq-live-sync-2588t%22",
+    "creator": "aq-scheduler@final-team-514205.iam.gserviceaccount.com",
+    "etag": "\"CL3kzNgGEICo2_AC/cHJvamVjdHMvZmluYWwtdGVhbS01MTQyMDUvbG9jYXRpb25zL3VzLWNlbnRyYWwxL2pvYnMvYXEtbGl2ZS1zeW5jL2V4ZWN1dGlvbnMvYXEtbGl2ZS1zeW5jLTI1ODh0\""
+  },
+  "operation": {
+    "metadata": {
+      "name": "projects/final-team-514205/locations/us-central1/jobs/aq-live-sync/executions/aq-live-sync-2588t",
+      "uid": "13300a67-7e0f-4199-af9e-669c3d4fe01e",
+      "generation": "1",
+      "createTime": "2026-12-04T21:35:57.773248Z",
+      "completionTime": "2026-12-04T21:51:05.172539Z",
+      "updateTime": "2026-12-04T21:35:57.773248Z",
+      "launchStage": "GA",
+      "job": "aq-live-sync",
+      "parallelism": 1,
+      "taskCount": 1,
+      "template": {
+        "containers": [
+          {
+            "image": "us-central1-docker.pkg.dev/final-team-514205/air-quality/live-sync@sha256:b81713fad6cffb0685d07b9253a0bb23d281a3a6e39e913f69b0d14303991af1",
+            "command": [
+              "python",
+              "-m",
+              "warehouse.live_pipeline"
+            ],
+            "env": [
+              {
+                "name": "AIR_QUALITY_SNOWFLAKE_CREDENTIALS_JSON",
+                "valueSource": {
+                  "secretKeyRef": {
+                    "secret": "aq-snowflake-creds",
+                    "version": "1"
+                  }
+                }
+              },
+              {
+                "name": "AIR_QUALITY_CLOUDSQL_DB",
+                "value": "air_quality"
+              },
+              {
+                "name": "AIR_QUALITY_GCP_PROJECT_ID",
+                "value": "final-team-514205"
+              },
+              {
+                "name": "AIR_QUALITY_GCS_BUCKET",
+                "value": "final-team-514205-air-quality"
+              },
+              {
+                "name": "AIR_QUALITY_CLOUDSQL_CONNECTION_NAME",
+                "value": "final-team-514205:us-central1:aq-operational"
+              },
+              {
+                "name": "AIR_QUALITY_LIVE_MAX_FILES",
+                "value": "200"
+              },
+              {
+                "name": "AIR_QUALITY_GCP_REGION",
+                "value": "us-central1"
+              },
+              {
+                "name": "AIR_QUALITY_SPARK_IMAGE",
+                "value": "us-central1-docker.pkg.dev/final-team-514205/air-quality/spark-python315@sha256:22bfeeadd8de25752a45e9617e3e4820b73870835e573f3d921af24efb96103b"
+              },
+              {
+                "name": "AIR_QUALITY_CLOUDSQL_IAM_USER",
+                "value": "aq-sync@final-team-514205.iam"
+              }
+            ],
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "1Gi"
+              }
+            }
+          }
+        ],
+        "maxRetries": 0,
+        "timeout": "3300s",
+        "serviceAccount": "aq-sync@final-team-514205.iam.gserviceaccount.com",
+        "executionEnvironment": "EXECUTION_ENVIRONMENT_GEN2"
+      },
+      "conditions": [
+        {
+          "type": "Started",
+          "state": "CONDITION_SUCCEEDED",
+          "message": "Started deployed execution in 1m37.59s.",
+          "lastTransitionTime": "2026-12-04T21:37:41.394582Z"
+        },
+        {
+          "type": "Completed",
+          "state": "CONDITION_SUCCEEDED",
+          "message": "Execution completed successfully in 14m50.24s.",
+          "lastTransitionTime": "2026-12-04T21:51:05.172539Z"
+        },
+        {
+          "type": "ContainerReady",
+          "state": "CONDITION_SUCCEEDED",
+          "message": "Imported container image in 5.95s.",
+          "lastTransitionTime": "2026-12-04T21:36:03.722369Z"
+        },
+        {
+          "type": "ResourcesAvailable",
+          "state": "CONDITION_SUCCEEDED",
+          "message": "Provisioned imported containers.",
+          "lastTransitionTime": "2026-12-04T21:36:03.802090Z"
+        }
+      ],
+      "observedGeneration": "1",
+      "succeededCount": 1,
+      "startTime": "2026-12-04T21:36:14.931818Z",
+      "logUri": "https://console.cloud.google.com/logs/viewer?project=final-team-514205&advancedFilter=resource.type%3D%22cloud_run_job%22%0Aresource.labels.job_name%3D%22aq-live-sync%22%0Aresource.labels.location%3D%22us-central1%22%0Alabels.%22run.googleapis.com/execution_name%22%3D%22aq-live-sync-2588t%22",
+      "creator": "aq-scheduler@final-team-514205.iam.gserviceaccount.com",
+      "etag": "\"CL3kzNgGEICo2_AC/cHJvamVjdHMvZmluYWwtdGVhbS01MTQyMDUvbG9jYXRpb25zL3VzLWNlbnRyYWwxL2pvYnMvYXEtbGl2ZS1zeW5jL2V4ZWN1dGlvbnMvYXEtbGl2ZS1zeW5jLTI1ODh0\""
+    },
+    "done": true
+  }
+}

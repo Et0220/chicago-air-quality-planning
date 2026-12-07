@@ -32,6 +32,22 @@ run "snowflake_read_only_stage" {
   }
 }
 
+run "snowflake_live_bronze_read_only_stage" {
+  command = plan
+  variables {
+    snowflake_live_storage_service_account = "snowflake-live@example-project.iam.gserviceaccount.com"
+  }
+  assert {
+    condition = (
+      toset(google_project_iam_custom_role.snowflake_live_reader[0].permissions) ==
+      toset(["storage.buckets.get", "storage.objects.get", "storage.objects.list"]) &&
+      strcontains(google_storage_bucket_iam_member.snowflake_live_reader[0].condition[0].expression, "/objects/staging/live/bronze/") &&
+      !strcontains(google_storage_bucket_iam_member.snowflake_live_reader[0].condition[0].expression, "/objects/raw/")
+    )
+    error_message = "Live Snowflake access must be read-only and restricted to Bronze outputs."
+  }
+}
+
 override_resource {
   target = google_service_account.worker["spark"]
   values = {
@@ -41,19 +57,72 @@ override_resource {
 }
 
 variables {
-  project_id              = "air-quality-test"
-  billing_account_id      = "ABCDEF-123456-ABCDEF"
-  trial_confirmed         = true
-  region                  = "us-central1"
-  bucket_name             = null
-  monthly_budget_usd      = 50
-  spark_submitter_members = ["user:operator@example.com"]
-  epa_download_image      = null
-  airnow_collect_image    = null
-  airnow_schedule_enabled = false
-  epa_stage_image         = null
-  purpleair_poll_image    = null
-  purpleair_poll_enabled  = false
+  project_id                             = "air-quality-test"
+  billing_account_id                     = "ABCDEF-123456-ABCDEF"
+  trial_confirmed                        = true
+  region                                 = "us-central1"
+  bucket_name                            = null
+  monthly_budget_usd                     = 50
+  spark_submitter_members                = ["user:operator@example.com"]
+  epa_download_image                     = null
+  airnow_collect_image                   = null
+  airnow_schedule_enabled                = false
+  epa_stage_image                        = null
+  purpleair_poll_image                   = null
+  purpleair_poll_enabled                 = false
+  purpleair_poll_schedule                = "0 * * * *"
+  purpleair_poll_sensor_ids              = null
+  purpleair_poll_stop_after_utc          = null
+  purpleair_poll_not_before_utc          = null
+  purpleair_poll_max_age_seconds         = 900
+  purpleair_poll_stale_after_seconds     = 600
+  live_sync_image                        = null
+  live_sync_enabled                      = false
+  live_sync_spark_image                  = null
+  live_sync_secret_version               = null
+  snowflake_storage_service_account      = null
+  snowflake_live_storage_service_account = null
+}
+
+run "hourly_live_controller" {
+  command = apply
+  variables {
+    live_sync_image          = "us-central1-docker.pkg.dev/air-quality-test/air-quality/live-sync@sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    live_sync_spark_image    = "us-central1-docker.pkg.dev/air-quality-test/air-quality/spark-python315@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    live_sync_secret_version = "1"
+    live_sync_enabled        = true
+  }
+  assert {
+    condition = (
+      google_cloud_scheduler_job.collector["live-sync"].schedule == "50 * * * *" &&
+      !google_cloud_scheduler_job.collector["live-sync"].paused &&
+      google_cloud_run_v2_job.placeholder["live-sync"].template[0].template[0].timeout == "3300s" &&
+      google_cloud_run_v2_job.placeholder["live-sync"].template[0].template[0].max_retries == 0
+    )
+    error_message = "The controller must run hourly with bounded runtime and durable recovery instead of task retries."
+  }
+  assert {
+    condition = anytrue([
+      for e in google_cloud_run_v2_job.placeholder["live-sync"].template[0].template[0].containers[0].env :
+      e.name == "AIR_QUALITY_SNOWFLAKE_CREDENTIALS_JSON" && (e.value == null || e.value == "") &&
+      try(e.value_source[0].secret_key_ref[0].version == "1", false)
+    ])
+    error_message = "Snowflake service credentials must be injected from a pinned secret version, never Terraform plaintext."
+  }
+  assert {
+    condition = (
+      google_storage_bucket_iam_member.live_raw_reader.role == "roles/storage.objectViewer" &&
+      strcontains(google_storage_bucket_iam_member.live_raw_reader.condition[0].expression, "/objects/raw/airnow/") &&
+      strcontains(google_storage_bucket_iam_member.live_scratch.condition[0].expression, "/objects/live/")
+    )
+    error_message = "Controller input reads and scratch writes must remain prefix-restricted."
+  }
+}
+
+run "live_controller_enable_requires_credentials_and_images" {
+  command = plan
+  variables { live_sync_enabled = true }
+  expect_failures = [var.live_sync_enabled]
 }
 
 run "default_infrastructure" {
@@ -314,6 +383,38 @@ run "purpleair_fixed_cohort_stays_paused_for_preflight" {
 run "purpleair_fast_schedule_requires_roster_and_cutoff" {
   command = plan
   variables { purpleair_poll_schedule = "5,15,25,35,45,55 * * * *" }
+  expect_failures = [var.purpleair_poll_schedule]
+}
+
+run "purpleair_three_minute_campaign" {
+  command = apply
+  variables {
+    purpleair_poll_image               = "us-central1-docker.pkg.dev/air-quality-test/air-quality/purpleair-poll@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    purpleair_poll_enabled             = true
+    purpleair_poll_schedule            = "*/3 * * * *"
+    purpleair_poll_sensor_ids          = [164317, 175417]
+    purpleair_poll_max_age_seconds     = 300
+    purpleair_poll_stale_after_seconds = 180
+    purpleair_poll_stop_after_utc      = "2026-12-10T06:00:00Z"
+    purpleair_poll_not_before_utc      = "2026-12-04T21:00:00Z"
+  }
+  assert {
+    condition = (
+      google_cloud_scheduler_job.collector["purpleair-poll"].schedule == "*/3 * * * *" &&
+      !google_cloud_scheduler_job.collector["purpleair-poll"].paused &&
+      google_cloud_run_v2_job.placeholder["purpleair-poll"].template[0].template[0].max_retries == 0 &&
+      anytrue([
+        for e in google_cloud_run_v2_job.placeholder["purpleair-poll"].template[0].template[0].containers[0].env :
+        e.name == "AIR_QUALITY_PURPLEAIR_TARGET_POLL_SECONDS" && e.value == "180"
+      ])
+    )
+    error_message = "Three-minute collection must have matching scheduler/runtime cadence with no billable retries."
+  }
+}
+
+run "purpleair_three_minute_requires_roster_and_cutoff" {
+  command = plan
+  variables { purpleair_poll_schedule = "*/3 * * * *" }
   expect_failures = [var.purpleair_poll_schedule]
 }
 

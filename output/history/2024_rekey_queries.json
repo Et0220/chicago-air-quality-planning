@@ -1,0 +1,10 @@
+[
+  {
+    "query_id": "01c8dae4-010a-375c-0013-ceb200018342",
+    "query_type": "UPDATE",
+    "execution_status": "SUCCESS",
+    "total_elapsed_time": 6650,
+    "bytes_scanned": 3780755968,
+    "start_time": "2026-12-04 23:32:13.480000+00:00"
+  }
+]

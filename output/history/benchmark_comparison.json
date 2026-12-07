@@ -1,0 +1,36 @@
+{
+  "checked_at_utc": "2026-12-04T23:24:57.154397+00:00",
+  "batches": [
+    {
+      "year": 2025,
+      "batch": "aq-s12-2025-20261204223512",
+      "elapsed_seconds": 1462.789,
+      "compute_cost_usd_estimate": 0.296161,
+      "shuffle_cost_usd_estimate": 0.02716,
+      "compute_and_shuffle_usd_estimate": 0.323321,
+      "usage": {
+        "acceleratorType": "UNSPECIFIED",
+        "milliDcuSeconds": "17769650",
+        "shuffleStorageGbSeconds": "1784400"
+      },
+      "rows": 30888996
+    },
+    {
+      "year": 2024,
+      "batch": "aq-s12-2024-20261204230745",
+      "elapsed_seconds": 826.95,
+      "compute_cost_usd_estimate": 0.227197,
+      "shuffle_cost_usd_estimate": 0.020846,
+      "compute_and_shuffle_usd_estimate": 0.248043,
+      "usage": {
+        "acceleratorType": "UNSPECIFIED",
+        "milliDcuSeconds": "13631800",
+        "shuffleStorageGbSeconds": "1369600"
+      },
+      "rows": 31117155
+    }
+  ],
+  "transform_seconds_reduction_percent": 43.46758144886241,
+  "compute_and_shuffle_reduction_percent": 23.282743774762547,
+  "note": "Similar archive sizes; both resource count and layout changed. Warehouse checks are recorded separately."
+}

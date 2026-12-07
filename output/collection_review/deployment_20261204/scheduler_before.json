@@ -1,0 +1,24 @@
+{
+  "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll",
+  "httpTarget": {
+    "uri": "https://run.googleapis.com/v2/projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll:run",
+    "httpMethod": "POST",
+    "headers": {
+      "Content-Type": "application/json",
+      "User-Agent": "Google-Cloud-Scheduler"
+    },
+    "body": "e30=",
+    "oauthToken": {
+      "serviceAccountEmail": "aq-scheduler@final-team-514205.iam.gserviceaccount.com",
+      "scope": "https://www.googleapis.com/auth/cloud-platform"
+    }
+  },
+  "userUpdateTime": "2026-11-09T07:42:13.640448Z",
+  "state": "ENABLED",
+  "status": {},
+  "scheduleTime": "2026-12-04T21:00:03.190822Z",
+  "lastAttemptTime": "2026-12-04T20:00:46.683538Z",
+  "schedule": "0 * * * *",
+  "timeZone": "Etc/UTC",
+  "attemptDeadline": "180s"
+}

@@ -79,7 +79,55 @@ def test_release_refuses_active_batch_before_touching_lock(monkeypatch, tmp_path
     folder.mkdir(parents=True)
     (folder / "submission.json").write_text(json.dumps({"project": "p", "region": "r"}))
     monkeypatch.setattr("spark.cloud_epa.ROOT", tmp_path)
-    monkeypatch.setattr("spark.cloud_epa.gcloud", lambda *args: {"state": "RUNNING"})
+    monkeypatch.setattr("spark.cloud_epa.request", lambda *args: {"state": "RUNNING"})
     # No client is needed: touching storage for a live batch would fail here.
     with pytest.raises(ValueError, match="Only FAILED/CANCELLED"):
         release_failed(SimpleNamespace(batch="aq-s12-test"), None)
+
+
+def test_resume_reuses_saved_request_after_uncertain_post(monkeypatch, tmp_path):
+    import json
+
+    from spark import cloud_epa
+    from spark.dataproc_api import BatchNotFound
+
+    folder = tmp_path / "output/spark/aq-s12-test"
+    folder.mkdir(parents=True)
+    state = {"batch": "aq-s12-test", "status": "ready", "request": {"original": True}}
+    (folder / "submission.json").write_text(json.dumps(state))
+    monkeypatch.setattr(cloud_epa, "ROOT", tmp_path)
+    calls = []
+
+    def request(value, body=None):
+        calls.append((value["batch"], body))
+        if body is None:
+            raise BatchNotFound()
+        return {"state": "PENDING"}
+
+    monkeypatch.setattr(cloud_epa, "request", request)
+    monkeypatch.setattr(cloud_epa, "persist_submission", lambda *a: None)
+    result = cloud_epa.resume(SimpleNamespace(batch="aq-s12-test"), None)
+    assert calls == [("aq-s12-test", None), ("aq-s12-test", {"original": True})]
+    assert result["status"] == "submitted"
+
+
+def test_resume_does_not_create_another_job_if_the_post_was_accepted(
+    monkeypatch, tmp_path
+):
+    import json
+
+    from spark import cloud_epa
+
+    folder = tmp_path / "output/spark/aq-s12-test"
+    folder.mkdir(parents=True)
+    (folder / "submission.json").write_text(
+        json.dumps({"batch": "aq-s12-test", "status": "ready", "request": {}})
+    )
+    monkeypatch.setattr(cloud_epa, "ROOT", tmp_path)
+
+    def existing(state, body=None):
+        assert body is None
+        return {"state": "RUNNING"}
+
+    monkeypatch.setattr(cloud_epa, "request", existing)
+    cloud_epa.resume(SimpleNamespace(batch="aq-s12-test"), None)

@@ -1,0 +1,27 @@
+{
+  "verified_at_utc": "2026-12-04T21:28:01.205924+00:00",
+  "receipts": [
+    {
+      "receipt": "raw/airnow/_receipts/dt=2026-12-04/hh=21/8d441d73-2c38-4193-a960-ea4672ba26a3_2026120418.json",
+      "generation": "1796419278597666",
+      "metadata_checksum": "matched",
+      "raw_generation": "matched",
+      "hour": "2026-12-04T18:00:00+00:00",
+      "raw_uri": "gs://final-team-514205-air-quality/raw/airnow/dt=2026-12-04/hh=18/HourlyAQObs_2026120418_a3ce4b4192dd0475dc4d7c30e188a4dbda62f760ff6e90ef2e913374d8ad0d8e.dat",
+      "retrieved_at_utc": "2026-12-04T21:21:18.232593+00:00",
+      "source_generation": "1796419278467441",
+      "source_last_modified": "Fri, 04 Dec 2026 20:42:02 GMT"
+    },
+    {
+      "receipt": "raw/airnow/_receipts/dt=2026-12-04/hh=21/8d441d73-2c38-4193-a960-ea4672ba26a3_2026120419.json",
+      "generation": "1796419279060106",
+      "metadata_checksum": "matched",
+      "raw_generation": "matched",
+      "hour": "2026-12-04T19:00:00+00:00",
+      "raw_uri": "gs://final-team-514205-air-quality/raw/airnow/dt=2026-12-04/hh=19/HourlyAQObs_2026120419_de4208d008e98230bc16ef4dbd4e48b57084637bdd245a21243e06f156451e32.dat",
+      "retrieved_at_utc": "2026-12-04T21:21:18.935262+00:00",
+      "source_generation": "1796418830801495",
+      "source_last_modified": "Fri, 04 Dec 2026 20:42:02 GMT"
+    }
+  ]
+}

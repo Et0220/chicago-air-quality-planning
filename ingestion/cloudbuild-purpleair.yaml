@@ -1,6 +1,8 @@
 steps:
   - name: gcr.io/cloud-builders/docker
     args: ['build', '-f', 'ingestion/Dockerfile.purpleair', '-t', '${_IMAGE}', '.']
+  - name: gcr.io/cloud-builders/docker
+    args: ['run', '--rm', '--entrypoint', 'python', '${_IMAGE}', '-c', 'import sys; from ingestion import purpleair_poll; assert sys.version_info[:2] == (3, 15); print(sys.version)']
 images: ['${_IMAGE}']
 options:
   logging: CLOUD_LOGGING_ONLY

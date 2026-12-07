@@ -1,0 +1,88 @@
+{
+  "name": "projects/final-team-514205/locations/us-central1/jobs/aq-airnow-collect/executions/aq-airnow-collect-rm6zp",
+  "uid": "d5aeef9c-c4fc-4fe1-bd44-b03cb778b27b",
+  "generation": "1",
+  "createTime": "2026-12-04T21:40:19.913378Z",
+  "completionTime": "2026-12-04T21:41:20.817532Z",
+  "updateTime": "2026-12-04T21:40:19.913378Z",
+  "launchStage": "GA",
+  "job": "aq-airnow-collect",
+  "parallelism": 1,
+  "taskCount": 1,
+  "template": {
+    "containers": [
+      {
+        "image": "us-central1-docker.pkg.dev/final-team-514205/air-quality/airnow-collect@sha256:3214f612b060becb6c45a6acd1f3138f34b0723c5e5fc088c1eac5031e2de6ef",
+        "command": [
+          "python",
+          "-m",
+          "ingestion.airnow_collect"
+        ],
+        "env": [
+          {
+            "name": "AIR_QUALITY_CLOUDSQL_DB",
+            "value": "air_quality"
+          },
+          {
+            "name": "AIR_QUALITY_GCP_PROJECT_ID",
+            "value": "final-team-514205"
+          },
+          {
+            "name": "AIR_QUALITY_GCS_BUCKET",
+            "value": "final-team-514205-air-quality"
+          },
+          {
+            "name": "AIR_QUALITY_CLOUDSQL_CONNECTION_NAME",
+            "value": "final-team-514205:us-central1:aq-operational"
+          },
+          {
+            "name": "AIR_QUALITY_CLOUDSQL_IAM_USER",
+            "value": "aq-airnow@final-team-514205.iam"
+          }
+        ],
+        "resources": {
+          "limits": {
+            "cpu": "1",
+            "memory": "512Mi"
+          }
+        }
+      }
+    ],
+    "maxRetries": 1,
+    "timeout": "1800s",
+    "serviceAccount": "aq-airnow@final-team-514205.iam.gserviceaccount.com",
+    "executionEnvironment": "EXECUTION_ENVIRONMENT_GEN2"
+  },
+  "conditions": [
+    {
+      "type": "Started",
+      "state": "CONDITION_SUCCEEDED",
+      "message": "Started deployed execution in 18.8s.",
+      "lastTransitionTime": "2026-12-04T21:40:39.704727Z"
+    },
+    {
+      "type": "Completed",
+      "state": "CONDITION_SUCCEEDED",
+      "message": "Execution completed successfully in 56.02s.",
+      "lastTransitionTime": "2026-12-04T21:41:20.817532Z"
+    },
+    {
+      "type": "ContainerReady",
+      "state": "CONDITION_SUCCEEDED",
+      "message": "Imported container image.",
+      "lastTransitionTime": "2026-12-04T21:40:20.779093Z"
+    },
+    {
+      "type": "ResourcesAvailable",
+      "state": "CONDITION_SUCCEEDED",
+      "message": "Provisioned imported containers.",
+      "lastTransitionTime": "2026-12-04T21:40:20.900707Z"
+    }
+  ],
+  "observedGeneration": "1",
+  "succeededCount": 1,
+  "startTime": "2026-12-04T21:40:24.788832Z",
+  "logUri": "https://console.cloud.google.com/logs/viewer?project=final-team-514205&advancedFilter=resource.type%3D%22cloud_run_job%22%0Aresource.labels.job_name%3D%22aq-airnow-collect%22%0Aresource.labels.location%3D%22us-central1%22%0Alabels.%22run.googleapis.com/execution_name%22%3D%22aq-airnow-collect-rm6zp%22",
+  "creator": "aq-scheduler@final-team-514205.iam.gserviceaccount.com",
+  "etag": "\"CMPmzNgGENCVxLMD/cHJvamVjdHMvZmluYWwtdGVhbS01MTQyMDUvbG9jYXRpb25zL3VzLWNlbnRyYWwxL2pvYnMvYXEtYWlybm93LWNvbGxlY3QvZXhlY3V0aW9ucy9hcS1haXJub3ctY29sbGVjdC1ybTZ6cA\""
+}

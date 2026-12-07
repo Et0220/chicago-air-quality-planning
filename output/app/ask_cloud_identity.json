@@ -1,0 +1,259 @@
+{
+  "revision": "aq-streamlit-00002-z8n",
+  "anonymous_health": 403,
+  "authenticated_health": 200,
+  "queries": [
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0dd-020a-533d-0013-ceb20002ff5a"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0dd-020a-5382-0013-ceb2000378a2"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0dd-020a-375c-0013-ceb200034b7a"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0dd-020a-533d-0013-ceb20002ff56"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0dd-020a-533d-0013-ceb20002ff52"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0dd-020a-375c-0013-ceb200034b76"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0dd-020a-5382-0013-ceb20003789e"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0dd-020a-5382-0013-ceb20003789a"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0dd-020a-5382-0013-ceb200037896"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0dd-020a-533d-0013-ceb20002ff4e"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0dd-020a-5382-0013-ceb200037892"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0dd-020a-533d-0013-ceb20002ff4a"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0dd-020a-5382-0013-ceb20003788e"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0dd-020a-533d-0013-ceb20002ff46"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0dd-020a-533d-0013-ceb20002ff42"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0dd-020a-375c-0013-ceb200034b72"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0dd-020a-5382-0013-ceb20003788a"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0dd-020a-5382-0013-ceb200037886"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0dd-020a-5382-0013-ceb200037882"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "role_name": "APP_READER",
+      "warehouse_name": "AQ_XS",
+      "execution_status": "SUCCESS",
+      "query_tag": "air-quality:S21:mcp",
+      "query_id": "01c8e0dd-020a-5382-0013-ceb20003787e"
+    }
+  ],
+  "recent_logins": [
+    {
+      "user_name": "AQ_STREAMLIT",
+      "reported_client_type": "PYTHON_DRIVER",
+      "first_authentication_factor": "WORKLOAD_IDENTITY",
+      "is_success": "YES"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "reported_client_type": "PYTHON_DRIVER",
+      "first_authentication_factor": "WORKLOAD_IDENTITY",
+      "is_success": "YES"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "reported_client_type": "PYTHON_DRIVER",
+      "first_authentication_factor": "WORKLOAD_IDENTITY",
+      "is_success": "YES"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "reported_client_type": "PYTHON_DRIVER",
+      "first_authentication_factor": "WORKLOAD_IDENTITY",
+      "is_success": "YES"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "reported_client_type": "PYTHON_DRIVER",
+      "first_authentication_factor": "WORKLOAD_IDENTITY",
+      "is_success": "YES"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "reported_client_type": "PYTHON_DRIVER",
+      "first_authentication_factor": "WORKLOAD_IDENTITY",
+      "is_success": "YES"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "reported_client_type": "PYTHON_DRIVER",
+      "first_authentication_factor": "WORKLOAD_IDENTITY",
+      "is_success": "YES"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "reported_client_type": "PYTHON_DRIVER",
+      "first_authentication_factor": "WORKLOAD_IDENTITY",
+      "is_success": "YES"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "reported_client_type": "PYTHON_DRIVER",
+      "first_authentication_factor": "WORKLOAD_IDENTITY",
+      "is_success": "YES"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "reported_client_type": "PYTHON_DRIVER",
+      "first_authentication_factor": "WORKLOAD_IDENTITY",
+      "is_success": "YES"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "reported_client_type": "PYTHON_DRIVER",
+      "first_authentication_factor": "WORKLOAD_IDENTITY",
+      "is_success": "YES"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "reported_client_type": "PYTHON_DRIVER",
+      "first_authentication_factor": "WORKLOAD_IDENTITY",
+      "is_success": "YES"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "reported_client_type": "PYTHON_DRIVER",
+      "first_authentication_factor": "WORKLOAD_IDENTITY",
+      "is_success": "YES"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "reported_client_type": "PYTHON_DRIVER",
+      "first_authentication_factor": "WORKLOAD_IDENTITY",
+      "is_success": "YES"
+    },
+    {
+      "user_name": "AQ_STREAMLIT",
+      "reported_client_type": "PYTHON_DRIVER",
+      "first_authentication_factor": "WORKLOAD_IDENTITY",
+      "is_success": "YES"
+    }
+  ]
+}

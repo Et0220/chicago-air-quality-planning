@@ -1,5 +1,6 @@
 """Local secrets stay in the ignored environment; reports contain no credentials."""
 
+import json
 import os
 import shlex
 import sys
@@ -44,28 +45,42 @@ def connect(config, bootstrap=False):
     def get(key):
         return os.environ.get("AIR_QUALITY_SNOWFLAKE_" + key)
 
-    if not get("ACCOUNT") or not get("USER"):
+    service = json.loads(get("CREDENTIALS_JSON") or "{}")
+    if service and (bootstrap or config.get("role") != "AQ_LIVE_LOADER"):
+        raise ValueError("Cloud credentials are restricted to the live Bronze loader")
+    account, user = (
+        service.get("account") or get("ACCOUNT"),
+        service.get("user") or get("USER"),
+    )
+    if not account or not user:
         raise RuntimeError(
             "Snowflake account/user are not configured. Follow docs/warehouse_model.md."
         )
     auth = get("AUTHENTICATOR") or "externalbrowser"
     kwargs = {
-        "account": get("ACCOUNT"),
-        "user": get("USER"),
+        "account": account,
+        "user": user,
         "authenticator": auth,
-        "role": "ACCOUNTADMIN" if bootstrap else (get("ROLE") or "AQ_LOADER"),
+        "role": "ACCOUNTADMIN"
+        if bootstrap
+        else config.get("role", get("ROLE") or "AQ_LOADER"),
         "login_timeout": 120,
-        "network_timeout": 120,
+        # Connector 5.x maps network_timeout to the whole query budget too.
+        # Let server statement/queue limits fire before the client cancels COPY.
+        "query_timeout": 720,
+        "request_timeout": 120,
         "session_parameters": {
             "TIMEZONE": "UTC",
-            "QUERY_TAG": "air-quality:S13",
+            "QUERY_TAG": config.get("query_tag", "air-quality:S13"),
             "STATEMENT_TIMEOUT_IN_SECONDS": 600,
             "STATEMENT_QUEUED_TIMEOUT_IN_SECONDS": 60,
             "LOCK_TIMEOUT": 30,
             "ABORT_DETACHED_QUERY": True,
         },
     }
-    if get("PRIVATE_KEY_FILE"):
+    if service:
+        kwargs.update(authenticator="SNOWFLAKE_JWT", private_key=service["private_key"])
+    elif get("PRIVATE_KEY_FILE"):
         kwargs.update(
             authenticator="SNOWFLAKE_JWT", private_key_file=get("PRIVATE_KEY_FILE")
         )

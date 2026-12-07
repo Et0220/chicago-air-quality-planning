@@ -72,8 +72,12 @@ def execute(spark, manifest, output):
     years = {r["year"] for r in sources}
     if len(years) != 1:
         raise ValueError("Run one complete archive year per batch")
-    raw = read_sources(spark, sources, manifest["ingested_at_utc"]).persist(
-        StorageLevel.DISK_ONLY
+    # Multiline CSV input creates a few uneven file-sized partitions. Balance
+    # native SQL parsing/validation work before caching the complete year.
+    raw = (
+        read_sources(spark, sources, manifest["ingested_at_utc"])
+        .repartition(int(spark.conf.get("spark.sql.shuffle.partitions")))
+        .persist(StorageLevel.DISK_ONLY)
     )
     counts = {
         r.source_uri: r["count"] for r in raw.groupBy("source_uri").count().collect()
@@ -84,6 +88,8 @@ def execute(spark, manifest, output):
     print(f"EPA_PROGRESS input_verified rows={sum(counts.values())}", flush=True)
     valid, exceptions = normalize(raw)
     valid = valid.persist(StorageLevel.DISK_ONLY)
+    # Counts, reason statistics and optional quarantine output share one scan.
+    exceptions = exceptions.persist(StorageLevel.DISK_ONLY)
     candidates = {
         r.source_uri: r["count"] for r in valid.groupBy("source_uri").count().collect()
     }
@@ -182,6 +188,7 @@ def execute(spark, manifest, output):
         flush=True,
     )
     valid.unpersist()
+    exceptions.unpersist()
     raw.unpersist()
     return result
 

@@ -1,0 +1,16 @@
+{
+  "checks": {
+    "airnow_null_and_missing_site_withdrawals": "passed",
+    "airnow_reversion_late_arrival_incomplete_empty": "passed",
+    "ambiguous_source_key": "flagged_not_accepted",
+    "atomic_rollback": "passed",
+    "dst_utc_keys": "passed",
+    "fractional_hourly_aggregation": "passed",
+    "native_two_minute_update_aliasing": "passed",
+    "pa_dedup_completeness_conflicts_missingness_negative_correction": "passed",
+    "published_cf1_correction_branches": "passed",
+    "replay": "unchanged"
+  },
+  "schema": "AIR_QUALITY._SILVER_TEST_243E93E4414F",
+  "status": "passed"
+}

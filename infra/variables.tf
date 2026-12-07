@@ -115,16 +115,16 @@ variable "purpleair_poll_enabled" {
 }
 
 variable "purpleair_poll_schedule" {
-  description = "Discovery hourly schedule or reviewed fixed-cohort ten-minute schedule (UTC)."
+  description = "Hourly discovery or reviewed fixed-cohort ten-/three-minute schedule (UTC)."
   type        = string
   default     = "0 * * * *"
   validation {
-    condition     = contains(["0 * * * *", "5,15,25,35,45,55 * * * *"], var.purpleair_poll_schedule)
-    error_message = "Use the hourly discovery or reviewed ten-minute schedule."
+    condition     = contains(["0 * * * *", "5,15,25,35,45,55 * * * *", "*/3 * * * *"], var.purpleair_poll_schedule)
+    error_message = "Use the hourly discovery or reviewed ten-/three-minute schedule."
   }
   validation {
     condition     = var.purpleair_poll_schedule == "0 * * * *" || (var.purpleair_poll_sensor_ids != null && var.purpleair_poll_stop_after_utc != null)
-    error_message = "Ten-minute polling requires an explicit sensor roster and a stop time."
+    error_message = "Sub-hourly polling requires an explicit sensor roster and a stop time."
   }
 }
 

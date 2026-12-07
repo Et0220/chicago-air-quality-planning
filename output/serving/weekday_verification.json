@@ -1,0 +1,32 @@
+{
+  "status": "verified",
+  "release_id": "95476bc6a7a50b5e3b0cce78cfda9e8d25f5fab842ed947fe61524d6dda570f9",
+  "updated_view_query_ids": [
+    "01c8e0ed-020a-533d-0013-ceb20003a0c2",
+    "01c8e0ed-020a-570b-0013-ceb20003551a"
+  ],
+  "calendar_years_and_paired_days": [
+    [
+      null,
+      411
+    ],
+    [
+      2025,
+      321
+    ],
+    [
+      2026,
+      90
+    ]
+  ],
+  "checks": {
+    "coverage_rows": 10,
+    "window_rows_all_years": 150,
+    "season_rows_all_years": 120,
+    "paired_rows_all_years": 345,
+    "episodes": 121,
+    "annual_checks": 20,
+    "weekday_window_checks": 910,
+    "weekday_contrast_checks": 2093
+  }
+}

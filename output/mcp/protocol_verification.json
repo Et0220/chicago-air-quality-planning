@@ -1,0 +1,419 @@
+{
+  "status": "verified",
+  "transport": "stdio",
+  "protocol_mode": "legacy",
+  "verified_at_utc": "2026-12-06T00:46:03.191335+00:00",
+  "tools": [
+    "compare_venues",
+    "coverage",
+    "get_episodes",
+    "list_venues",
+    "live_conditions",
+    "run_sql"
+  ],
+  "operator_checks": [
+    {
+      "case": "compare_portage_and_marquette",
+      "result": {
+        "filters": {
+          "season": "All",
+          "window": "both",
+          "calendar_year": null,
+          "day_type": "All"
+        },
+        "release_id": "95476bc6a7a50b5e3b0cce78cfda9e8d25f5fab842ed947fe61524d6dda570f9",
+        "pm25_unit": "µg/m³",
+        "window_means": [
+          {
+            "release_id": "95476bc6a7a50b5e3b0cce78cfda9e8d25f5fab842ed947fe61524d6dda570f9",
+            "venue_key": "marquette_park",
+            "venue_name": "Marquette Park",
+            "epa_monitor_key": "17-031-0076-88101-03",
+            "epa_distance_km": 2.4174980384245246,
+            "shared_monitor": false,
+            "series_representative": "marquette_park",
+            "session_window": "morning",
+            "calendar_year": null,
+            "season": "All",
+            "day_type": "All",
+            "local_start": "06:00:00",
+            "local_end_exclusive": "09:00:00",
+            "local_timezone": "America/Chicago",
+            "first_date": "2025-02-01",
+            "last_date": "2026-04-30",
+            "paired_days": 411,
+            "observation_hours": 1231,
+            "elevated_hours": 14,
+            "elevated_hour_fraction": 0.011372867587327376,
+            "elevated_threshold_ug_m3": 35.0,
+            "mean_pm25_ug_m3": 9.329886455798865,
+            "median_pm25_ug_m3": 7.066666666666666
+          },
+          {
+            "release_id": "95476bc6a7a50b5e3b0cce78cfda9e8d25f5fab842ed947fe61524d6dda570f9",
+            "venue_key": "marquette_park",
+            "venue_name": "Marquette Park",
+            "epa_monitor_key": "17-031-0076-88101-03",
+            "epa_distance_km": 2.4174980384245246,
+            "shared_monitor": false,
+            "series_representative": "marquette_park",
+            "session_window": "afternoon",
+            "calendar_year": null,
+            "season": "All",
+            "day_type": "All",
+            "local_start": "16:00:00",
+            "local_end_exclusive": "19:00:00",
+            "local_timezone": "America/Chicago",
+            "first_date": "2025-02-01",
+            "last_date": "2026-04-30",
+            "paired_days": 411,
+            "observation_hours": 1232,
+            "elevated_hours": 9,
+            "elevated_hour_fraction": 0.007305194805194805,
+            "elevated_threshold_ug_m3": 35.0,
+            "mean_pm25_ug_m3": 8.282238442822385,
+            "median_pm25_ug_m3": 6.366666666666667
+          },
+          {
+            "release_id": "95476bc6a7a50b5e3b0cce78cfda9e8d25f5fab842ed947fe61524d6dda570f9",
+            "venue_key": "portage_park",
+            "venue_name": "Portage Park",
+            "epa_monitor_key": "17-031-0052-88101-03",
+            "epa_distance_km": 1.7099263932912192,
+            "shared_monitor": false,
+            "series_representative": "portage_park",
+            "session_window": "morning",
+            "calendar_year": null,
+            "season": "All",
+            "day_type": "All",
+            "local_start": "06:00:00",
+            "local_end_exclusive": "09:00:00",
+            "local_timezone": "America/Chicago",
+            "first_date": "2025-02-01",
+            "last_date": "2026-04-30",
+            "paired_days": 411,
+            "observation_hours": 1231,
+            "elevated_hours": 25,
+            "elevated_hour_fraction": 0.020308692120227456,
+            "elevated_threshold_ug_m3": 35.0,
+            "mean_pm25_ug_m3": 10.159935117599352,
+            "median_pm25_ug_m3": 7.833333333333333
+          },
+          {
+            "release_id": "95476bc6a7a50b5e3b0cce78cfda9e8d25f5fab842ed947fe61524d6dda570f9",
+            "venue_key": "portage_park",
+            "venue_name": "Portage Park",
+            "epa_monitor_key": "17-031-0052-88101-03",
+            "epa_distance_km": 1.7099263932912192,
+            "shared_monitor": false,
+            "series_representative": "portage_park",
+            "session_window": "afternoon",
+            "calendar_year": null,
+            "season": "All",
+            "day_type": "All",
+            "local_start": "16:00:00",
+            "local_end_exclusive": "19:00:00",
+            "local_timezone": "America/Chicago",
+            "first_date": "2025-02-01",
+            "last_date": "2026-04-30",
+            "paired_days": 411,
+            "observation_hours": 1232,
+            "elevated_hours": 13,
+            "elevated_hour_fraction": 0.010551948051948052,
+            "elevated_threshold_ug_m3": 35.0,
+            "mean_pm25_ug_m3": 9.162814274128142,
+            "median_pm25_ug_m3": 6.8999999999999995
+          }
+        ],
+        "afternoon_minus_morning": [
+          {
+            "venue_key": "marquette_park",
+            "venue_name": "Marquette Park",
+            "epa_monitor_key": "17-031-0076-88101-03",
+            "shared_monitor": false,
+            "paired_days": 411,
+            "mean_diff_ug_m3": -1.04764801297648,
+            "median_diff_ug_m3": -0.5,
+            "days_lower": 242,
+            "days_higher": 167,
+            "days_tied": 2
+          },
+          {
+            "venue_key": "portage_park",
+            "venue_name": "Portage Park",
+            "epa_monitor_key": "17-031-0052-88101-03",
+            "shared_monitor": false,
+            "paired_days": 411,
+            "mean_diff_ug_m3": -0.9971208434712086,
+            "median_diff_ug_m3": -0.2666666666666675,
+            "days_lower": 223,
+            "days_higher": 185,
+            "days_tied": 3
+          }
+        ],
+        "between_monitor_differences": [
+          {
+            "venue_key": "portage_park",
+            "comparison_venue_key": "marquette_park",
+            "session_window": "afternoon",
+            "paired_days": 411,
+            "mean_diff_ug_m3": 0.8805758313057582,
+            "median_diff_ug_m3": 0.3000000000000007
+          },
+          {
+            "venue_key": "portage_park",
+            "comparison_venue_key": "marquette_park",
+            "session_window": "morning",
+            "paired_days": 411,
+            "mean_diff_ug_m3": 0.8300486618004868,
+            "median_diff_ug_m3": 0.36666666666666536
+          }
+        ],
+        "between_monitor_direction": "venue_key minus comparison_venue_key",
+        "outside_historical_comparison": [],
+        "no_rows_for_scope": [],
+        "shared_monitor_note": "Venues on the same series use the same observations.",
+        "query_ids": [
+          "01c8e0cd-020a-375c-0013-ceb200034a36",
+          "01c8e0cd-020a-375c-0013-ceb200034a3a",
+          "01c8e0cd-020a-533d-0013-ceb20002fe0a",
+          "01c8e0cd-020a-5382-0013-ceb20003776e"
+        ],
+        "snowflake_role": "APP_READER"
+      }
+    },
+    {
+      "case": "shared_liberty_school",
+      "result": {
+        "venues": [
+          {
+            "release_id": "95476bc6a7a50b5e3b0cce78cfda9e8d25f5fab842ed947fe61524d6dda570f9",
+            "venue_key": "douglass_park",
+            "venue_name": "Douglass Park",
+            "activity_point": "West football/soccer field",
+            "historical_status": "primary",
+            "epa_monitor_key": "17-031-6005-88101-03",
+            "epa_distance_km": 4.179215113765325,
+            "nearest_epa_distance_km": 4.179215113765325,
+            "shared_monitor": true,
+            "series_representative": "garfield_park",
+            "in_historical_comparison": true,
+            "independent_paired_days": 454,
+            "shared_days": 411,
+            "first_shared_date": "2025-02-01",
+            "last_shared_date": "2026-04-30",
+            "airnow_site_id": "170316005",
+            "airnow_status": "primary",
+            "airnow_distance_km": 4.1712595123962695,
+            "purpleair_sensor_id": 280642,
+            "purpleair_status": "primary",
+            "purpleair_distance_km": 1.2805293103374455
+          },
+          {
+            "release_id": "95476bc6a7a50b5e3b0cce78cfda9e8d25f5fab842ed947fe61524d6dda570f9",
+            "venue_key": "garfield_park",
+            "venue_name": "Garfield Park",
+            "activity_point": "Northwest football/soccer field",
+            "historical_status": "primary",
+            "epa_monitor_key": "17-031-6005-88101-03",
+            "epa_distance_km": 2.889339129337174,
+            "nearest_epa_distance_km": 2.889339129337174,
+            "shared_monitor": true,
+            "series_representative": "garfield_park",
+            "in_historical_comparison": true,
+            "independent_paired_days": 454,
+            "shared_days": 411,
+            "first_shared_date": "2025-02-01",
+            "last_shared_date": "2026-04-30",
+            "airnow_site_id": "170316005",
+            "airnow_status": "primary",
+            "airnow_distance_km": 2.889959736869284,
+            "purpleair_sensor_id": 87741,
+            "purpleair_status": "primary",
+            "purpleair_distance_km": 3.8815377973702527
+          }
+        ],
+        "query_ids": [
+          "01c8e0cd-020a-5382-0013-ceb200037776"
+        ],
+        "snowflake_role": "APP_READER"
+      }
+    },
+    {
+      "case": "shared_episodes_deduplicated",
+      "result": {
+        "release_id": "95476bc6a7a50b5e3b0cce78cfda9e8d25f5fab842ed947fe61524d6dda570f9",
+        "episode_count": 27,
+        "elevated_observed_hours": 154,
+        "longest_observed_hours": 36,
+        "threshold_ug_m3": 35.0,
+        "episodes": [
+          {
+            "release_id": "95476bc6a7a50b5e3b0cce78cfda9e8d25f5fab842ed947fe61524d6dda570f9",
+            "series_representative": "garfield_park",
+            "epa_monitor_key": "17-031-6005-88101-03",
+            "venue_keys": [
+              "douglass_park",
+              "garfield_park"
+            ],
+            "venue_names": [
+              "Douglass Park",
+              "Garfield Park"
+            ],
+            "shared_monitor": true,
+            "start_utc": "2025-10-02T11:00:00+00:00",
+            "end_exclusive_utc": "2025-10-02T13:00:00+00:00",
+            "start_local_date": "2025-10-02",
+            "calendar_year": 2025,
+            "observed_hours": 2,
+            "peak_pm25_ug_m3": 61.4,
+            "elevated_threshold_ug_m3": 35.0,
+            "start_adjacent_hour_missing": false,
+            "end_adjacent_hour_missing": false
+          },
+          {
+            "release_id": "95476bc6a7a50b5e3b0cce78cfda9e8d25f5fab842ed947fe61524d6dda570f9",
+            "series_representative": "garfield_park",
+            "epa_monitor_key": "17-031-6005-88101-03",
+            "venue_keys": [
+              "douglass_park",
+              "garfield_park"
+            ],
+            "venue_names": [
+              "Douglass Park",
+              "Garfield Park"
+            ],
+            "shared_monitor": true,
+            "start_utc": "2025-09-20T12:00:00+00:00",
+            "end_exclusive_utc": "2025-09-20T13:00:00+00:00",
+            "start_local_date": "2025-09-20",
+            "calendar_year": 2025,
+            "observed_hours": 1,
+            "peak_pm25_ug_m3": 37.0,
+            "elevated_threshold_ug_m3": 35.0,
+            "start_adjacent_hour_missing": false,
+            "end_adjacent_hour_missing": false
+          },
+          {
+            "release_id": "95476bc6a7a50b5e3b0cce78cfda9e8d25f5fab842ed947fe61524d6dda570f9",
+            "series_representative": "garfield_park",
+            "epa_monitor_key": "17-031-6005-88101-03",
+            "venue_keys": [
+              "douglass_park",
+              "garfield_park"
+            ],
+            "venue_names": [
+              "Douglass Park",
+              "Garfield Park"
+            ],
+            "shared_monitor": true,
+            "start_utc": "2025-09-19T11:00:00+00:00",
+            "end_exclusive_utc": "2025-09-19T12:00:00+00:00",
+            "start_local_date": "2025-09-19",
+            "calendar_year": 2025,
+            "observed_hours": 1,
+            "peak_pm25_ug_m3": 73.4,
+            "elevated_threshold_ug_m3": 35.0,
+            "start_adjacent_hour_missing": false,
+            "end_adjacent_hour_missing": false
+          }
+        ],
+        "truncated": true,
+        "date_scope": "Chicago episode start date",
+        "outside_historical_comparison": [],
+        "query_ids": [
+          "01c8e0cd-020a-5382-0013-ceb200037782",
+          "01c8e0cd-020a-375c-0013-ceb200034a42",
+          "01c8e0cd-020a-375c-0013-ceb200034a46"
+        ],
+        "snowflake_role": "APP_READER"
+      }
+    },
+    {
+      "case": "jackson_coverage_gap",
+      "result": {
+        "venues": [
+          {
+            "release_id": "95476bc6a7a50b5e3b0cce78cfda9e8d25f5fab842ed947fe61524d6dda570f9",
+            "venue_key": "jackson_park",
+            "venue_name": "Jackson Park",
+            "activity_point": "Southwest football/soccer field",
+            "historical_status": "coverage_gap_distance",
+            "epa_monitor_key": null,
+            "epa_distance_km": null,
+            "nearest_epa_distance_km": 10.842906888261856,
+            "shared_monitor": false,
+            "series_representative": null,
+            "in_historical_comparison": false,
+            "independent_paired_days": null,
+            "shared_days": null,
+            "first_shared_date": null,
+            "last_shared_date": null,
+            "airnow_site_id": null,
+            "airnow_status": "coverage_gap_distance",
+            "airnow_distance_km": null,
+            "purpleair_sensor_id": 175455,
+            "purpleair_status": "exploratory",
+            "purpleair_distance_km": 7.196770240446128
+          }
+        ],
+        "query_ids": [
+          "01c8e0cd-020a-375c-0013-ceb200034a4e"
+        ],
+        "snowflake_role": "APP_READER"
+      }
+    },
+    {
+      "case": "mapped_live_conditions",
+      "result": {
+        "venues": [
+          {
+            "venue_key": "marquette_park",
+            "venue_name": "Marquette Park",
+            "purpleair_sensor_id": 244039,
+            "purpleair_distance_km": 3.5082573157439465,
+            "purpleair_corrected_pm25_ug_m3": 14.826,
+            "purpleair_hour_utc": "2026-12-05T22:00:00+00:00",
+            "purpleair_is_stale": false,
+            "purpleair_freshness": "newer_hour_ineligible",
+            "valid_report_count": 19,
+            "airnow_site_id": "170310076",
+            "airnow_distance_km": 2.0985159377971776,
+            "airnow_hourly_pm25_ug_m3": 6.8,
+            "preliminary_nowcast_aqi": 52.0,
+            "airnow_hour_utc": "2026-12-05T22:00:00+00:00",
+            "airnow_is_stale": false,
+            "airnow_freshness": "fresh",
+            "airnow_observation_status": "present"
+          }
+        ],
+        "note": "Snowflake latest available hours. Check each freshness field. AirNow AQI is preliminary and unitless.",
+        "query_ids": [
+          "01c8e0ce-020a-375c-0013-ceb200034a52"
+        ],
+        "snowflake_role": "APP_READER"
+      }
+    }
+  ],
+  "blocked_sql": [
+    "DELETE FROM COVERAGE",
+    "SELECT * FROM SILVER.PA_HOURLY"
+  ],
+  "bounded_select": {
+    "rows": [
+      {
+        "venue_key": "douglass_park"
+      },
+      {
+        "venue_key": "garfield_park"
+      }
+    ],
+    "returned_rows": 2,
+    "truncated": true,
+    "limit": 2,
+    "query_ids": [
+      "01c8e0ce-020a-375c-0013-ceb200034a5a"
+    ],
+    "snowflake_role": "APP_READER"
+  }
+}

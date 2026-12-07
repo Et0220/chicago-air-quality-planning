@@ -1,0 +1,70 @@
+[
+  {
+    "sensor": 314513,
+    "hour": "2026-12-04 21:00:00",
+    "differences": {
+      "correction_candidate": [
+        7.515075,
+        7.515075000000001
+      ]
+    },
+    "same_lineage": true,
+    "same_flags": true
+  },
+  {
+    "sensor": 87741,
+    "hour": "2026-12-04 21:00:00",
+    "differences": {
+      "raw_mean_all_reports": [
+        10.0,
+        9.999999999999998
+      ],
+      "pm25_cf1_mean": [
+        10.0,
+        9.999999999999998
+      ],
+      "correction_candidate": [
+        2.370000000000001,
+        2.37
+      ]
+    },
+    "same_lineage": true,
+    "same_flags": true
+  },
+  {
+    "sensor": 271809,
+    "hour": "2026-12-04 21:00:00",
+    "differences": {
+      "correction_candidate": [
+        5.214337500000001,
+        5.214337499999999
+      ]
+    },
+    "same_lineage": true,
+    "same_flags": true
+  },
+  {
+    "sensor": 164317,
+    "hour": "2026-12-04 21:00:00",
+    "differences": {
+      "correction_candidate": [
+        6.849137500000001,
+        6.8491375
+      ]
+    },
+    "same_lineage": true,
+    "same_flags": true
+  },
+  {
+    "sensor": 192837,
+    "hour": "2026-12-04 21:00:00",
+    "differences": {
+      "correction_candidate": [
+        7.816737500000001,
+        7.816737500000002
+      ]
+    },
+    "same_lineage": true,
+    "same_flags": true
+  }
+]

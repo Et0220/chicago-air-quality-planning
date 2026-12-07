@@ -1,0 +1,12 @@
+# Fixed before inspecting S17 errors; never optimize these on holdout values.
+version: s17-v1
+split_timezone: UTC
+holdout_start_utc: '2026-12-05T00:00:00Z'
+local_adjustment: disabled
+# Keep the pre-campaign S11 selection rule (65 of 72 hourly observations).
+reference_minimum_baseline_hours: 65
+maximum_coordinate_drift_km: 0.2
+sensor_baseline: output/collection_review/selected_sensors.json
+reference_baseline: output/collection_review/airnow_reference_sites.json
+# Distance limits and sensor cohort come from collection_strategy.yaml.
+# Distances describe nearby-site comparisons, not verified physical collocations.

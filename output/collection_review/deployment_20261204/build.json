@@ -1,0 +1,453 @@
+{
+  "operation": {
+    "name": "operations/build/final-team-514205/NGIxMGVmZTAtYjQ2My00YTc5LThlZDItYTEyYmFlYzFlODA4",
+    "metadata": {
+      "@type": "type.googleapis.com/google.devtools.cloudbuild.v1.BuildOperationMetadata",
+      "build": {
+        "id": "4b10efe0-b463-4a79-8ed2-a12baec1e808",
+        "status": "SUCCESS",
+        "source": {
+          "storageSource": {
+            "bucket": "final-team-514205-aq-spark-scratch",
+            "object": "build-source/purpleair-cohort3m-cc9b9e543b8b12321c4d472f313db274a3387b2cff9f88c941436d12b77678e5.tar.gz",
+            "generation": "1796417510303712"
+          }
+        },
+        "createTime": "2026-12-04T20:51:50.577060711Z",
+        "startTime": "2026-12-04T20:51:51.487698956Z",
+        "finishTime": "2026-12-04T20:52:49.013478Z",
+        "results": {
+          "images": [
+            {
+              "name": "us-central1-docker.pkg.dev/final-team-514205/air-quality/purpleair-poll:cohort3m-cc9b9e543b8b",
+              "digest": "sha256:586c084a9e99193ad44c07e6fad6cbfeef14ea2477dded3cf24ab0540ba2c662",
+              "pushTiming": {
+                "startTime": "2026-12-04T20:52:35.094116024Z",
+                "endTime": "2026-12-04T20:52:48.598715793Z"
+              },
+              "artifactRegistryPackage": "projects/final-team-514205/locations/us-central1/repositories/air-quality/packages/purpleair-poll/versions/sha256:586c084a9e99193ad44c07e6fad6cbfeef14ea2477dded3cf24ab0540ba2c662"
+            }
+          ],
+          "buildStepImages": [
+            "sha256:99f0e932c7c728e3443ee75c89a23acebf6e4bb8a79062b9fb92d1e5c7e72cf1",
+            "sha256:99f0e932c7c728e3443ee75c89a23acebf6e4bb8a79062b9fb92d1e5c7e72cf1"
+          ],
+          "buildStepOutputs": [
+            "",
+            ""
+          ],
+          "resourceUsage": {
+            "totalCpuDuration": "55.420s",
+            "averageCpuUtilization": 0.5075512,
+            "peakCpuUtilization": 0.989899,
+            "averageMemoryUtilization": 0.086758286,
+            "peakMemoryUtilization": 0.11123166
+          }
+        },
+        "steps": [
+          {
+            "name": "gcr.io/cloud-builders/docker",
+            "args": [
+              "build",
+              "-f",
+              "ingestion/Dockerfile.purpleair",
+              "-t",
+              "us-central1-docker.pkg.dev/final-team-514205/air-quality/purpleair-poll:cohort3m-cc9b9e543b8b",
+              "."
+            ],
+            "timing": {
+              "startTime": "2026-12-04T20:51:54.686190896Z",
+              "endTime": "2026-12-04T20:52:32.353432399Z"
+            },
+            "status": "SUCCESS",
+            "pullTiming": {
+              "startTime": "2026-12-04T20:51:54.686190896Z",
+              "endTime": "2026-12-04T20:51:54.695597560Z"
+            }
+          },
+          {
+            "name": "gcr.io/cloud-builders/docker",
+            "args": [
+              "run",
+              "--rm",
+              "--entrypoint",
+              "python",
+              "us-central1-docker.pkg.dev/final-team-514205/air-quality/purpleair-poll:cohort3m-cc9b9e543b8b",
+              "-c",
+              "import sys; from ingestion import purpleair_poll; assert sys.version_info[:2] == (3, 15); print(sys.version)"
+            ],
+            "timing": {
+              "startTime": "2026-12-04T20:52:32.353671075Z",
+              "endTime": "2026-12-04T20:52:35.057846667Z"
+            },
+            "status": "SUCCESS",
+            "pullTiming": {
+              "startTime": "2026-12-04T20:52:32.353671075Z",
+              "endTime": "2026-12-04T20:52:32.356370102Z"
+            }
+          }
+        ],
+        "timeout": "1200s",
+        "images": [
+          "us-central1-docker.pkg.dev/final-team-514205/air-quality/purpleair-poll:cohort3m-cc9b9e543b8b"
+        ],
+        "projectId": "final-team-514205",
+        "sourceProvenance": {
+          "resolvedStorageSource": {
+            "bucket": "final-team-514205-aq-spark-scratch",
+            "object": "build-source/purpleair-cohort3m-cc9b9e543b8b12321c4d472f313db274a3387b2cff9f88c941436d12b77678e5.tar.gz",
+            "generation": "1796417510303712"
+          },
+          "fileHashes": {
+            "gs://final-team-514205-aq-spark-scratch/build-source/purpleair-cohort3m-cc9b9e543b8b12321c4d472f313db274a3387b2cff9f88c941436d12b77678e5.tar.gz#1796417510303712": {
+              "fileHash": [
+                {
+                  "type": "MD5",
+                  "value": "H39rDbp5iuDr5KMuBcm1uQ=="
+                },
+                {
+                  "type": "SHA256",
+                  "value": "zJueVDuLEjIcTUcvMT2ydKM4eyz/n4jJQUNtErd2eOU="
+                }
+              ]
+            }
+          }
+        },
+        "options": {
+          "logging": "CLOUD_LOGGING_ONLY",
+          "pool": {},
+          "workerRelease": "legacy"
+        },
+        "logUrl": "https://console.cloud.google.com/cloud-build/builds/4b10efe0-b463-4a79-8ed2-a12baec1e808?project=1071566625900",
+        "timing": {
+          "BUILD": {
+            "startTime": "2026-12-04T20:51:53.990954224Z",
+            "endTime": "2026-12-04T20:52:35.093889796Z"
+          },
+          "FETCHSOURCE": {
+            "startTime": "2026-12-04T20:51:52.598958731Z",
+            "endTime": "2026-12-04T20:51:53.990680129Z"
+          },
+          "PUSH": {
+            "startTime": "2026-12-04T20:52:35.094114762Z",
+            "endTime": "2026-12-04T20:52:48.602536681Z"
+          },
+          "STORAGE_SOURCE": {
+            "startTime": "2026-12-04T20:51:52.598958731Z",
+            "endTime": "2026-12-04T20:51:53.990680129Z"
+          }
+        },
+        "artifacts": {
+          "images": [
+            "us-central1-docker.pkg.dev/final-team-514205/air-quality/purpleair-poll:cohort3m-cc9b9e543b8b"
+          ]
+        },
+        "queueTtl": "3600s",
+        "serviceAccount": "projects/final-team-514205/serviceAccounts/aq-build@final-team-514205.iam.gserviceaccount.com",
+        "name": "projects/1071566625900/locations/global/builds/4b10efe0-b463-4a79-8ed2-a12baec1e808"
+      }
+    },
+    "done": true,
+    "response": {
+      "@type": "type.googleapis.com/google.devtools.cloudbuild.v1.Build",
+      "id": "4b10efe0-b463-4a79-8ed2-a12baec1e808",
+      "status": "SUCCESS",
+      "source": {
+        "storageSource": {
+          "bucket": "final-team-514205-aq-spark-scratch",
+          "object": "build-source/purpleair-cohort3m-cc9b9e543b8b12321c4d472f313db274a3387b2cff9f88c941436d12b77678e5.tar.gz",
+          "generation": "1796417510303712"
+        }
+      },
+      "createTime": "2026-12-04T20:51:50.577060711Z",
+      "startTime": "2026-12-04T20:51:51.487698956Z",
+      "finishTime": "2026-12-04T20:52:49.013478Z",
+      "results": {
+        "images": [
+          {
+            "name": "us-central1-docker.pkg.dev/final-team-514205/air-quality/purpleair-poll:cohort3m-cc9b9e543b8b",
+            "digest": "sha256:586c084a9e99193ad44c07e6fad6cbfeef14ea2477dded3cf24ab0540ba2c662",
+            "pushTiming": {
+              "startTime": "2026-12-04T20:52:35.094116024Z",
+              "endTime": "2026-12-04T20:52:48.598715793Z"
+            },
+            "artifactRegistryPackage": "projects/final-team-514205/locations/us-central1/repositories/air-quality/packages/purpleair-poll/versions/sha256:586c084a9e99193ad44c07e6fad6cbfeef14ea2477dded3cf24ab0540ba2c662"
+          }
+        ],
+        "buildStepImages": [
+          "sha256:99f0e932c7c728e3443ee75c89a23acebf6e4bb8a79062b9fb92d1e5c7e72cf1",
+          "sha256:99f0e932c7c728e3443ee75c89a23acebf6e4bb8a79062b9fb92d1e5c7e72cf1"
+        ],
+        "buildStepOutputs": [
+          "",
+          ""
+        ],
+        "resourceUsage": {
+          "totalCpuDuration": "55.420s",
+          "averageCpuUtilization": 0.5075512,
+          "peakCpuUtilization": 0.989899,
+          "averageMemoryUtilization": 0.086758286,
+          "peakMemoryUtilization": 0.11123166
+        }
+      },
+      "steps": [
+        {
+          "name": "gcr.io/cloud-builders/docker",
+          "args": [
+            "build",
+            "-f",
+            "ingestion/Dockerfile.purpleair",
+            "-t",
+            "us-central1-docker.pkg.dev/final-team-514205/air-quality/purpleair-poll:cohort3m-cc9b9e543b8b",
+            "."
+          ],
+          "timing": {
+            "startTime": "2026-12-04T20:51:54.686190896Z",
+            "endTime": "2026-12-04T20:52:32.353432399Z"
+          },
+          "status": "SUCCESS",
+          "pullTiming": {
+            "startTime": "2026-12-04T20:51:54.686190896Z",
+            "endTime": "2026-12-04T20:51:54.695597560Z"
+          }
+        },
+        {
+          "name": "gcr.io/cloud-builders/docker",
+          "args": [
+            "run",
+            "--rm",
+            "--entrypoint",
+            "python",
+            "us-central1-docker.pkg.dev/final-team-514205/air-quality/purpleair-poll:cohort3m-cc9b9e543b8b",
+            "-c",
+            "import sys; from ingestion import purpleair_poll; assert sys.version_info[:2] == (3, 15); print(sys.version)"
+          ],
+          "timing": {
+            "startTime": "2026-12-04T20:52:32.353671075Z",
+            "endTime": "2026-12-04T20:52:35.057846667Z"
+          },
+          "status": "SUCCESS",
+          "pullTiming": {
+            "startTime": "2026-12-04T20:52:32.353671075Z",
+            "endTime": "2026-12-04T20:52:32.356370102Z"
+          }
+        }
+      ],
+      "timeout": "1200s",
+      "images": [
+        "us-central1-docker.pkg.dev/final-team-514205/air-quality/purpleair-poll:cohort3m-cc9b9e543b8b"
+      ],
+      "projectId": "final-team-514205",
+      "sourceProvenance": {
+        "resolvedStorageSource": {
+          "bucket": "final-team-514205-aq-spark-scratch",
+          "object": "build-source/purpleair-cohort3m-cc9b9e543b8b12321c4d472f313db274a3387b2cff9f88c941436d12b77678e5.tar.gz",
+          "generation": "1796417510303712"
+        },
+        "fileHashes": {
+          "gs://final-team-514205-aq-spark-scratch/build-source/purpleair-cohort3m-cc9b9e543b8b12321c4d472f313db274a3387b2cff9f88c941436d12b77678e5.tar.gz#1796417510303712": {
+            "fileHash": [
+              {
+                "type": "MD5",
+                "value": "H39rDbp5iuDr5KMuBcm1uQ=="
+              },
+              {
+                "type": "SHA256",
+                "value": "zJueVDuLEjIcTUcvMT2ydKM4eyz/n4jJQUNtErd2eOU="
+              }
+            ]
+          }
+        }
+      },
+      "options": {
+        "logging": "CLOUD_LOGGING_ONLY",
+        "pool": {},
+        "workerRelease": "legacy"
+      },
+      "logUrl": "https://console.cloud.google.com/cloud-build/builds/4b10efe0-b463-4a79-8ed2-a12baec1e808?project=1071566625900",
+      "timing": {
+        "BUILD": {
+          "startTime": "2026-12-04T20:51:53.990954224Z",
+          "endTime": "2026-12-04T20:52:35.093889796Z"
+        },
+        "FETCHSOURCE": {
+          "startTime": "2026-12-04T20:51:52.598958731Z",
+          "endTime": "2026-12-04T20:51:53.990680129Z"
+        },
+        "PUSH": {
+          "startTime": "2026-12-04T20:52:35.094114762Z",
+          "endTime": "2026-12-04T20:52:48.602536681Z"
+        },
+        "STORAGE_SOURCE": {
+          "startTime": "2026-12-04T20:51:52.598958731Z",
+          "endTime": "2026-12-04T20:51:53.990680129Z"
+        }
+      },
+      "artifacts": {
+        "images": [
+          "us-central1-docker.pkg.dev/final-team-514205/air-quality/purpleair-poll:cohort3m-cc9b9e543b8b"
+        ]
+      },
+      "queueTtl": "3600s",
+      "serviceAccount": "projects/final-team-514205/serviceAccounts/aq-build@final-team-514205.iam.gserviceaccount.com",
+      "name": "projects/1071566625900/locations/global/builds/4b10efe0-b463-4a79-8ed2-a12baec1e808"
+    }
+  },
+  "source_files": {
+    ".dockerignore": "400e684ab2987f052f40038fb65f796201e649b1a2bc0d954b89f015bc907396",
+    "ingestion/Dockerfile.purpleair": "5228ecb56ebdca4aeb792215b823b8a0741c8608d6f2de87a2e06958b75e2c6c",
+    "ingestion/cloudbuild-purpleair.yaml": "717d7ea5523663adb85e73c91dcd3747b5d27a4c45ea9d50d7723a6ac3c9b6c8",
+    "ingestion/requirements-epa.txt": "949e80032df71f62658a849408565a29eab7611ab35461f11807bdcb4b82e8b1",
+    "ingestion/db.py": "ab831b1f8796f16fb93af587edaeb7a71990bd4c82261180e4667a082b644f46",
+    "ingestion/purpleair_check.py": "d6df0f8df8eb59ab3a1ed8e75362da9a61b2b2c1844a07408060a508c11b283f",
+    "ingestion/purpleair_poll.py": "49ff241fb16f86e514fbb998155ec81397000dd5edeec34a85d10ca5f60800fb",
+    "config/settings.yaml": "53fa75ba24e81fa658b10e124b7203e25ef038b5c3238323de9369be7c2a33ae"
+  },
+  "image_tag": "us-central1-docker.pkg.dev/final-team-514205/air-quality/purpleair-poll:cohort3m-cc9b9e543b8b",
+  "created_at_utc": "2026-12-04T20:51:52.137100+00:00",
+  "build": {
+    "@type": "type.googleapis.com/google.devtools.cloudbuild.v1.Build",
+    "id": "4b10efe0-b463-4a79-8ed2-a12baec1e808",
+    "status": "SUCCESS",
+    "source": {
+      "storageSource": {
+        "bucket": "final-team-514205-aq-spark-scratch",
+        "object": "build-source/purpleair-cohort3m-cc9b9e543b8b12321c4d472f313db274a3387b2cff9f88c941436d12b77678e5.tar.gz",
+        "generation": "1796417510303712"
+      }
+    },
+    "createTime": "2026-12-04T20:51:50.577060711Z",
+    "startTime": "2026-12-04T20:51:51.487698956Z",
+    "finishTime": "2026-12-04T20:52:49.013478Z",
+    "results": {
+      "images": [
+        {
+          "name": "us-central1-docker.pkg.dev/final-team-514205/air-quality/purpleair-poll:cohort3m-cc9b9e543b8b",
+          "digest": "sha256:586c084a9e99193ad44c07e6fad6cbfeef14ea2477dded3cf24ab0540ba2c662",
+          "pushTiming": {
+            "startTime": "2026-12-04T20:52:35.094116024Z",
+            "endTime": "2026-12-04T20:52:48.598715793Z"
+          },
+          "artifactRegistryPackage": "projects/final-team-514205/locations/us-central1/repositories/air-quality/packages/purpleair-poll/versions/sha256:586c084a9e99193ad44c07e6fad6cbfeef14ea2477dded3cf24ab0540ba2c662"
+        }
+      ],
+      "buildStepImages": [
+        "sha256:99f0e932c7c728e3443ee75c89a23acebf6e4bb8a79062b9fb92d1e5c7e72cf1",
+        "sha256:99f0e932c7c728e3443ee75c89a23acebf6e4bb8a79062b9fb92d1e5c7e72cf1"
+      ],
+      "buildStepOutputs": [
+        "",
+        ""
+      ],
+      "resourceUsage": {
+        "totalCpuDuration": "55.420s",
+        "averageCpuUtilization": 0.5075512,
+        "peakCpuUtilization": 0.989899,
+        "averageMemoryUtilization": 0.086758286,
+        "peakMemoryUtilization": 0.11123166
+      }
+    },
+    "steps": [
+      {
+        "name": "gcr.io/cloud-builders/docker",
+        "args": [
+          "build",
+          "-f",
+          "ingestion/Dockerfile.purpleair",
+          "-t",
+          "us-central1-docker.pkg.dev/final-team-514205/air-quality/purpleair-poll:cohort3m-cc9b9e543b8b",
+          "."
+        ],
+        "timing": {
+          "startTime": "2026-12-04T20:51:54.686190896Z",
+          "endTime": "2026-12-04T20:52:32.353432399Z"
+        },
+        "status": "SUCCESS",
+        "pullTiming": {
+          "startTime": "2026-12-04T20:51:54.686190896Z",
+          "endTime": "2026-12-04T20:51:54.695597560Z"
+        }
+      },
+      {
+        "name": "gcr.io/cloud-builders/docker",
+        "args": [
+          "run",
+          "--rm",
+          "--entrypoint",
+          "python",
+          "us-central1-docker.pkg.dev/final-team-514205/air-quality/purpleair-poll:cohort3m-cc9b9e543b8b",
+          "-c",
+          "import sys; from ingestion import purpleair_poll; assert sys.version_info[:2] == (3, 15); print(sys.version)"
+        ],
+        "timing": {
+          "startTime": "2026-12-04T20:52:32.353671075Z",
+          "endTime": "2026-12-04T20:52:35.057846667Z"
+        },
+        "status": "SUCCESS",
+        "pullTiming": {
+          "startTime": "2026-12-04T20:52:32.353671075Z",
+          "endTime": "2026-12-04T20:52:32.356370102Z"
+        }
+      }
+    ],
+    "timeout": "1200s",
+    "images": [
+      "us-central1-docker.pkg.dev/final-team-514205/air-quality/purpleair-poll:cohort3m-cc9b9e543b8b"
+    ],
+    "projectId": "final-team-514205",
+    "sourceProvenance": {
+      "resolvedStorageSource": {
+        "bucket": "final-team-514205-aq-spark-scratch",
+        "object": "build-source/purpleair-cohort3m-cc9b9e543b8b12321c4d472f313db274a3387b2cff9f88c941436d12b77678e5.tar.gz",
+        "generation": "1796417510303712"
+      },
+      "fileHashes": {
+        "gs://final-team-514205-aq-spark-scratch/build-source/purpleair-cohort3m-cc9b9e543b8b12321c4d472f313db274a3387b2cff9f88c941436d12b77678e5.tar.gz#1796417510303712": {
+          "fileHash": [
+            {
+              "type": "MD5",
+              "value": "H39rDbp5iuDr5KMuBcm1uQ=="
+            },
+            {
+              "type": "SHA256",
+              "value": "zJueVDuLEjIcTUcvMT2ydKM4eyz/n4jJQUNtErd2eOU="
+            }
+          ]
+        }
+      }
+    },
+    "options": {
+      "logging": "CLOUD_LOGGING_ONLY",
+      "pool": {},
+      "workerRelease": "legacy"
+    },
+    "logUrl": "https://console.cloud.google.com/cloud-build/builds/4b10efe0-b463-4a79-8ed2-a12baec1e808?project=1071566625900",
+    "timing": {
+      "BUILD": {
+        "startTime": "2026-12-04T20:51:53.990954224Z",
+        "endTime": "2026-12-04T20:52:35.093889796Z"
+      },
+      "FETCHSOURCE": {
+        "startTime": "2026-12-04T20:51:52.598958731Z",
+        "endTime": "2026-12-04T20:51:53.990680129Z"
+      },
+      "PUSH": {
+        "startTime": "2026-12-04T20:52:35.094114762Z",
+        "endTime": "2026-12-04T20:52:48.602536681Z"
+      },
+      "STORAGE_SOURCE": {
+        "startTime": "2026-12-04T20:51:52.598958731Z",
+        "endTime": "2026-12-04T20:51:53.990680129Z"
+      }
+    },
+    "artifacts": {
+      "images": [
+        "us-central1-docker.pkg.dev/final-team-514205/air-quality/purpleair-poll:cohort3m-cc9b9e543b8b"
+      ]
+    },
+    "queueTtl": "3600s",
+    "serviceAccount": "projects/final-team-514205/serviceAccounts/aq-build@final-team-514205.iam.gserviceaccount.com",
+    "name": "projects/1071566625900/locations/global/builds/4b10efe0-b463-4a79-8ed2-a12baec1e808"
+  },
+  "pinned_image": "us-central1-docker.pkg.dev/final-team-514205/air-quality/purpleair-poll@sha256:586c084a9e99193ad44c07e6fad6cbfeef14ea2477dded3cf24ab0540ba2c662"
+}

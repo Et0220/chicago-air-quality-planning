@@ -1,0 +1,20 @@
+[
+  {
+    "query_id": "01c8dae0-010a-5109-0000-0013ceb24ca5",
+    "query_type": "COPY",
+    "execution_status": "SUCCESS",
+    "total_elapsed_time": 122029,
+    "start_time": "2026-12-04 23:28:52.262000+00:00",
+    "error_code": null,
+    "error_message": null
+  },
+  {
+    "query_id": "01c8dadc-010a-5109-0000-0013ceb24c9d",
+    "query_type": "COPY",
+    "execution_status": "FAILED_WITH_ERROR",
+    "total_elapsed_time": 120210,
+    "start_time": "2026-12-04 23:24:47.225000+00:00",
+    "error_code": 604,
+    "error_message": "SQL execution canceled"
+  }
+]

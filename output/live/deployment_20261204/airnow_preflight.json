@@ -1,0 +1,106 @@
+{
+  "image": "us-central1-docker.pkg.dev/final-team-514205/air-quality/airnow-collect@sha256:a4ae7ad13643f7c7ea07ddd191a44048ab50276416690bd083c820b08f9591b9",
+  "operation": {
+    "name": "projects/final-team-514205/locations/us-central1/operations/1fa9b3a4-bdff-47f8-9305-e7ada3fb403c",
+    "metadata": {
+      "@type": "type.googleapis.com/google.cloud.run.v2.Execution",
+      "name": "projects/final-team-514205/locations/us-central1/jobs/aq-airnow-collect/executions/aq-airnow-collect-cmnnz",
+      "uid": "6ce91397-d73f-467f-b668-ae1699fd0954",
+      "generation": "1",
+      "createTime": "2026-12-04T21:12:21.319218Z",
+      "completionTime": "2026-12-04T21:15:25.122412Z",
+      "updateTime": "2026-12-04T21:12:21.319218Z",
+      "launchStage": "GA",
+      "job": "aq-airnow-collect",
+      "parallelism": 1,
+      "taskCount": 1,
+      "template": {
+        "containers": [
+          {
+            "image": "us-central1-docker.pkg.dev/final-team-514205/air-quality/airnow-collect@sha256:a4ae7ad13643f7c7ea07ddd191a44048ab50276416690bd083c820b08f9591b9",
+            "command": [
+              "python",
+              "-m",
+              "ingestion.airnow_collect"
+            ],
+            "args": [
+              "--hours",
+              "2"
+            ],
+            "env": [
+              {
+                "name": "AIR_QUALITY_CLOUDSQL_DB",
+                "value": "air_quality"
+              },
+              {
+                "name": "AIR_QUALITY_GCP_PROJECT_ID",
+                "value": "final-team-514205"
+              },
+              {
+                "name": "AIR_QUALITY_GCS_BUCKET",
+                "value": "final-team-514205-air-quality"
+              },
+              {
+                "name": "AIR_QUALITY_CLOUDSQL_CONNECTION_NAME",
+                "value": "final-team-514205:us-central1:aq-operational"
+              },
+              {
+                "name": "AIR_QUALITY_CLOUDSQL_IAM_USER",
+                "value": "aq-airnow@final-team-514205.iam"
+              }
+            ],
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "512Mi"
+              }
+            }
+          }
+        ],
+        "maxRetries": 1,
+        "timeout": "1800s",
+        "serviceAccount": "aq-airnow@final-team-514205.iam.gserviceaccount.com",
+        "executionEnvironment": "EXECUTION_ENVIRONMENT_GEN2"
+      },
+      "conditions": [
+        {
+          "type": "Started",
+          "state": "CONDITION_SUCCEEDED",
+          "message": "Started deployed execution in 1m18.47s.",
+          "lastTransitionTime": "2026-12-04T21:13:46.510858Z"
+        },
+        {
+          "type": "Completed",
+          "state": "CONDITION_FAILED",
+          "message": "Task aq-airnow-collect-cmnnz-task0 failed with exit code: 1 and message: The container exited with an error.",
+          "lastTransitionTime": "2026-12-04T21:15:25.122412Z",
+          "executionReason": "NON_ZERO_EXIT_CODE"
+        },
+        {
+          "type": "ContainerReady",
+          "state": "CONDITION_SUCCEEDED",
+          "message": "Imported container image in 6.61s.",
+          "lastTransitionTime": "2026-12-04T21:12:27.927483Z"
+        },
+        {
+          "type": "ResourcesAvailable",
+          "state": "CONDITION_SUCCEEDED",
+          "message": "Provisioned imported containers.",
+          "lastTransitionTime": "2026-12-04T21:12:28.034342Z"
+        }
+      ],
+      "observedGeneration": "1",
+      "failedCount": 1,
+      "startTime": "2026-12-04T21:12:31.665214Z",
+      "retriedCount": 1,
+      "logUri": "https://console.cloud.google.com/logs/viewer?project=final-team-514205&advancedFilter=resource.type%3D%22cloud_run_job%22%0Aresource.labels.job_name%3D%22aq-airnow-collect%22%0Aresource.labels.location%3D%22us-central1%22%0Alabels.%22run.googleapis.com/execution_name%22%3D%22aq-airnow-collect-cmnnz%22",
+      "creator": "liu0220@uchicago.edu",
+      "etag": "\"CLXZzNgGENDCm5gB/cHJvamVjdHMvZmluYWwtdGVhbS01MTQyMDUvbG9jYXRpb25zL3VzLWNlbnRyYWwxL2pvYnMvYXEtYWlybm93LWNvbGxlY3QvZXhlY3V0aW9ucy9hcS1haXJub3ctY29sbGVjdC1jbW5ueg\""
+    },
+    "done": true,
+    "error": {
+      "code": 10,
+      "message": "Task aq-airnow-collect-cmnnz-task0 failed with exit code: 1 and message: The container exited with an error."
+    }
+  }
+}

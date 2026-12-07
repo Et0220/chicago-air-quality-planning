@@ -1,0 +1,257 @@
+{
+  "status": "deployed_and_verified",
+  "checked_at_utc": "2026-12-04T21:52:04.996058+00:00",
+  "airnow": {
+    "image": "us-central1-docker.pkg.dev/final-team-514205/air-quality/airnow-collect@sha256:3214f612b060becb6c45a6acd1f3138f34b0723c5e5fc088c1eac5031e2de6ef",
+    "schedule": "40 * * * *",
+    "timezone": "Etc/UTC",
+    "state": "ENABLED",
+    "receipt_preflight_execution": "aq-airnow-collect-8q6vr",
+    "independently_verified_receipts": 2,
+    "operational_preflight_unchanged_rows": 66,
+    "earlier_manual_404": "requested unpublished 20:00 UTC source hour before normal :35 publication; explicit published-window preflight succeeded",
+    "normal_scheduled_verification": {
+      "execution": "aq-airnow-collect-rm6zp",
+      "creator": "aq-scheduler@final-team-514205.iam.gserviceaccount.com",
+      "completed_at_utc": "2026-12-04T21:41:20.817532Z",
+      "status": "succeeded",
+      "window_start_utc": "2026-12-01T21:00:00+00:00",
+      "window_end_utc": "2026-12-04T20:00:00+00:00",
+      "totals": {
+        "unchanged": 2390,
+        "observations": 2423,
+        "raw_created": 7,
+        "inserted": 33,
+        "stale": 0,
+        "revised": 0,
+        "withdrawn": 0
+      },
+      "receipt_count": 72,
+      "receipt_metadata_checksums": "all_matched",
+      "latest_receipt_body_and_source_generation": "matched",
+      "errors": []
+    }
+  },
+  "purpleair": {
+    "schedule": "*/3 * * * *",
+    "state": "ENABLED",
+    "deployment_changed": false,
+    "sensor_api_cutoff_utc": "2026-12-10T06:00:00Z"
+  },
+  "live_bronze": {
+    "image": "us-central1-docker.pkg.dev/final-team-514205/air-quality/live-sync@sha256:b81713fad6cffb0685d07b9253a0bb23d281a3a6e39e913f69b0d14303991af1",
+    "schedule": "50 * * * *",
+    "timezone": "Etc/UTC",
+    "state": "ENABLED",
+    "max_snapshots_per_cycle": 200,
+    "max_raw_bytes_per_cycle": 200000000,
+    "dataproc_ttl_minutes": 20,
+    "snowflake_service_user": "AQ_LIVE_SERVICE",
+    "service_role": "AQ_LIVE_LOADER",
+    "secret_version": "1",
+    "recovery_preflight": {
+      "event": "live_pipeline",
+      "started_at_utc": "2026-12-04T21:28:47.632746+00:00",
+      "execution": "aq-live-sync-m68dd",
+      "loads": [
+        {
+          "status": "loaded",
+          "batch": "aq-live-20261204212850-76ae0f1b",
+          "rows": 131120
+        }
+      ],
+      "normalization": {
+        "status": "published",
+        "batch": "aq-live-20261204212850-76ae0f1b",
+        "rows": 131120
+      },
+      "recovered_preparation": "aq-live-20261204212118-7e42f217",
+      "submission": {
+        "batch": "aq-live-20261204212850-76ae0f1b",
+        "status": "submitted",
+        "snapshots": 10
+      },
+      "snapshots_by_source": {
+        "purpleair": 5,
+        "airnow": 5
+      },
+      "latest_snapshot_retrieved_at_utc": "2026-12-04T21:10:58.709000+00:00",
+      "latest_snapshot_to_completed_seconds": 1271.466951,
+      "status": "success",
+      "completed_at_utc": "2026-12-04T21:32:10.240519+00:00",
+      "controller_seconds": 202.607787
+    },
+    "scheduler_trigger": "CloudScheduler.jobs.run",
+    "cron_tick_observed": true,
+    "scheduler_execution": "aq-live-sync-2588t",
+    "scheduler_execution_creator": "aq-scheduler@final-team-514205.iam.gserviceaccount.com",
+    "formal_batch": {
+      "event": "live_pipeline",
+      "started_at_utc": "2026-12-04T21:37:43.942844+00:00",
+      "execution": "aq-live-sync-2588t",
+      "loads": [
+        {
+          "status": "loaded",
+          "batch": "aq-live-20261204213746-ee47288d",
+          "rows": 3126744
+        }
+      ],
+      "submission": {
+        "batch": "aq-live-20261204213746-ee47288d",
+        "status": "submitted",
+        "snapshots": 200
+      },
+      "normalization": {
+        "status": "published",
+        "batch": "aq-live-20261204213746-ee47288d",
+        "rows": 3126744
+      },
+      "snapshots_by_source": {
+        "purpleair": 81,
+        "airnow": 119
+      },
+      "latest_snapshot_retrieved_at_utc": "2026-12-04T21:34:46.834000+00:00",
+      "latest_snapshot_to_completed_seconds": 973.744423,
+      "status": "success",
+      "completed_at_utc": "2026-12-04T21:51:00.632571+00:00",
+      "controller_seconds": 796.689743
+    },
+    "warehouse_verification": {
+      "verified_at_utc": "2026-12-04T21:51:53.334095+00:00",
+      "execution": "aq-live-sync-2588t",
+      "controller_report_generation": "1796421060694717",
+      "replays": [
+        {
+          "status": "unchanged",
+          "batch": "aq-live-20261204213746-ee47288d"
+        }
+      ],
+      "rows": 3284199,
+      "unique_record_ids": 3284199,
+      "snapshots": 212,
+      "counts": [
+        {
+          "source": "airnow",
+          "record_type": "observation",
+          "rows": 3274026,
+          "latest_retrieved_at_utc": "2026-12-04T21:21:18.935262"
+        },
+        {
+          "source": "airnow",
+          "record_type": "snapshot",
+          "rows": 125,
+          "latest_retrieved_at_utc": "2026-12-04T21:21:18.935262"
+        },
+        {
+          "source": "purpleair",
+          "record_type": "observation",
+          "rows": 9961,
+          "latest_retrieved_at_utc": "2026-12-04T21:34:46.834000"
+        },
+        {
+          "source": "purpleair",
+          "record_type": "snapshot",
+          "rows": 87,
+          "latest_retrieved_at_utc": "2026-12-04T21:34:46.834000"
+        }
+      ],
+      "ledger": [
+        {
+          "batch": "aq-live-20261204202007-668f0773",
+          "rows": 26335
+        },
+        {
+          "batch": "aq-live-20261204212850-76ae0f1b",
+          "rows": 131120
+        },
+        {
+          "batch": "aq-live-20261204213746-ee47288d",
+          "rows": 3126744
+        }
+      ],
+      "airnow_receipt_snapshots": 4,
+      "incomplete_snapshots": 0
+    },
+    "backlog": {
+      "checked_at_utc": "2026-12-04T21:52:04.992044+00:00",
+      "discovered_snapshots": 4332,
+      "published_snapshots": 212,
+      "pending_snapshots": 4120,
+      "pending_by_source": {
+        "airnow": 4115,
+        "purpleair": 5
+      },
+      "pending_raw_bytes": 4098096053,
+      "oldest_pending_retrieved_at_utc": "2026-11-09T13:42:57.931413+00:00",
+      "latest_pending_retrieved_at_utc": "2026-12-04T21:49:58.395000+00:00",
+      "note": "Point-in-time discovery while collectors continue; old archives are not fully processed."
+    },
+    "formal_batch_inputs": {
+      "batch": "aq-live-20261204213746-ee47288d",
+      "snapshots": 200,
+      "by_source": {
+        "purpleair": 81,
+        "airnow": 119
+      },
+      "raw_bytes": 119165156,
+      "receipt_snapshots": 4,
+      "latest_by_source": {
+        "airnow": "2026-12-04T21:21:18.935262+00:00",
+        "purpleair": "2026-12-04T21:34:46.834000+00:00"
+      }
+    },
+    "natural_cron_execution": {
+      "name": "aq-live-sync-2zxv9",
+      "created_at_utc": "2026-12-04T21:50:04.325668Z",
+      "creator": "aq-scheduler@final-team-514205.iam.gserviceaccount.com"
+    }
+  },
+  "epa_2026": {
+    "status": "loaded",
+    "rows": 6988009,
+    "files": 50,
+    "by_pollutant": {
+      "42101": 368027,
+      "42401": 741160,
+      "42602": 805803,
+      "44201": 1906626,
+      "81102": 850829,
+      "88101": 1979862,
+      "88502": 335702
+    },
+    "replay": "unchanged",
+    "monthly_query_seconds": 0.3371995419729501,
+    "unknown_dimensions": {
+      "unknown_monitor": 6988009,
+      "unknown_site": 6988009
+    },
+    "history_checks": "output/warehouse/history_check.json",
+    "prior_year_backfill": "1990-2025 deferred"
+  },
+  "checks": {
+    "pytest_passed": 176,
+    "pytest_skipped": 4,
+    "terraform_mock_tests_passed": 23,
+    "ruff": "passed",
+    "image_python_315_smoke": "passed",
+    "epa_scd2": {
+      "status": "passed",
+      "versions": 4,
+      "replay": "unchanged",
+      "point_in_time": "passed",
+      "unknown_history": "passed",
+      "rollback": "passed",
+      "dst": "passed"
+    },
+    "pytest_seconds": 22.98,
+    "terraform_post_apply": "no_changes",
+    "private_keys_in_reviewable_outputs": false
+  },
+  "remaining_scope": [
+    "Archive backlog continues in bounded hourly batches",
+    "Silver deduplication, QC, hourly aggregation and correction",
+    "Historical dimension coverage requires effective-date evidence",
+    "EPA 1990-2025 backfill remains deferred",
+    "Operational monitoring/alerts and final shutdown are separate remaining work"
+  ]
+}

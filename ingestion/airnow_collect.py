@@ -361,6 +361,33 @@ def save_hour(
     return counts
 
 
+def archive_receipt(bucket, snapshot, artifact, prefix, run_id):
+    """Preserve retrieval order even when A → B → A reuses a content snapshot."""
+    name = (
+        f"{prefix}/_receipts/dt={snapshot.retrieved_at_utc:%Y-%m-%d}/"
+        f"hh={snapshot.retrieved_at_utc:%H}/{run_id}_{snapshot.hour:%Y%m%d%H}.json"
+    )
+    event = {
+        "hour": snapshot.hour.isoformat(),
+        "retrieved_at_utc": snapshot.retrieved_at_utc.isoformat(),
+        "raw_uri": artifact["raw_uri"],
+        "source_generation": artifact["source_generation"],
+        "source_last_modified": snapshot.last_modified,
+    }
+    payload = json.dumps(event, sort_keys=True)
+    blob = bucket.blob(name)
+    # List operations return metadata. The consumer verifies this cached body
+    # against the object's MD5 before avoiding a separate GET per receipt.
+    blob.metadata = {"receipt_json": payload}
+    blob.upload_from_string(
+        payload.encode(),
+        content_type="application/json",
+        if_generation_match=0,
+        checksum="crc32c",
+    )
+    return f"gs://{bucket.name}/{name}"
+
+
 def collect(conn, bucket, session, hours, bounds, prefix):
     report = {
         "run_id": str(uuid.uuid4()),
@@ -385,11 +412,15 @@ def collect(conn, bucket, session, hours, bounds, prefix):
             try:
                 snapshot = fetch_hour(session, hour)
                 artifact = archive_snapshot(bucket, snapshot, prefix)
+                receipt_uri = archive_receipt(
+                    bucket, snapshot, artifact, prefix, report["run_id"]
+                )
                 observations = parse_file(snapshot.content, hour, bounds)
                 counts = save_hour(conn, observations, snapshot, artifact, bounds)
                 item = {
                     "hour": hour.isoformat(),
                     **artifact,
+                    "receipt_uri": receipt_uri,
                     **counts,
                     "observations": len(observations),
                     "retrieved_at_utc": snapshot.retrieved_at_utc.isoformat(),

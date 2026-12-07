@@ -45,6 +45,14 @@ URI/generation and the time that the HTTP retrieval completed. The original
 source URL and HTTP Last-Modified/ETag are in object metadata; the run report
 also records retrieval time and Last-Modified per hour.
 
+The December 4 deployment additionally writes one immutable retrieval receipt
+per fetched hour under `raw/airnow/_receipts/`, after raw archival and before
+SQL parsing. The receipt pins the raw generation and retrieval time, preserving
+A → B → A revisions even when identical bytes reuse a prior raw object. Its
+JSON is cached in object metadata; Bronze discovery uses that cache only after
+matching it to the object's MD5. The end-to-end raw → Dataproc → Snowflake path
+is documented in [the Bronze runbook](live_bronze.md).
+
 The primary key is `(airnow_site_id, pollutant, observed_at_utc)`. Each hour is
 upserted in one transaction. The existing S05 trigger archives the previous
 concentration, unit, AQI, retrieval time, and raw provenance whenever the
@@ -134,12 +142,30 @@ python -m ingestion.airnow_verify --end-hour 2026-11-09T06:00:00Z \
   --hours 72 --report output/airnow/verification.json
 ```
 
-S14 can incrementally read `airnow_obs` using
-`(retrieved_at_utc, airnow_site_id, pollutant, observed_at_utc)` as the ordered
-watermark, including null withdrawals. S17 should join on overlapping UTC
+S14 reads immutable raw snapshots and receipts directly into separate Bronze
+tables, preserving full source geography and blank pollutant slots. Cloud SQL
+remains the operational Chicago-area store. S17 should join on overlapping UTC
 hours and distinguish raw concentration from NowCast AQI. Read the recorded
 GCS generation when reproducing any row. Revisions contain prior values;
 `superseded_at_utc` is the retrieval time of the replacement snapshot.
+
+## Receipt rollout — December 4, 2026
+
+Execution `aq-airnow-collect-8q6vr` successfully refetched the published 18:00
+and 19:00 UTC files: two receipts, 66 unchanged operational observations,
+zero failed hours. The immutable image and cloud logs are recorded under
+`output/live/deployment_20261204/`. The earlier manual run at 21:12 UTC
+requested the 20:00 file before its usual publication time and returned 404;
+that failed execution is retained as evidence. The normal `:40` hourly schedule
+is unchanged. When testing manually before `:35`, pass an explicitly published
+`--end-hour` rather than assuming every completed hour is already available.
+
+The subsequent normal `21:40 UTC` scheduled execution,
+`aq-airnow-collect-rm6zp`, also succeeded: all 72 hours, 2,423 operational
+observations (33 inserted, 2,390 unchanged), and zero errors. All 72 GCS
+receipt metadata checksums were independently verified, and the newest
+receipt's body and referenced raw generation matched. See
+`output/live/deployment_20261204/airnow_scheduled_verification.json`.
 
 ## Live acceptance — November 9, 2026
 

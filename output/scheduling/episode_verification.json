@@ -1,0 +1,8 @@
+{
+  "status": "verified",
+  "query_id": "01c8e065-010a-533d-0013-ceb20002fa8e",
+  "source_query_id": "01c8e063-010a-5382-0013-ceb20003737a",
+  "snapshot_sha256": "85a795b49838ee4605cb34c8e89338ff15ea9deed2502e4f37275611d151b0b8",
+  "episodes_verified": 78,
+  "verification_sql": "\nWITH source AS (SELECT * FROM TABLE(RESULT_SCAN('01c8e063-010a-5382-0013-ceb20003737a'))),\nshared_dates AS (\n    SELECT DISTINCT payload:LOCAL_DATE::DATE local_date\n    FROM source WHERE source='daily'\n),\nelevated AS (\n    SELECT payload:VENUE_KEY::VARCHAR venue_key,\n        payload:OBSERVED_HOUR_UTC::TIMESTAMP_NTZ hour_utc,\n        payload:PM25::DOUBLE concentration,\n        ROW_NUMBER() OVER (PARTITION BY venue_key ORDER BY hour_utc) AS sequence\n    FROM source JOIN shared_dates ON payload:LOCAL_DATE::DATE=local_date\n    WHERE source='hourly' AND concentration>35.0\n),\nruns AS (\n    SELECT venue_key, DATEADD(hour,-sequence,hour_utc) AS run_key,\n        MIN(hour_utc) start_utc, DATEADD(hour,1,MAX(hour_utc)) end_exclusive_utc,\n        COUNT(*) observed_hours, MAX(concentration) peak_pm25\n    FROM elevated GROUP BY 1,2\n)\nSELECT venue_key,start_utc,end_exclusive_utc,observed_hours,peak_pm25\nFROM runs ORDER BY venue_key,start_utc\n"
+}

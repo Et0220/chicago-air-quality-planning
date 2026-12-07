@@ -1,0 +1,5465 @@
+{
+  "metrics": [
+    {
+      "name": "projects/1071566625900/services/dataproc.googleapis.com/consumerQuotaMetrics/dataproc.googleapis.com%2Fautoscaling_operation_regional_requests",
+      "displayName": "Requests involving an autoscaling operation",
+      "consumerQuotaLimits": [
+        {
+          "name": "projects/1071566625900/services/dataproc.googleapis.com/consumerQuotaMetrics/dataproc.googleapis.com%2Fautoscaling_operation_regional_requests/limits/%2Fmin%2Fproject%2Fregion",
+          "unit": "1/min/{project}/{region}",
+          "metric": "dataproc.googleapis.com/autoscaling_operation_regional_requests",
+          "quotaBuckets": [
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400"
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "africa-south1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "asia-east1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "asia-east2"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "asia-northeast1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "asia-northeast2"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "asia-northeast3"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "asia-south1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "asia-south2"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "asia-southeast1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "asia-southeast2"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "asia-southeast3"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "australia-southeast1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "australia-southeast2"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-central2"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-north1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-north2"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-southwest1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-west10"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-west12"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-west1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-west2"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-west3"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-west4"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-west6"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-west8"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-west9"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "me-central1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "me-central2"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "me-west1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "northamerica-northeast1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "northamerica-northeast2"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "northamerica-south1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "southamerica-east1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "southamerica-west1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "us-central1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "us-east1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "us-east4"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "us-east5"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "us-south1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "us-west1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "us-west2"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "us-west3"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "us-west4"
+              }
+            }
+          ],
+          "supportedLocations": [
+            "africa-south1",
+            "asia-east1",
+            "asia-east2",
+            "asia-northeast1",
+            "asia-northeast2",
+            "asia-northeast3",
+            "asia-south1",
+            "asia-south2",
+            "asia-southeast1",
+            "asia-southeast2",
+            "asia-southeast3",
+            "australia-southeast1",
+            "australia-southeast2",
+            "europe-central2",
+            "europe-north1",
+            "europe-north2",
+            "europe-southwest1",
+            "europe-west1",
+            "europe-west10",
+            "europe-west12",
+            "europe-west2",
+            "europe-west3",
+            "europe-west4",
+            "europe-west6",
+            "europe-west8",
+            "europe-west9",
+            "me-central1",
+            "me-central2",
+            "me-west1",
+            "northamerica-northeast1",
+            "northamerica-northeast2",
+            "northamerica-south1",
+            "southamerica-east1",
+            "southamerica-west1",
+            "us-central1",
+            "us-east1",
+            "us-east4",
+            "us-east5",
+            "us-south1",
+            "us-west1",
+            "us-west2",
+            "us-west3",
+            "us-west4"
+          ]
+        }
+      ],
+      "metric": "dataproc.googleapis.com/autoscaling_operation_regional_requests"
+    },
+    {
+      "name": "projects/1071566625900/services/dataproc.googleapis.com/consumerQuotaMetrics/dataproc.googleapis.com%2Fbatch_operation_regional_requests",
+      "displayName": "Requests involving a batch operation",
+      "consumerQuotaLimits": [
+        {
+          "name": "projects/1071566625900/services/dataproc.googleapis.com/consumerQuotaMetrics/dataproc.googleapis.com%2Fbatch_operation_regional_requests/limits/%2Fmin%2Fproject%2Fregion",
+          "unit": "1/min/{project}/{region}",
+          "metric": "dataproc.googleapis.com/batch_operation_regional_requests",
+          "quotaBuckets": [
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200"
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "africa-south1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "asia-east1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "asia-east2"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "asia-northeast1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "asia-northeast2"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "asia-northeast3"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "asia-south1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "asia-south2"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "asia-southeast1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "asia-southeast2"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "asia-southeast3"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "australia-southeast1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "australia-southeast2"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-central2"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-north1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-north2"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-southwest1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-west10"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-west12"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-west1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-west2"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-west3"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-west4"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-west6"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-west8"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-west9"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "me-central1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "me-central2"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "me-west1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "northamerica-northeast1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "northamerica-northeast2"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "northamerica-south1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "southamerica-east1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "southamerica-west1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "us-central1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "us-east1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "us-east4"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "us-east5"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "us-south1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "us-west1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "us-west2"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "us-west3"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "us-west4"
+              }
+            }
+          ],
+          "supportedLocations": [
+            "africa-south1",
+            "asia-east1",
+            "asia-east2",
+            "asia-northeast1",
+            "asia-northeast2",
+            "asia-northeast3",
+            "asia-south1",
+            "asia-south2",
+            "asia-southeast1",
+            "asia-southeast2",
+            "asia-southeast3",
+            "australia-southeast1",
+            "australia-southeast2",
+            "europe-central2",
+            "europe-north1",
+            "europe-north2",
+            "europe-southwest1",
+            "europe-west1",
+            "europe-west10",
+            "europe-west12",
+            "europe-west2",
+            "europe-west3",
+            "europe-west4",
+            "europe-west6",
+            "europe-west8",
+            "europe-west9",
+            "me-central1",
+            "me-central2",
+            "me-west1",
+            "northamerica-northeast1",
+            "northamerica-northeast2",
+            "northamerica-south1",
+            "southamerica-east1",
+            "southamerica-west1",
+            "us-central1",
+            "us-east1",
+            "us-east4",
+            "us-east5",
+            "us-south1",
+            "us-west1",
+            "us-west2",
+            "us-west3",
+            "us-west4"
+          ]
+        }
+      ],
+      "metric": "dataproc.googleapis.com/batch_operation_regional_requests"
+    },
+    {
+      "name": "projects/1071566625900/services/dataproc.googleapis.com/consumerQuotaMetrics/dataproc.googleapis.com%2Fbatch_spark_application_read_requests",
+      "displayName": "Requests involving reading Spark Applications data for batches",
+      "consumerQuotaLimits": [
+        {
+          "name": "projects/1071566625900/services/dataproc.googleapis.com/consumerQuotaMetrics/dataproc.googleapis.com%2Fbatch_spark_application_read_requests/limits/%2Fmin%2Fproject%2Fregion",
+          "unit": "1/min/{project}/{region}",
+          "metric": "dataproc.googleapis.com/batch_spark_application_read_requests",
+          "quotaBuckets": [
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500"
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "africa-south1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-east1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-east2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-northeast1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-northeast2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-northeast3"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-south1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-south2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-southeast1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-southeast2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-southeast3"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "australia-southeast1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "australia-southeast2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-central2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-north1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-north2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-southwest1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west10"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west12"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west3"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west4"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west6"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west8"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west9"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "me-central1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "me-central2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "me-west1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "northamerica-northeast1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "northamerica-northeast2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "northamerica-south1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "southamerica-east1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "southamerica-west1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-central1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-east1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-east4"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-east5"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-south1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-west1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-west2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-west3"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-west4"
+              }
+            }
+          ],
+          "supportedLocations": [
+            "africa-south1",
+            "asia-east1",
+            "asia-east2",
+            "asia-northeast1",
+            "asia-northeast2",
+            "asia-northeast3",
+            "asia-south1",
+            "asia-south2",
+            "asia-southeast1",
+            "asia-southeast2",
+            "asia-southeast3",
+            "australia-southeast1",
+            "australia-southeast2",
+            "europe-central2",
+            "europe-north1",
+            "europe-north2",
+            "europe-southwest1",
+            "europe-west1",
+            "europe-west10",
+            "europe-west12",
+            "europe-west2",
+            "europe-west3",
+            "europe-west4",
+            "europe-west6",
+            "europe-west8",
+            "europe-west9",
+            "me-central1",
+            "me-central2",
+            "me-west1",
+            "northamerica-northeast1",
+            "northamerica-northeast2",
+            "northamerica-south1",
+            "southamerica-east1",
+            "southamerica-west1",
+            "us-central1",
+            "us-east1",
+            "us-east4",
+            "us-east5",
+            "us-south1",
+            "us-west1",
+            "us-west2",
+            "us-west3",
+            "us-west4"
+          ]
+        }
+      ],
+      "metric": "dataproc.googleapis.com/batch_spark_application_read_requests"
+    },
+    {
+      "name": "projects/1071566625900/services/dataproc.googleapis.com/consumerQuotaMetrics/dataproc.googleapis.com%2Fbatch_spark_application_write_requests",
+      "displayName": "Requests involving collecting Spark Applications data for batches",
+      "consumerQuotaLimits": [
+        {
+          "name": "projects/1071566625900/services/dataproc.googleapis.com/consumerQuotaMetrics/dataproc.googleapis.com%2Fbatch_spark_application_write_requests/limits/%2Fmin%2Fproject%2Fregion",
+          "unit": "1/min/{project}/{region}",
+          "metric": "dataproc.googleapis.com/batch_spark_application_write_requests",
+          "quotaBuckets": [
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000"
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "africa-south1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "asia-east1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "asia-east2"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "asia-northeast1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "asia-northeast2"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "asia-northeast3"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "asia-south1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "asia-south2"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "asia-southeast1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "asia-southeast2"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "asia-southeast3"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "australia-southeast1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "australia-southeast2"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-central2"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-north1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-north2"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-southwest1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-west10"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-west12"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-west1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-west2"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-west3"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-west4"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-west6"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-west8"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-west9"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "me-central1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "me-central2"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "me-west1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "northamerica-northeast1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "northamerica-northeast2"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "northamerica-south1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "southamerica-east1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "southamerica-west1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "us-central1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "us-east1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "us-east4"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "us-east5"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "us-south1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "us-west1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "us-west2"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "us-west3"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "us-west4"
+              }
+            }
+          ],
+          "supportedLocations": [
+            "africa-south1",
+            "asia-east1",
+            "asia-east2",
+            "asia-northeast1",
+            "asia-northeast2",
+            "asia-northeast3",
+            "asia-south1",
+            "asia-south2",
+            "asia-southeast1",
+            "asia-southeast2",
+            "asia-southeast3",
+            "australia-southeast1",
+            "australia-southeast2",
+            "europe-central2",
+            "europe-north1",
+            "europe-north2",
+            "europe-southwest1",
+            "europe-west1",
+            "europe-west10",
+            "europe-west12",
+            "europe-west2",
+            "europe-west3",
+            "europe-west4",
+            "europe-west6",
+            "europe-west8",
+            "europe-west9",
+            "me-central1",
+            "me-central2",
+            "me-west1",
+            "northamerica-northeast1",
+            "northamerica-northeast2",
+            "northamerica-south1",
+            "southamerica-east1",
+            "southamerica-west1",
+            "us-central1",
+            "us-east1",
+            "us-east4",
+            "us-east5",
+            "us-south1",
+            "us-west1",
+            "us-west2",
+            "us-west3",
+            "us-west4"
+          ]
+        }
+      ],
+      "metric": "dataproc.googleapis.com/batch_spark_application_write_requests"
+    },
+    {
+      "name": "projects/1071566625900/services/dataproc.googleapis.com/consumerQuotaMetrics/dataproc.googleapis.com%2Fcluster_operation_regional_requests",
+      "displayName": "Requests involving a cluster operation",
+      "consumerQuotaLimits": [
+        {
+          "name": "projects/1071566625900/services/dataproc.googleapis.com/consumerQuotaMetrics/dataproc.googleapis.com%2Fcluster_operation_regional_requests/limits/%2Fmin%2Fproject%2Fregion",
+          "unit": "1/min/{project}/{region}",
+          "metric": "dataproc.googleapis.com/cluster_operation_regional_requests",
+          "quotaBuckets": [
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200"
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "africa-south1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "asia-east1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "asia-east2"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "asia-northeast1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "asia-northeast2"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "asia-northeast3"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "asia-south1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "asia-south2"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "asia-southeast1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "asia-southeast2"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "asia-southeast3"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "australia-southeast1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "australia-southeast2"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-central2"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-north1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-north2"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-southwest1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-west10"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-west12"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-west1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-west2"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-west3"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-west4"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-west6"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-west8"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-west9"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "me-central1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "me-central2"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "me-west1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "northamerica-northeast1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "northamerica-northeast2"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "northamerica-south1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "southamerica-east1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "southamerica-west1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "us-central1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "us-east1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "us-east4"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "us-east5"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "us-south1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "us-west1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "us-west2"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "us-west3"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "us-west4"
+              }
+            }
+          ],
+          "supportedLocations": [
+            "africa-south1",
+            "asia-east1",
+            "asia-east2",
+            "asia-northeast1",
+            "asia-northeast2",
+            "asia-northeast3",
+            "asia-south1",
+            "asia-south2",
+            "asia-southeast1",
+            "asia-southeast2",
+            "asia-southeast3",
+            "australia-southeast1",
+            "australia-southeast2",
+            "europe-central2",
+            "europe-north1",
+            "europe-north2",
+            "europe-southwest1",
+            "europe-west1",
+            "europe-west10",
+            "europe-west12",
+            "europe-west2",
+            "europe-west3",
+            "europe-west4",
+            "europe-west6",
+            "europe-west8",
+            "europe-west9",
+            "me-central1",
+            "me-central2",
+            "me-west1",
+            "northamerica-northeast1",
+            "northamerica-northeast2",
+            "northamerica-south1",
+            "southamerica-east1",
+            "southamerica-west1",
+            "us-central1",
+            "us-east1",
+            "us-east4",
+            "us-east5",
+            "us-south1",
+            "us-west1",
+            "us-west2",
+            "us-west3",
+            "us-west4"
+          ]
+        }
+      ],
+      "metric": "dataproc.googleapis.com/cluster_operation_regional_requests"
+    },
+    {
+      "name": "projects/1071566625900/services/dataproc.googleapis.com/consumerQuotaMetrics/dataproc.googleapis.com%2Fcompute_tuning_config_requests",
+      "displayName": "Requests involving computing tuning configurations for batches",
+      "consumerQuotaLimits": [
+        {
+          "name": "projects/1071566625900/services/dataproc.googleapis.com/consumerQuotaMetrics/dataproc.googleapis.com%2Fcompute_tuning_config_requests/limits/%2Fmin%2Fproject%2Fregion",
+          "unit": "1/min/{project}/{region}",
+          "metric": "dataproc.googleapis.com/compute_tuning_config_requests",
+          "quotaBuckets": [
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000"
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "africa-south1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "asia-east1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "asia-east2"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "asia-northeast1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "asia-northeast2"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "asia-northeast3"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "asia-south1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "asia-south2"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "asia-southeast1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "asia-southeast2"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "asia-southeast3"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "australia-southeast1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "australia-southeast2"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-central2"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-north1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-north2"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-southwest1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-west10"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-west12"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-west1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-west2"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-west3"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-west4"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-west6"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-west8"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-west9"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "me-central1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "me-central2"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "me-west1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "northamerica-northeast1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "northamerica-northeast2"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "northamerica-south1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "southamerica-east1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "southamerica-west1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "us-central1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "us-east1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "us-east4"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "us-east5"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "us-south1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "us-west1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "us-west2"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "us-west3"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "us-west4"
+              }
+            }
+          ],
+          "supportedLocations": [
+            "africa-south1",
+            "asia-east1",
+            "asia-east2",
+            "asia-northeast1",
+            "asia-northeast2",
+            "asia-northeast3",
+            "asia-south1",
+            "asia-south2",
+            "asia-southeast1",
+            "asia-southeast2",
+            "asia-southeast3",
+            "australia-southeast1",
+            "australia-southeast2",
+            "europe-central2",
+            "europe-north1",
+            "europe-north2",
+            "europe-southwest1",
+            "europe-west1",
+            "europe-west10",
+            "europe-west12",
+            "europe-west2",
+            "europe-west3",
+            "europe-west4",
+            "europe-west6",
+            "europe-west8",
+            "europe-west9",
+            "me-central1",
+            "me-central2",
+            "me-west1",
+            "northamerica-northeast1",
+            "northamerica-northeast2",
+            "northamerica-south1",
+            "southamerica-east1",
+            "southamerica-west1",
+            "us-central1",
+            "us-east1",
+            "us-east4",
+            "us-east5",
+            "us-south1",
+            "us-west1",
+            "us-west2",
+            "us-west3",
+            "us-west4"
+          ]
+        }
+      ],
+      "metric": "dataproc.googleapis.com/compute_tuning_config_requests"
+    },
+    {
+      "name": "projects/1071566625900/services/dataproc.googleapis.com/consumerQuotaMetrics/dataproc.googleapis.com%2Fdata_compute_units",
+      "displayName": "Data Compute Units",
+      "consumerQuotaLimits": [
+        {
+          "name": "projects/1071566625900/services/dataproc.googleapis.com/consumerQuotaMetrics/dataproc.googleapis.com%2Fdata_compute_units/limits/%2Fproject%2Fregion",
+          "unit": "1/{project}/{region}",
+          "isPrecise": true,
+          "metric": "dataproc.googleapis.com/data_compute_units",
+          "quotaBuckets": [
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30"
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "africa-south1"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "asia-east1"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "asia-east2"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "asia-northeast1"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "asia-northeast2"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "asia-northeast3"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "asia-south1"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "asia-south2"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "asia-southeast1"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "asia-southeast2"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "asia-southeast3"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "australia-southeast1"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "australia-southeast2"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "europe-central2"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "europe-north1"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "europe-north2"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "europe-southwest1"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "europe-west10"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "europe-west12"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "europe-west1"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "europe-west2"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "europe-west3"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "europe-west4"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "europe-west6"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "europe-west8"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "europe-west9"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "me-central1"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "me-central2"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "me-west1"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "northamerica-northeast1"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "northamerica-northeast2"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "northamerica-south1"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "southamerica-east1"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "southamerica-west1"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "us-central1"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "us-east1"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "us-east4"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "us-east5"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "us-south1"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "us-west1"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "us-west2"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "us-west3"
+              }
+            },
+            {
+              "effectiveLimit": "30",
+              "defaultLimit": "30",
+              "dimensions": {
+                "region": "us-west4"
+              }
+            }
+          ],
+          "supportedLocations": [
+            "africa-south1",
+            "asia-east1",
+            "asia-east2",
+            "asia-northeast1",
+            "asia-northeast2",
+            "asia-northeast3",
+            "asia-south1",
+            "asia-south2",
+            "asia-southeast1",
+            "asia-southeast2",
+            "asia-southeast3",
+            "australia-southeast1",
+            "australia-southeast2",
+            "europe-central2",
+            "europe-north1",
+            "europe-north2",
+            "europe-southwest1",
+            "europe-west1",
+            "europe-west10",
+            "europe-west12",
+            "europe-west2",
+            "europe-west3",
+            "europe-west4",
+            "europe-west6",
+            "europe-west8",
+            "europe-west9",
+            "me-central1",
+            "me-central2",
+            "me-west1",
+            "northamerica-northeast1",
+            "northamerica-northeast2",
+            "northamerica-south1",
+            "southamerica-east1",
+            "southamerica-west1",
+            "us-central1",
+            "us-east1",
+            "us-east4",
+            "us-east5",
+            "us-south1",
+            "us-west1",
+            "us-west2",
+            "us-west3",
+            "us-west4"
+          ]
+        }
+      ],
+      "metric": "dataproc.googleapis.com/data_compute_units"
+    },
+    {
+      "name": "projects/1071566625900/services/dataproc.googleapis.com/consumerQuotaMetrics/dataproc.googleapis.com%2Fdefault_regional_requests",
+      "displayName": "Requests",
+      "consumerQuotaLimits": [
+        {
+          "name": "projects/1071566625900/services/dataproc.googleapis.com/consumerQuotaMetrics/dataproc.googleapis.com%2Fdefault_regional_requests/limits/%2Fmin%2Fproject%2Fregion",
+          "unit": "1/min/{project}/{region}",
+          "metric": "dataproc.googleapis.com/default_regional_requests",
+          "quotaBuckets": [
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500"
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "africa-south1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-east1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-east2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-northeast1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-northeast2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-northeast3"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-south1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-south2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-southeast1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-southeast2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-southeast3"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "australia-southeast1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "australia-southeast2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-central2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-north1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-north2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-southwest1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west10"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west12"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west3"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west4"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west6"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west8"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west9"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "me-central1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "me-central2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "me-west1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "northamerica-northeast1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "northamerica-northeast2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "northamerica-south1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "southamerica-east1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "southamerica-west1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-central1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-east1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-east4"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-east5"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-south1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-west1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-west2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-west3"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-west4"
+              }
+            }
+          ],
+          "supportedLocations": [
+            "africa-south1",
+            "asia-east1",
+            "asia-east2",
+            "asia-northeast1",
+            "asia-northeast2",
+            "asia-northeast3",
+            "asia-south1",
+            "asia-south2",
+            "asia-southeast1",
+            "asia-southeast2",
+            "asia-southeast3",
+            "australia-southeast1",
+            "australia-southeast2",
+            "europe-central2",
+            "europe-north1",
+            "europe-north2",
+            "europe-southwest1",
+            "europe-west1",
+            "europe-west10",
+            "europe-west12",
+            "europe-west2",
+            "europe-west3",
+            "europe-west4",
+            "europe-west6",
+            "europe-west8",
+            "europe-west9",
+            "me-central1",
+            "me-central2",
+            "me-west1",
+            "northamerica-northeast1",
+            "northamerica-northeast2",
+            "northamerica-south1",
+            "southamerica-east1",
+            "southamerica-west1",
+            "us-central1",
+            "us-east1",
+            "us-east4",
+            "us-east5",
+            "us-south1",
+            "us-west1",
+            "us-west2",
+            "us-west3",
+            "us-west4"
+          ]
+        }
+      ],
+      "metric": "dataproc.googleapis.com/default_regional_requests"
+    },
+    {
+      "name": "projects/1071566625900/services/dataproc.googleapis.com/consumerQuotaMetrics/dataproc.googleapis.com%2Fget_job_regional_requests",
+      "displayName": "GetJob requests",
+      "consumerQuotaLimits": [
+        {
+          "name": "projects/1071566625900/services/dataproc.googleapis.com/consumerQuotaMetrics/dataproc.googleapis.com%2Fget_job_regional_requests/limits/%2Fmin%2Fproject%2Fregion",
+          "unit": "1/min/{project}/{region}",
+          "metric": "dataproc.googleapis.com/get_job_regional_requests",
+          "quotaBuckets": [
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500"
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "africa-south1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-east1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-east2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-northeast1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-northeast2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-northeast3"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-south1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-south2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-southeast1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-southeast2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-southeast3"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "australia-southeast1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "australia-southeast2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-central2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-north1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-north2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-southwest1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west10"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west12"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west3"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west4"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west6"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west8"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west9"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "me-central1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "me-central2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "me-west1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "northamerica-northeast1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "northamerica-northeast2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "northamerica-south1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "southamerica-east1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "southamerica-west1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-central1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-east1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-east4"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-east5"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-south1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-west1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-west2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-west3"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-west4"
+              }
+            }
+          ],
+          "supportedLocations": [
+            "africa-south1",
+            "asia-east1",
+            "asia-east2",
+            "asia-northeast1",
+            "asia-northeast2",
+            "asia-northeast3",
+            "asia-south1",
+            "asia-south2",
+            "asia-southeast1",
+            "asia-southeast2",
+            "asia-southeast3",
+            "australia-southeast1",
+            "australia-southeast2",
+            "europe-central2",
+            "europe-north1",
+            "europe-north2",
+            "europe-southwest1",
+            "europe-west1",
+            "europe-west10",
+            "europe-west12",
+            "europe-west2",
+            "europe-west3",
+            "europe-west4",
+            "europe-west6",
+            "europe-west8",
+            "europe-west9",
+            "me-central1",
+            "me-central2",
+            "me-west1",
+            "northamerica-northeast1",
+            "northamerica-northeast2",
+            "northamerica-south1",
+            "southamerica-east1",
+            "southamerica-west1",
+            "us-central1",
+            "us-east1",
+            "us-east4",
+            "us-east5",
+            "us-south1",
+            "us-west1",
+            "us-west2",
+            "us-west3",
+            "us-west4"
+          ]
+        }
+      ],
+      "metric": "dataproc.googleapis.com/get_job_regional_requests"
+    },
+    {
+      "name": "projects/1071566625900/services/dataproc.googleapis.com/consumerQuotaMetrics/dataproc.googleapis.com%2Fjob_operation_regional_requests",
+      "displayName": "Requests involving a job operation",
+      "consumerQuotaLimits": [
+        {
+          "name": "projects/1071566625900/services/dataproc.googleapis.com/consumerQuotaMetrics/dataproc.googleapis.com%2Fjob_operation_regional_requests/limits/%2Fmin%2Fproject%2Fregion",
+          "unit": "1/min/{project}/{region}",
+          "metric": "dataproc.googleapis.com/job_operation_regional_requests",
+          "quotaBuckets": [
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400"
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "africa-south1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "asia-east1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "asia-east2"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "asia-northeast1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "asia-northeast2"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "asia-northeast3"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "asia-south1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "asia-south2"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "asia-southeast1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "asia-southeast2"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "asia-southeast3"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "australia-southeast1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "australia-southeast2"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-central2"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-north1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-north2"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-southwest1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-west10"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-west12"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-west1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-west2"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-west3"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-west4"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-west6"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-west8"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-west9"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "me-central1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "me-central2"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "me-west1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "northamerica-northeast1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "northamerica-northeast2"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "northamerica-south1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "southamerica-east1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "southamerica-west1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "us-central1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "us-east1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "us-east4"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "us-east5"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "us-south1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "us-west1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "us-west2"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "us-west3"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "us-west4"
+              }
+            }
+          ],
+          "supportedLocations": [
+            "africa-south1",
+            "asia-east1",
+            "asia-east2",
+            "asia-northeast1",
+            "asia-northeast2",
+            "asia-northeast3",
+            "asia-south1",
+            "asia-south2",
+            "asia-southeast1",
+            "asia-southeast2",
+            "asia-southeast3",
+            "australia-southeast1",
+            "australia-southeast2",
+            "europe-central2",
+            "europe-north1",
+            "europe-north2",
+            "europe-southwest1",
+            "europe-west1",
+            "europe-west10",
+            "europe-west12",
+            "europe-west2",
+            "europe-west3",
+            "europe-west4",
+            "europe-west6",
+            "europe-west8",
+            "europe-west9",
+            "me-central1",
+            "me-central2",
+            "me-west1",
+            "northamerica-northeast1",
+            "northamerica-northeast2",
+            "northamerica-south1",
+            "southamerica-east1",
+            "southamerica-west1",
+            "us-central1",
+            "us-east1",
+            "us-east4",
+            "us-east5",
+            "us-south1",
+            "us-west1",
+            "us-west2",
+            "us-west3",
+            "us-west4"
+          ]
+        }
+      ],
+      "metric": "dataproc.googleapis.com/job_operation_regional_requests"
+    },
+    {
+      "name": "projects/1071566625900/services/dataproc.googleapis.com/consumerQuotaMetrics/dataproc.googleapis.com%2Fnodegroup_operation_regional_requests",
+      "displayName": "Requests involving a node group operation",
+      "consumerQuotaLimits": [
+        {
+          "name": "projects/1071566625900/services/dataproc.googleapis.com/consumerQuotaMetrics/dataproc.googleapis.com%2Fnodegroup_operation_regional_requests/limits/%2Fmin%2Fproject%2Fregion",
+          "unit": "1/min/{project}/{region}",
+          "metric": "dataproc.googleapis.com/nodegroup_operation_regional_requests",
+          "quotaBuckets": [
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600"
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "africa-south1"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "asia-east1"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "asia-east2"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "asia-northeast1"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "asia-northeast2"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "asia-northeast3"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "asia-south1"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "asia-south2"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "asia-southeast1"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "asia-southeast2"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "asia-southeast3"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "australia-southeast1"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "australia-southeast2"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "europe-central2"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "europe-north1"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "europe-north2"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "europe-southwest1"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "europe-west10"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "europe-west12"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "europe-west1"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "europe-west2"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "europe-west3"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "europe-west4"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "europe-west6"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "europe-west8"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "europe-west9"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "me-central1"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "me-central2"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "me-west1"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "northamerica-northeast1"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "northamerica-northeast2"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "northamerica-south1"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "southamerica-east1"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "southamerica-west1"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "us-central1"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "us-east1"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "us-east4"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "us-east5"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "us-south1"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "us-west1"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "us-west2"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "us-west3"
+              }
+            },
+            {
+              "effectiveLimit": "600",
+              "defaultLimit": "600",
+              "dimensions": {
+                "region": "us-west4"
+              }
+            }
+          ],
+          "supportedLocations": [
+            "africa-south1",
+            "asia-east1",
+            "asia-east2",
+            "asia-northeast1",
+            "asia-northeast2",
+            "asia-northeast3",
+            "asia-south1",
+            "asia-south2",
+            "asia-southeast1",
+            "asia-southeast2",
+            "asia-southeast3",
+            "australia-southeast1",
+            "australia-southeast2",
+            "europe-central2",
+            "europe-north1",
+            "europe-north2",
+            "europe-southwest1",
+            "europe-west1",
+            "europe-west10",
+            "europe-west12",
+            "europe-west2",
+            "europe-west3",
+            "europe-west4",
+            "europe-west6",
+            "europe-west8",
+            "europe-west9",
+            "me-central1",
+            "me-central2",
+            "me-west1",
+            "northamerica-northeast1",
+            "northamerica-northeast2",
+            "northamerica-south1",
+            "southamerica-east1",
+            "southamerica-west1",
+            "us-central1",
+            "us-east1",
+            "us-east4",
+            "us-east5",
+            "us-south1",
+            "us-west1",
+            "us-west2",
+            "us-west3",
+            "us-west4"
+          ]
+        }
+      ],
+      "metric": "dataproc.googleapis.com/nodegroup_operation_regional_requests"
+    },
+    {
+      "name": "projects/1071566625900/services/dataproc.googleapis.com/consumerQuotaMetrics/dataproc.googleapis.com%2Fsession_operation_regional_requests",
+      "displayName": "Requests involving a session operation",
+      "consumerQuotaLimits": [
+        {
+          "name": "projects/1071566625900/services/dataproc.googleapis.com/consumerQuotaMetrics/dataproc.googleapis.com%2Fsession_operation_regional_requests/limits/%2Fmin%2Fproject%2Fregion",
+          "unit": "1/min/{project}/{region}",
+          "metric": "dataproc.googleapis.com/session_operation_regional_requests",
+          "quotaBuckets": [
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200"
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "africa-south1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "asia-east1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "asia-east2"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "asia-northeast1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "asia-northeast2"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "asia-northeast3"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "asia-south1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "asia-south2"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "asia-southeast1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "asia-southeast2"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "asia-southeast3"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "australia-southeast1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "australia-southeast2"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-central2"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-north1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-north2"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-southwest1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-west10"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-west12"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-west1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-west2"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-west3"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-west4"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-west6"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-west8"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "europe-west9"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "me-central1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "me-central2"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "me-west1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "northamerica-northeast1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "northamerica-northeast2"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "northamerica-south1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "southamerica-east1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "southamerica-west1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "us-central1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "us-east1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "us-east4"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "us-east5"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "us-south1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "us-west1"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "us-west2"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "us-west3"
+              }
+            },
+            {
+              "effectiveLimit": "200",
+              "defaultLimit": "200",
+              "dimensions": {
+                "region": "us-west4"
+              }
+            }
+          ],
+          "supportedLocations": [
+            "africa-south1",
+            "asia-east1",
+            "asia-east2",
+            "asia-northeast1",
+            "asia-northeast2",
+            "asia-northeast3",
+            "asia-south1",
+            "asia-south2",
+            "asia-southeast1",
+            "asia-southeast2",
+            "asia-southeast3",
+            "australia-southeast1",
+            "australia-southeast2",
+            "europe-central2",
+            "europe-north1",
+            "europe-north2",
+            "europe-southwest1",
+            "europe-west1",
+            "europe-west10",
+            "europe-west12",
+            "europe-west2",
+            "europe-west3",
+            "europe-west4",
+            "europe-west6",
+            "europe-west8",
+            "europe-west9",
+            "me-central1",
+            "me-central2",
+            "me-west1",
+            "northamerica-northeast1",
+            "northamerica-northeast2",
+            "northamerica-south1",
+            "southamerica-east1",
+            "southamerica-west1",
+            "us-central1",
+            "us-east1",
+            "us-east4",
+            "us-east5",
+            "us-south1",
+            "us-west1",
+            "us-west2",
+            "us-west3",
+            "us-west4"
+          ]
+        }
+      ],
+      "metric": "dataproc.googleapis.com/session_operation_regional_requests"
+    },
+    {
+      "name": "projects/1071566625900/services/dataproc.googleapis.com/consumerQuotaMetrics/dataproc.googleapis.com%2Fsession_spark_application_read_requests",
+      "displayName": "Requests involving reading Spark Applications data for sessions",
+      "consumerQuotaLimits": [
+        {
+          "name": "projects/1071566625900/services/dataproc.googleapis.com/consumerQuotaMetrics/dataproc.googleapis.com%2Fsession_spark_application_read_requests/limits/%2Fmin%2Fproject%2Fregion",
+          "unit": "1/min/{project}/{region}",
+          "metric": "dataproc.googleapis.com/session_spark_application_read_requests",
+          "quotaBuckets": [
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500"
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "africa-south1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-east1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-east2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-northeast1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-northeast2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-northeast3"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-south1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-south2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-southeast1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-southeast2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "asia-southeast3"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "australia-southeast1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "australia-southeast2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-central2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-north1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-north2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-southwest1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west10"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west12"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west3"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west4"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west6"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west8"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "europe-west9"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "me-central1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "me-central2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "me-west1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "northamerica-northeast1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "northamerica-northeast2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "northamerica-south1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "southamerica-east1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "southamerica-west1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-central1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-east1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-east4"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-east5"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-south1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-west1"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-west2"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-west3"
+              }
+            },
+            {
+              "effectiveLimit": "7500",
+              "defaultLimit": "7500",
+              "dimensions": {
+                "region": "us-west4"
+              }
+            }
+          ],
+          "supportedLocations": [
+            "africa-south1",
+            "asia-east1",
+            "asia-east2",
+            "asia-northeast1",
+            "asia-northeast2",
+            "asia-northeast3",
+            "asia-south1",
+            "asia-south2",
+            "asia-southeast1",
+            "asia-southeast2",
+            "asia-southeast3",
+            "australia-southeast1",
+            "australia-southeast2",
+            "europe-central2",
+            "europe-north1",
+            "europe-north2",
+            "europe-southwest1",
+            "europe-west1",
+            "europe-west10",
+            "europe-west12",
+            "europe-west2",
+            "europe-west3",
+            "europe-west4",
+            "europe-west6",
+            "europe-west8",
+            "europe-west9",
+            "me-central1",
+            "me-central2",
+            "me-west1",
+            "northamerica-northeast1",
+            "northamerica-northeast2",
+            "northamerica-south1",
+            "southamerica-east1",
+            "southamerica-west1",
+            "us-central1",
+            "us-east1",
+            "us-east4",
+            "us-east5",
+            "us-south1",
+            "us-west1",
+            "us-west2",
+            "us-west3",
+            "us-west4"
+          ]
+        }
+      ],
+      "metric": "dataproc.googleapis.com/session_spark_application_read_requests"
+    },
+    {
+      "name": "projects/1071566625900/services/dataproc.googleapis.com/consumerQuotaMetrics/dataproc.googleapis.com%2Fsession_spark_application_write_requests",
+      "displayName": "Requests involving collecting Spark Applications data for sessions",
+      "consumerQuotaLimits": [
+        {
+          "name": "projects/1071566625900/services/dataproc.googleapis.com/consumerQuotaMetrics/dataproc.googleapis.com%2Fsession_spark_application_write_requests/limits/%2Fmin%2Fproject%2Fregion",
+          "unit": "1/min/{project}/{region}",
+          "metric": "dataproc.googleapis.com/session_spark_application_write_requests",
+          "quotaBuckets": [
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000"
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "africa-south1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "asia-east1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "asia-east2"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "asia-northeast1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "asia-northeast2"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "asia-northeast3"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "asia-south1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "asia-south2"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "asia-southeast1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "asia-southeast2"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "asia-southeast3"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "australia-southeast1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "australia-southeast2"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-central2"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-north1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-north2"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-southwest1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-west10"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-west12"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-west1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-west2"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-west3"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-west4"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-west6"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-west8"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "europe-west9"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "me-central1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "me-central2"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "me-west1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "northamerica-northeast1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "northamerica-northeast2"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "northamerica-south1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "southamerica-east1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "southamerica-west1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "us-central1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "us-east1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "us-east4"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "us-east5"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "us-south1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "us-west1"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "us-west2"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "us-west3"
+              }
+            },
+            {
+              "effectiveLimit": "60000",
+              "defaultLimit": "60000",
+              "dimensions": {
+                "region": "us-west4"
+              }
+            }
+          ],
+          "supportedLocations": [
+            "africa-south1",
+            "asia-east1",
+            "asia-east2",
+            "asia-northeast1",
+            "asia-northeast2",
+            "asia-northeast3",
+            "asia-south1",
+            "asia-south2",
+            "asia-southeast1",
+            "asia-southeast2",
+            "asia-southeast3",
+            "australia-southeast1",
+            "australia-southeast2",
+            "europe-central2",
+            "europe-north1",
+            "europe-north2",
+            "europe-southwest1",
+            "europe-west1",
+            "europe-west10",
+            "europe-west12",
+            "europe-west2",
+            "europe-west3",
+            "europe-west4",
+            "europe-west6",
+            "europe-west8",
+            "europe-west9",
+            "me-central1",
+            "me-central2",
+            "me-west1",
+            "northamerica-northeast1",
+            "northamerica-northeast2",
+            "northamerica-south1",
+            "southamerica-east1",
+            "southamerica-west1",
+            "us-central1",
+            "us-east1",
+            "us-east4",
+            "us-east5",
+            "us-south1",
+            "us-west1",
+            "us-west2",
+            "us-west3",
+            "us-west4"
+          ]
+        }
+      ],
+      "metric": "dataproc.googleapis.com/session_spark_application_write_requests"
+    },
+    {
+      "name": "projects/1071566625900/services/dataproc.googleapis.com/consumerQuotaMetrics/dataproc.googleapis.com%2Fworkflow_operation_regional_requests",
+      "displayName": "Requests involving a workflow operation",
+      "consumerQuotaLimits": [
+        {
+          "name": "projects/1071566625900/services/dataproc.googleapis.com/consumerQuotaMetrics/dataproc.googleapis.com%2Fworkflow_operation_regional_requests/limits/%2Fmin%2Fproject%2Fregion",
+          "unit": "1/min/{project}/{region}",
+          "metric": "dataproc.googleapis.com/workflow_operation_regional_requests",
+          "quotaBuckets": [
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400"
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "africa-south1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "asia-east1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "asia-east2"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "asia-northeast1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "asia-northeast2"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "asia-northeast3"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "asia-south1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "asia-south2"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "asia-southeast1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "asia-southeast2"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "asia-southeast3"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "australia-southeast1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "australia-southeast2"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-central2"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-north1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-north2"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-southwest1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-west10"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-west12"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-west1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-west2"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-west3"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-west4"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-west6"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-west8"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "europe-west9"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "me-central1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "me-central2"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "me-west1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "northamerica-northeast1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "northamerica-northeast2"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "northamerica-south1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "southamerica-east1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "southamerica-west1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "us-central1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "us-east1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "us-east4"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "us-east5"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "us-south1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "us-west1"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "us-west2"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "us-west3"
+              }
+            },
+            {
+              "effectiveLimit": "400",
+              "defaultLimit": "400",
+              "dimensions": {
+                "region": "us-west4"
+              }
+            }
+          ],
+          "supportedLocations": [
+            "africa-south1",
+            "asia-east1",
+            "asia-east2",
+            "asia-northeast1",
+            "asia-northeast2",
+            "asia-northeast3",
+            "asia-south1",
+            "asia-south2",
+            "asia-southeast1",
+            "asia-southeast2",
+            "asia-southeast3",
+            "australia-southeast1",
+            "australia-southeast2",
+            "europe-central2",
+            "europe-north1",
+            "europe-north2",
+            "europe-southwest1",
+            "europe-west1",
+            "europe-west10",
+            "europe-west12",
+            "europe-west2",
+            "europe-west3",
+            "europe-west4",
+            "europe-west6",
+            "europe-west8",
+            "europe-west9",
+            "me-central1",
+            "me-central2",
+            "me-west1",
+            "northamerica-northeast1",
+            "northamerica-northeast2",
+            "northamerica-south1",
+            "southamerica-east1",
+            "southamerica-west1",
+            "us-central1",
+            "us-east1",
+            "us-east4",
+            "us-east5",
+            "us-south1",
+            "us-west1",
+            "us-west2",
+            "us-west3",
+            "us-west4"
+          ]
+        }
+      ],
+      "metric": "dataproc.googleapis.com/workflow_operation_regional_requests"
+    }
+  ]
+}

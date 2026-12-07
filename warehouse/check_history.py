@@ -8,6 +8,7 @@ import sqlparse
 
 from spark.cloud_epa import save
 from warehouse.connection import connect, environment, settings
+from warehouse.load import apply_reference_history
 from warehouse.model import DIMENSIONS
 from warehouse.scd import event
 from warehouse.sql import ROOT, desired_versions_sql, render
@@ -64,8 +65,22 @@ def check(config):
                 )
             for kind in DIMENSIONS:
                 cur.execute(desired_versions_sql(kind))
+            cur.execute("""INSERT INTO fact_epa_hourly
+                (monitor_key,observed_hour_utc,site_sk,monitor_sk,s12_batch,
+                commit_generation,parquet_uri,parquet_generation,loaded_at_utc)
+                VALUES ('synthetic','2026-01-02 13:00:00','0','0','fixture',
+                '1','fixture','1',SYSDATE())""")
             cur.execute("BEGIN")
-            cur.execute("CALL apply_dimension_events()")
+            assert apply_reference_history(cur) == {
+                "new_reference_events": 5,
+                "historical_rekey_performed": True,
+            }
+            assert (
+                cur.execute(
+                    "SELECT COUNT(*) FROM fact_epa_hourly WHERE monitor_sk <> '0'"
+                ).fetchone()[0]
+                == 1
+            )
             cur.execute("ROLLBACK")
             assert (
                 cur.execute(
@@ -73,11 +88,18 @@ def check(config):
                 ).fetchone()[0]
                 == 0
             )
-            for _ in range(2):
+            assert (
+                cur.execute("SELECT monitor_sk FROM fact_epa_hourly").fetchone()[0]
+                == "0"
+            )
+            for replay in range(2):
                 for kind in DIMENSIONS:
                     cur.execute(desired_versions_sql(kind))
                 cur.execute("BEGIN")
-                cur.execute("CALL apply_dimension_events()")
+                assert apply_reference_history(cur) == {
+                    "new_reference_events": 0 if replay else 5,
+                    "historical_rekey_performed": not replay,
+                }
                 cur.execute("COMMIT")
             rows = cur.execute("""SELECT latitude,method_code,status,is_current
                 FROM dim_monitor WHERE monitor_key='synthetic'
@@ -106,6 +128,40 @@ def check(config):
                 DATEDIFF('MINUTE',utc,CONVERT_TIMEZONE('UTC','America/Chicago',utc))
                 FROM hours ORDER BY utc""").fetchall()
             assert dst == [(1, -300), (1, -360)]
+            late = event(
+                "monitor",
+                "synthetic",
+                "2026-01-02T12:00:00Z",
+                {**attrs, "latitude": 40},
+                "synthetic",
+                "2",
+                "late evidence",
+            )
+            cur.execute(
+                "INSERT INTO event_input SELECT %s,%s,%s,%s,PARSE_JSON(%s),%s,%s,%s",
+                (
+                    late["kind"],
+                    late["natural_key"],
+                    late["effective_at_utc"],
+                    late["row_hash"],
+                    json.dumps(late["attributes"]),
+                    late["source_uri"],
+                    late["source_generation"],
+                    late["effective_basis"],
+                ),
+            )
+            for kind in DIMENSIONS:
+                cur.execute(desired_versions_sql(kind))
+            fact_location = """SELECT d.latitude FROM fact_epa_hourly f
+                JOIN dim_monitor d ON f.monitor_sk=d.monitor_sk"""
+            cur.execute("BEGIN")
+            assert apply_reference_history(cur) == {
+                "new_reference_events": 1,
+                "historical_rekey_performed": True,
+            }
+            assert cur.execute(fact_location).fetchone()[0] == 40
+            cur.execute("ROLLBACK")
+            assert cur.execute(fact_location).fetchone()[0] == 41
             result = {
                 "status": "passed",
                 "versions": 4,
@@ -114,6 +170,9 @@ def check(config):
                 "unknown_history": "passed",
                 "rollback": "passed",
                 "dst": "passed",
+                "existing_fact_rekey": "passed",
+                "unchanged_reference_skips_rekey": "passed",
+                "late_reference_rekey_rollback": "passed",
             }
             save(ROOT / "output/warehouse/history_check.json", result)
             return result

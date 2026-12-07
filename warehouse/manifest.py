@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 import re
 from contextlib import contextmanager
 from uuid import uuid4
@@ -88,7 +89,13 @@ def verify_snapshot(client, snapshot):
 def year_lock(client, bucket, prefix, year):
     lock = client.bucket(bucket).blob(f"{prefix}/_locks/{year}.json")
     lock.upload_from_string(
-        json.dumps({"batch": f"s13-{uuid4()}", "year": year}),
+        json.dumps(
+            {
+                "batch": f"s13-{uuid4()}",
+                "year": year,
+                "execution": os.getenv("CLOUD_RUN_EXECUTION"),
+            }
+        ),
         content_type="application/json",
         if_generation_match=0,
     )

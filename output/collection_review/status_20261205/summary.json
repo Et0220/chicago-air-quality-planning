@@ -1,0 +1,731 @@
+{
+  "checked_at_utc": "2026-12-05T21:53:28.087038+00:00",
+  "scheduler": {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll",
+    "state": "ENABLED",
+    "schedule": "*/3 * * * *",
+    "timeZone": "Etc/UTC",
+    "lastAttemptTime": "2026-12-05T21:51:16.763828Z",
+    "scheduleTime": "2026-12-05T21:54:03.190822Z",
+    "status": {},
+    "retryConfig": null
+  },
+  "job": {
+    "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll",
+    "image": "us-central1-docker.pkg.dev/final-team-514205/air-quality/purpleair-poll@sha256:586c084a9e99193ad44c07e6fad6cbfeef14ea2477dded3cf24ab0540ba2c662",
+    "maxRetries": 0,
+    "timeout": "300s",
+    "env": {
+      "AIR_QUALITY_PURPLEAIR_STOP_AFTER_UTC": "2026-12-10T06:00:00Z",
+      "AIR_QUALITY_PURPLEAIR_TARGET_POLL_SECONDS": "180",
+      "AIR_QUALITY_PURPLEAIR_SENSOR_IDS": "164317,175417,287190,192837,185079,101643,310731,195219,175455,254189,312091,304088,244039,325302,288452,314513,271809,87741,247067,280642",
+      "AIR_QUALITY_PURPLEAIR_STALE_AFTER_SECONDS": "180",
+      "AIR_QUALITY_PURPLEAIR_NOT_BEFORE_UTC": "2026-12-04T21:00:00Z",
+      "AIR_QUALITY_PURPLEAIR_MAX_AGE_SECONDS": "300"
+    }
+  },
+  "scheduled_polls": 498,
+  "outcomes": {
+    "success": 498
+  },
+  "http_statuses": {
+    "200": 498
+  },
+  "complete_elapsed_slots": 497,
+  "missing_completed_slots": [],
+  "sensor_rows_seen": 9960,
+  "rows_inserted": 9416,
+  "duplicate_reports": 544,
+  "raw_only_reports": 0,
+  "stale_reports": 180,
+  "latest_poll": {
+    "completed_at_utc": "2026-12-05T21:52:51.398209+00:00",
+    "poll_id": "cc9b805b-a509-440c-a607-e0e6f5cd1db2",
+    "outcome": "success",
+    "event": "purpleair_poll",
+    "error_message": null,
+    "raw_only_reports": 0,
+    "rows_inserted": 20,
+    "latency_ms": 232,
+    "duplicate_reports": 0,
+    "sensors_seen": 20,
+    "valid_sensor_ids": [
+      87741,
+      101643,
+      164317,
+      175417,
+      175455,
+      185079,
+      192837,
+      195219,
+      244039,
+      247067,
+      254189,
+      271809,
+      280642,
+      287190,
+      288452,
+      304088,
+      310731,
+      312091,
+      314513,
+      325302
+    ],
+    "stale_reports": 0,
+    "details": {
+      "max_age_seconds": 300,
+      "sensor_ids": [
+        164317,
+        175417,
+        287190,
+        192837,
+        185079,
+        101643,
+        310731,
+        195219,
+        175455,
+        254189,
+        312091,
+        304088,
+        244039,
+        325302,
+        288452,
+        314513,
+        271809,
+        87741,
+        247067,
+        280642
+      ],
+      "stale_after_seconds": 180,
+      "run_kind": "scheduled",
+      "freshness_clock": "response_time_stamp",
+      "bbox": null,
+      "poll_seconds": 180,
+      "fields": [
+        "sensor_index",
+        "last_seen",
+        "latitude",
+        "longitude",
+        "location_type",
+        "pm2.5_cf_1_a",
+        "pm2.5_cf_1_b",
+        "humidity"
+      ]
+    },
+    "quality_flags": {},
+    "late_reports": 0,
+    "raw_uri": "gs://final-team-514205-air-quality/raw/purpleair/dt=2026-12-05/hh=21/purpleair_20261205T215251Z_cc9b805b.json",
+    "http_status": 200,
+    "requested_at_utc": "2026-12-05T21:52:51.149187+00:00",
+    "unexpected_sensor_ids": [],
+    "missing_sensor_ids": []
+  },
+  "latest_raw": {
+    "poll_id": "cc9b805b-a509-440c-a607-e0e6f5cd1db2",
+    "uri": "gs://final-team-514205-air-quality/raw/purpleair/dt=2026-12-05/hh=21/purpleair_20261205T215251Z_cc9b805b.json",
+    "generation": 1796507571898024,
+    "created_at": "2026-12-05 21:52:51.903000+00:00",
+    "size": 1536,
+    "md5_hash": "2TRxEebr8pnBrLdMWhVFwg==",
+    "rows": 20,
+    "valid": 20,
+    "unusable": 0,
+    "response_utc": "2026-12-05 21:52:51+00:00",
+    "report_times": {
+      "271809": "2026-12-05T21:51:09+00:00",
+      "280642": "2026-12-05T21:51:46+00:00",
+      "287190": "2026-12-05T21:50:47+00:00",
+      "288452": "2026-12-05T21:51:31+00:00",
+      "304088": "2026-12-05T21:52:13+00:00",
+      "310731": "2026-12-05T21:51:07+00:00",
+      "312091": "2026-12-05T21:51:19+00:00",
+      "314513": "2026-12-05T21:51:26+00:00",
+      "325302": "2026-12-05T21:50:33+00:00",
+      "87741": "2026-12-05T21:52:22+00:00",
+      "101643": "2026-12-05T21:51:12+00:00",
+      "164317": "2026-12-05T21:50:46+00:00",
+      "175417": "2026-12-05T21:51:27+00:00",
+      "175455": "2026-12-05T21:52:12+00:00",
+      "185079": "2026-12-05T21:51:12+00:00",
+      "192837": "2026-12-05T21:51:18+00:00",
+      "195219": "2026-12-05T21:52:06+00:00",
+      "244039": "2026-12-05T21:50:40+00:00",
+      "247067": "2026-12-05T21:51:58+00:00",
+      "254189": "2026-12-05T21:51:59+00:00"
+    },
+    "ages_seconds": {
+      "271809": 102,
+      "280642": 65,
+      "287190": 124,
+      "288452": 80,
+      "304088": 38,
+      "310731": 104,
+      "312091": 92,
+      "314513": 85,
+      "325302": 138,
+      "87741": 29,
+      "101643": 99,
+      "164317": 125,
+      "175417": 84,
+      "175455": 39,
+      "185079": 99,
+      "192837": 93,
+      "195219": 45,
+      "244039": 131,
+      "247067": 53,
+      "254189": 52
+    },
+    "flags": {}
+  },
+  "verified_raw_files": 498,
+  "cloud_error_logs": 0,
+  "sensors": [
+    {
+      "sensor_id": 164317,
+      "usable_polls": 459,
+      "unusable_polls": 39,
+      "missing_polls": 0,
+      "flags": {
+        "stale_response": 39
+      },
+      "consecutive_unusable_polls": 0,
+      "last_usable_poll_utc": "2026-12-05T21:52:51.149187+00:00",
+      "recent_hour_valid_polls": 19,
+      "recent_hour_polls": 20
+    },
+    {
+      "sensor_id": 175417,
+      "usable_polls": 485,
+      "unusable_polls": 13,
+      "missing_polls": 0,
+      "flags": {
+        "ab_disagreement": 10,
+        "stale_response": 3
+      },
+      "consecutive_unusable_polls": 0,
+      "last_usable_poll_utc": "2026-12-05T21:52:51.149187+00:00",
+      "recent_hour_valid_polls": 20,
+      "recent_hour_polls": 20
+    },
+    {
+      "sensor_id": 287190,
+      "usable_polls": 497,
+      "unusable_polls": 1,
+      "missing_polls": 0,
+      "flags": {
+        "stale_response": 1
+      },
+      "consecutive_unusable_polls": 0,
+      "last_usable_poll_utc": "2026-12-05T21:52:51.149187+00:00",
+      "recent_hour_valid_polls": 20,
+      "recent_hour_polls": 20
+    },
+    {
+      "sensor_id": 192837,
+      "usable_polls": 494,
+      "unusable_polls": 4,
+      "missing_polls": 0,
+      "flags": {
+        "stale_response": 4
+      },
+      "consecutive_unusable_polls": 0,
+      "last_usable_poll_utc": "2026-12-05T21:52:51.149187+00:00",
+      "recent_hour_valid_polls": 19,
+      "recent_hour_polls": 20
+    },
+    {
+      "sensor_id": 185079,
+      "usable_polls": 496,
+      "unusable_polls": 2,
+      "missing_polls": 0,
+      "flags": {
+        "stale_response": 2
+      },
+      "consecutive_unusable_polls": 0,
+      "last_usable_poll_utc": "2026-12-05T21:52:51.149187+00:00",
+      "recent_hour_valid_polls": 20,
+      "recent_hour_polls": 20
+    },
+    {
+      "sensor_id": 101643,
+      "usable_polls": 495,
+      "unusable_polls": 3,
+      "missing_polls": 0,
+      "flags": {
+        "stale_response": 3
+      },
+      "consecutive_unusable_polls": 0,
+      "last_usable_poll_utc": "2026-12-05T21:52:51.149187+00:00",
+      "recent_hour_valid_polls": 20,
+      "recent_hour_polls": 20
+    },
+    {
+      "sensor_id": 310731,
+      "usable_polls": 494,
+      "unusable_polls": 4,
+      "missing_polls": 0,
+      "flags": {
+        "stale_response": 4
+      },
+      "consecutive_unusable_polls": 0,
+      "last_usable_poll_utc": "2026-12-05T21:52:51.149187+00:00",
+      "recent_hour_valid_polls": 20,
+      "recent_hour_polls": 20
+    },
+    {
+      "sensor_id": 195219,
+      "usable_polls": 492,
+      "unusable_polls": 6,
+      "missing_polls": 0,
+      "flags": {
+        "stale_response": 6
+      },
+      "consecutive_unusable_polls": 0,
+      "last_usable_poll_utc": "2026-12-05T21:52:51.149187+00:00",
+      "recent_hour_valid_polls": 20,
+      "recent_hour_polls": 20
+    },
+    {
+      "sensor_id": 175455,
+      "usable_polls": 493,
+      "unusable_polls": 5,
+      "missing_polls": 0,
+      "flags": {
+        "stale_response": 5
+      },
+      "consecutive_unusable_polls": 0,
+      "last_usable_poll_utc": "2026-12-05T21:52:51.149187+00:00",
+      "recent_hour_valid_polls": 20,
+      "recent_hour_polls": 20
+    },
+    {
+      "sensor_id": 254189,
+      "usable_polls": 491,
+      "unusable_polls": 7,
+      "missing_polls": 0,
+      "flags": {
+        "stale_response": 5,
+        "ab_disagreement": 2
+      },
+      "consecutive_unusable_polls": 0,
+      "last_usable_poll_utc": "2026-12-05T21:52:51.149187+00:00",
+      "recent_hour_valid_polls": 20,
+      "recent_hour_polls": 20
+    },
+    {
+      "sensor_id": 312091,
+      "usable_polls": 494,
+      "unusable_polls": 4,
+      "missing_polls": 0,
+      "flags": {
+        "stale_response": 4
+      },
+      "consecutive_unusable_polls": 0,
+      "last_usable_poll_utc": "2026-12-05T21:52:51.149187+00:00",
+      "recent_hour_valid_polls": 20,
+      "recent_hour_polls": 20
+    },
+    {
+      "sensor_id": 304088,
+      "usable_polls": 490,
+      "unusable_polls": 8,
+      "missing_polls": 0,
+      "flags": {
+        "stale_response": 8
+      },
+      "consecutive_unusable_polls": 0,
+      "last_usable_poll_utc": "2026-12-05T21:52:51.149187+00:00",
+      "recent_hour_valid_polls": 19,
+      "recent_hour_polls": 20
+    },
+    {
+      "sensor_id": 244039,
+      "usable_polls": 429,
+      "unusable_polls": 69,
+      "missing_polls": 0,
+      "flags": {
+        "stale_response": 68,
+        "ab_disagreement": 1
+      },
+      "consecutive_unusable_polls": 0,
+      "last_usable_poll_utc": "2026-12-05T21:52:51.149187+00:00",
+      "recent_hour_valid_polls": 15,
+      "recent_hour_polls": 20
+    },
+    {
+      "sensor_id": 325302,
+      "usable_polls": 493,
+      "unusable_polls": 5,
+      "missing_polls": 0,
+      "flags": {
+        "stale_response": 5
+      },
+      "consecutive_unusable_polls": 0,
+      "last_usable_poll_utc": "2026-12-05T21:52:51.149187+00:00",
+      "recent_hour_valid_polls": 20,
+      "recent_hour_polls": 20
+    },
+    {
+      "sensor_id": 288452,
+      "usable_polls": 493,
+      "unusable_polls": 5,
+      "missing_polls": 0,
+      "flags": {
+        "stale_response": 5
+      },
+      "consecutive_unusable_polls": 0,
+      "last_usable_poll_utc": "2026-12-05T21:52:51.149187+00:00",
+      "recent_hour_valid_polls": 20,
+      "recent_hour_polls": 20
+    },
+    {
+      "sensor_id": 314513,
+      "usable_polls": 496,
+      "unusable_polls": 2,
+      "missing_polls": 0,
+      "flags": {
+        "stale_response": 2
+      },
+      "consecutive_unusable_polls": 0,
+      "last_usable_poll_utc": "2026-12-05T21:52:51.149187+00:00",
+      "recent_hour_valid_polls": 20,
+      "recent_hour_polls": 20
+    },
+    {
+      "sensor_id": 271809,
+      "usable_polls": 494,
+      "unusable_polls": 4,
+      "missing_polls": 0,
+      "flags": {
+        "ab_disagreement": 1,
+        "stale_response": 3
+      },
+      "consecutive_unusable_polls": 0,
+      "last_usable_poll_utc": "2026-12-05T21:52:51.149187+00:00",
+      "recent_hour_valid_polls": 20,
+      "recent_hour_polls": 20
+    },
+    {
+      "sensor_id": 87741,
+      "usable_polls": 492,
+      "unusable_polls": 6,
+      "missing_polls": 0,
+      "flags": {
+        "stale_response": 2,
+        "ab_disagreement": 4
+      },
+      "consecutive_unusable_polls": 0,
+      "last_usable_poll_utc": "2026-12-05T21:52:51.149187+00:00",
+      "recent_hour_valid_polls": 20,
+      "recent_hour_polls": 20
+    },
+    {
+      "sensor_id": 247067,
+      "usable_polls": 494,
+      "unusable_polls": 4,
+      "missing_polls": 0,
+      "flags": {
+        "stale_response": 4
+      },
+      "consecutive_unusable_polls": 0,
+      "last_usable_poll_utc": "2026-12-05T21:52:51.149187+00:00",
+      "recent_hour_valid_polls": 20,
+      "recent_hour_polls": 20
+    },
+    {
+      "sensor_id": 280642,
+      "usable_polls": 491,
+      "unusable_polls": 7,
+      "missing_polls": 0,
+      "flags": {
+        "stale_response": 7
+      },
+      "consecutive_unusable_polls": 0,
+      "last_usable_poll_utc": "2026-12-05T21:52:51.149187+00:00",
+      "recent_hour_valid_polls": 20,
+      "recent_hour_polls": 20
+    }
+  ],
+  "daily_gate": {
+    "status": "review_required",
+    "window_start_utc": "2026-12-04T21:00:00+00:00",
+    "window_end_utc": "2026-12-05T21:00:00+00:00",
+    "evaluated_at_utc": "2026-12-05T21:53:28.087038+00:00",
+    "expected_calls": 480,
+    "successful_call_slots": 480,
+    "minimum_successful_calls": 456,
+    "call_success_fraction": 1.0,
+    "minimum_accepted_hours_per_sensor": 22,
+    "evidence_errors": [],
+    "replacement_policy": "No automatic changes. Use the saved replacement map, recheck the backup, and record effective time. A changed roster needs separately evaluated windows.",
+    "passing_sensors": 17,
+    "total_sensors": 20,
+    "window_local": "2026-12-04 15:00 to 2026-12-05 15:00 America/Chicago",
+    "usable_poll_threshold": 0.95,
+    "accepted_hours_threshold": 22
+  },
+  "first_24h_accepted_sensor_hours": 449,
+  "remaining_points": 837363,
+  "future_scheduled_calls": 2082,
+  "projected_future_points": 343530,
+  "projected_final_balance": 493833,
+  "sql_write_evidence": "Post-commit collector success logs; no independent operational SQL query.",
+  "raw_paths": "tmp/purpleair_status_20261205/raw",
+  "operations": "Cloud reads and PurpleAir organization balance only; no sensor calls or scheduler changes.",
+  "sensor_diagnostics": [
+    {
+      "sensor_id": 164317,
+      "usable_polls": 440,
+      "usable_fraction": 0.91667,
+      "accepted_hours": 19,
+      "flags": {
+        "stale_response": 39
+      },
+      "repeated_sensor_report_rows": 48,
+      "rejected_hours": [
+        {
+          "utc_hour": "2026-12-04T22:00:00+00:00",
+          "distinct_valid_reports": 10,
+          "valid_bins": 10,
+          "span_minutes": 48.0
+        },
+        {
+          "utc_hour": "2026-12-05T02:00:00+00:00",
+          "distinct_valid_reports": 15,
+          "valid_bins": 15,
+          "span_minutes": 55.98
+        },
+        {
+          "utc_hour": "2026-12-05T04:00:00+00:00",
+          "distinct_valid_reports": 9,
+          "valid_bins": 9,
+          "span_minutes": 47.77
+        },
+        {
+          "utc_hour": "2026-12-05T16:00:00+00:00",
+          "distinct_valid_reports": 16,
+          "valid_bins": 16,
+          "span_minutes": 54.7
+        },
+        {
+          "utc_hour": "2026-12-05T17:00:00+00:00",
+          "distinct_valid_reports": 10,
+          "valid_bins": 10,
+          "span_minutes": 35.78
+        }
+      ]
+    },
+    {
+      "sensor_id": 244039,
+      "usable_polls": 415,
+      "usable_fraction": 0.86458,
+      "accepted_hours": 12,
+      "flags": {
+        "stale_response": 63,
+        "ab_disagreement": 1
+      },
+      "repeated_sensor_report_rows": 68,
+      "rejected_hours": [
+        {
+          "utc_hour": "2026-12-04T22:00:00+00:00",
+          "distinct_valid_reports": 15,
+          "valid_bins": 15,
+          "span_minutes": 56.17
+        },
+        {
+          "utc_hour": "2026-12-05T03:00:00+00:00",
+          "distinct_valid_reports": 16,
+          "valid_bins": 16,
+          "span_minutes": 57.82
+        },
+        {
+          "utc_hour": "2026-12-05T05:00:00+00:00",
+          "distinct_valid_reports": 14,
+          "valid_bins": 14,
+          "span_minutes": 56.08
+        },
+        {
+          "utc_hour": "2026-12-05T06:00:00+00:00",
+          "distinct_valid_reports": 12,
+          "valid_bins": 12,
+          "span_minutes": 56.05
+        },
+        {
+          "utc_hour": "2026-12-05T07:00:00+00:00",
+          "distinct_valid_reports": 16,
+          "valid_bins": 16,
+          "span_minutes": 52.12
+        },
+        {
+          "utc_hour": "2026-12-05T09:00:00+00:00",
+          "distinct_valid_reports": 16,
+          "valid_bins": 16,
+          "span_minutes": 48.05
+        },
+        {
+          "utc_hour": "2026-12-05T12:00:00+00:00",
+          "distinct_valid_reports": 14,
+          "valid_bins": 14,
+          "span_minutes": 46.28
+        },
+        {
+          "utc_hour": "2026-12-05T15:00:00+00:00",
+          "distinct_valid_reports": 16,
+          "valid_bins": 16,
+          "span_minutes": 45.98
+        },
+        {
+          "utc_hour": "2026-12-05T16:00:00+00:00",
+          "distinct_valid_reports": 15,
+          "valid_bins": 15,
+          "span_minutes": 54.07
+        },
+        {
+          "utc_hour": "2026-12-05T17:00:00+00:00",
+          "distinct_valid_reports": 15,
+          "valid_bins": 15,
+          "span_minutes": 56.12
+        },
+        {
+          "utc_hour": "2026-12-05T18:00:00+00:00",
+          "distinct_valid_reports": 14,
+          "valid_bins": 14,
+          "span_minutes": 54.05
+        },
+        {
+          "utc_hour": "2026-12-05T19:00:00+00:00",
+          "distinct_valid_reports": 14,
+          "valid_bins": 14,
+          "span_minutes": 55.92
+        }
+      ]
+    },
+    {
+      "sensor_id": 280642,
+      "usable_polls": 472,
+      "usable_fraction": 0.98333,
+      "accepted_hours": 20,
+      "flags": {
+        "stale_response": 7
+      },
+      "repeated_sensor_report_rows": 38,
+      "rejected_hours": [
+        {
+          "utc_hour": "2026-12-04T22:00:00+00:00",
+          "distinct_valid_reports": 16,
+          "valid_bins": 16,
+          "span_minutes": 56.02
+        },
+        {
+          "utc_hour": "2026-12-05T09:00:00+00:00",
+          "distinct_valid_reports": 15,
+          "valid_bins": 15,
+          "span_minutes": 52.02
+        },
+        {
+          "utc_hour": "2026-12-05T12:00:00+00:00",
+          "distinct_valid_reports": 16,
+          "valid_bins": 16,
+          "span_minutes": 52.0
+        },
+        {
+          "utc_hour": "2026-12-05T13:00:00+00:00",
+          "distinct_valid_reports": 16,
+          "valid_bins": 16,
+          "span_minutes": 56.02
+        }
+      ]
+    }
+  ],
+  "warehouse_status": {
+    "checked_at_utc": "2026-12-05T21:54:05.459923+00:00",
+    "query_ids": {
+      "bronze_purpleair": "01c8e022-010a-375c-0013-ceb200034502",
+      "silver_campaign": "01c8e022-010a-5382-0013-ceb2000371be",
+      "silver_hourly": "01c8e022-010a-533d-0013-ceb20002f98a",
+      "recent_batches": "01c8e022-010a-375c-0013-ceb200034506"
+    },
+    "bronze_purpleair": [
+      {
+        "records": 9540,
+        "snapshots": 477,
+        "latest_retrieval": "2026-12-05 20:50:01.915000"
+      }
+    ],
+    "silver_campaign": [
+      {
+        "reports": 8995,
+        "usable_reports": 8934,
+        "sensors": 20,
+        "latest_report": "2026-12-05 20:49:31"
+      }
+    ],
+    "silver_hourly": [
+      {
+        "sensor_hours": 480,
+        "accepted_sensor_hours": 435,
+        "latest_accepted_hour": "2026-12-05 20:00:00"
+      }
+    ],
+    "recent_batches": [
+      {
+        "batch": "aq-live-20261205205150-bb90866e",
+        "bronze_row_count": 4743142,
+        "processed_at_utc": "2026-12-05 21:09:07.389796"
+      },
+      {
+        "batch": "aq-live-20261205195206-c5ca3f07",
+        "bronze_row_count": 4690778,
+        "processed_at_utc": "2026-12-05 20:09:15.413826"
+      },
+      {
+        "batch": "aq-live-20261205185156-2e6d54d0",
+        "bronze_row_count": 4743142,
+        "processed_at_utc": "2026-12-05 19:08:25.601019"
+      }
+    ]
+  },
+  "live_sync_status": {
+    "scheduler": {
+      "state": "ENABLED",
+      "schedule": "50 * * * *",
+      "lastAttemptTime": "2026-12-05T21:50:08.602668Z",
+      "status": {}
+    },
+    "executions": [
+      {
+        "name": "projects/final-team-514205/locations/us-central1/jobs/aq-live-sync/executions/aq-live-sync-x6q5n",
+        "createTime": "2026-12-05T21:50:08.674742Z",
+        "startTime": "2026-12-05T21:50:15.302506Z",
+        "completionTime": null,
+        "succeededCount": null,
+        "failedCount": null,
+        "runningCount": 1
+      },
+      {
+        "name": "projects/final-team-514205/locations/us-central1/jobs/aq-live-sync/executions/aq-live-sync-dx5kn",
+        "createTime": "2026-12-05T20:50:27.214258Z",
+        "startTime": "2026-12-05T20:50:32.489657Z",
+        "completionTime": "2026-12-05T21:10:08.071402Z",
+        "succeededCount": 1,
+        "failedCount": null,
+        "runningCount": null
+      },
+      {
+        "name": "projects/final-team-514205/locations/us-central1/jobs/aq-live-sync/executions/aq-live-sync-hj64l",
+        "createTime": "2026-12-05T19:50:16.490723Z",
+        "startTime": "2026-12-05T19:50:19.491117Z",
+        "completionTime": "2026-12-05T20:10:15.457816Z",
+        "succeededCount": 1,
+        "failedCount": null,
+        "runningCount": null
+      }
+    ]
+  },
+  "limitations": [
+    "Operational SQL row counts are inferred from post-commit collector logs; Snowflake was queried independently.",
+    "Warehouse is refreshed hourly, with the current 21:50 UTC execution still running at the check.",
+    "Daily gate reads immutable raw files and is more current than the warehouse snapshot.",
+    "Budget projection assumes 165 points per remaining full call."
+  ]
+}

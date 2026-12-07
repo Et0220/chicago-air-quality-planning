@@ -21,9 +21,15 @@ generation-checked publication, and a generated scale report. See
 [scale_report.md](scale_report.md) for actual processed scope; planned rows
 are never reported as processed.
 
-The user selected this session's scope on November 9: finish S11, the 2026
-pilot, the report, and step-by-step instructions. The 1990–2025 cloud backfill
-is deliberately deferred; no all-year run is launched by this session.
+The November 9 delivery covered S11 and the 2026 pilot. On December 4, the user
+authorized historical coverage assessment and backfill after quality profiling
+and Silver completion. The fresh staging inventory passed all 233 files. The
+2025 and optimized 2024 full-year benchmarks completed, followed by all remaining
+1990–2023 years. On December 5, final acceptance verified **907,024,502 rows**
+across all 37 catalog years and **2,012 committed Parquet files**, with no
+unexplained shortfall, duplicate keys or lineage errors. The 2026 snapshot is
+partial. See [final acceptance](../output/history/coverage_final.json) and the
+[backfill runbook](epa_backfill.md) for benchmarks, actual costs and recovery.
 
 **Pilot verified:** batch `aq-s12-2026-20261109221230` published 6,988,009 rows
 across 50 Parquet files (514,136,327 bytes), with zero rejects or duplicates.

@@ -1,0 +1,202 @@
+{
+  "historical_validation": {
+    "annual_checks": 20,
+    "coverage_rows": 10,
+    "episodes": 121,
+    "paired_rows_all_years": 345,
+    "season_rows_all_years": 120,
+    "window_rows_all_years": 150
+  },
+  "max_seconds": 2.4721305000130087,
+  "release_id": "95476bc6a7a50b5e3b0cce78cfda9e8d25f5fab842ed947fe61524d6dda570f9",
+  "result_cache_enabled": false,
+  "role": "APP_READER",
+  "role_grants": [
+    [
+      "SELECT",
+      "VIEW",
+      "AIR_QUALITY.SERVING.AIRNOW_LATEST"
+    ],
+    [
+      "SELECT",
+      "VIEW",
+      "AIR_QUALITY.SERVING.COVERAGE"
+    ],
+    [
+      "SELECT",
+      "VIEW",
+      "AIR_QUALITY.SERVING.EPISODES"
+    ],
+    [
+      "SELECT",
+      "VIEW",
+      "AIR_QUALITY.SERVING.LIVE_SENSOR_LATEST"
+    ],
+    [
+      "SELECT",
+      "VIEW",
+      "AIR_QUALITY.SERVING.PAIRED_WINDOW_DIFF"
+    ],
+    [
+      "SELECT",
+      "VIEW",
+      "AIR_QUALITY.SERVING.VENUE_SEASON_DISTRIBUTION"
+    ],
+    [
+      "SELECT",
+      "VIEW",
+      "AIR_QUALITY.SERVING.VENUE_WINDOW_SUMMARY"
+    ],
+    [
+      "USAGE",
+      "DATABASE",
+      "AIR_QUALITY"
+    ],
+    [
+      "USAGE",
+      "SCHEMA",
+      "AIR_QUALITY.SERVING"
+    ],
+    [
+      "USAGE",
+      "WAREHOUSE",
+      "AQ_XS"
+    ]
+  ],
+  "runs": [
+    {
+      "query_id": "01c8e0a6-020a-533d-0013-ceb20002fba6",
+      "rows": 10,
+      "seconds": 2.4721305000130087,
+      "view": "VENUE_WINDOW_SUMMARY"
+    },
+    {
+      "query_id": "01c8e0a6-020a-570b-0013-ceb20003514a",
+      "rows": 10,
+      "seconds": 0.7379307499504648,
+      "view": "VENUE_SEASON_DISTRIBUTION"
+    },
+    {
+      "query_id": "01c8e0a6-020a-533d-0013-ceb20002fbaa",
+      "rows": 23,
+      "seconds": 1.2414708750438876,
+      "view": "PAIRED_WINDOW_DIFF"
+    },
+    {
+      "query_id": "01c8e0a6-020a-533d-0013-ceb20002fbae",
+      "rows": 29,
+      "seconds": 0.2944482500315644,
+      "view": "EPISODES"
+    },
+    {
+      "query_id": "01c8e0a6-020a-533d-0013-ceb20002fbb2",
+      "rows": 20,
+      "seconds": 0.42837824998423457,
+      "view": "LIVE_SENSOR_LATEST"
+    },
+    {
+      "query_id": "01c8e0a6-020a-533d-0013-ceb20002fbb6",
+      "rows": 21,
+      "seconds": 0.23215741600142792,
+      "view": "AIRNOW_LATEST"
+    },
+    {
+      "query_id": "01c8e0a6-020a-533d-0013-ceb20002fbba",
+      "rows": 10,
+      "seconds": 0.18815520801581442,
+      "view": "COVERAGE"
+    },
+    {
+      "query_id": "01c8e0a6-020a-533d-0013-ceb20002fbbe",
+      "rows": 10,
+      "seconds": 0.8363981249858625,
+      "view": "VENUE_WINDOW_SUMMARY"
+    },
+    {
+      "query_id": "01c8e0a6-020a-375c-0013-ceb20003476e",
+      "rows": 10,
+      "seconds": 0.6531247500097379,
+      "view": "VENUE_SEASON_DISTRIBUTION"
+    },
+    {
+      "query_id": "01c8e0a6-020a-533d-0013-ceb20002fbca",
+      "rows": 23,
+      "seconds": 1.0593304160283878,
+      "view": "PAIRED_WINDOW_DIFF"
+    },
+    {
+      "query_id": "01c8e0a6-020a-533d-0013-ceb20002fbd2",
+      "rows": 29,
+      "seconds": 0.2510978329810314,
+      "view": "EPISODES"
+    },
+    {
+      "query_id": "01c8e0a6-020a-375c-0013-ceb200034772",
+      "rows": 20,
+      "seconds": 0.6701363329775631,
+      "view": "LIVE_SENSOR_LATEST"
+    },
+    {
+      "query_id": "01c8e0a6-020a-533d-0013-ceb20002fbd6",
+      "rows": 21,
+      "seconds": 0.22993945801863447,
+      "view": "AIRNOW_LATEST"
+    },
+    {
+      "query_id": "01c8e0a6-020a-375c-0013-ceb200034776",
+      "rows": 10,
+      "seconds": 0.17271158302901313,
+      "view": "COVERAGE"
+    },
+    {
+      "query_id": "01c8e0a6-020a-570b-0013-ceb20003515a",
+      "rows": 10,
+      "seconds": 0.8511910419911146,
+      "view": "VENUE_WINDOW_SUMMARY"
+    },
+    {
+      "query_id": "01c8e0a6-020a-5382-0013-ceb2000374d2",
+      "rows": 10,
+      "seconds": 0.6896903750021011,
+      "view": "VENUE_SEASON_DISTRIBUTION"
+    },
+    {
+      "query_id": "01c8e0a6-020a-375c-0013-ceb20003477a",
+      "rows": 23,
+      "seconds": 1.7961786660016514,
+      "view": "PAIRED_WINDOW_DIFF"
+    },
+    {
+      "query_id": "01c8e0a6-020a-375c-0013-ceb20003477e",
+      "rows": 29,
+      "seconds": 0.2716545840376057,
+      "view": "EPISODES"
+    },
+    {
+      "query_id": "01c8e0a6-020a-375c-0013-ceb200034782",
+      "rows": 20,
+      "seconds": 0.43319020903436467,
+      "view": "LIVE_SENSOR_LATEST"
+    },
+    {
+      "query_id": "01c8e0a6-020a-533d-0013-ceb20002fbda",
+      "rows": 21,
+      "seconds": 0.2130307910265401,
+      "view": "AIRNOW_LATEST"
+    },
+    {
+      "query_id": "01c8e0a6-020a-375c-0013-ceb200034786",
+      "rows": 10,
+      "seconds": 0.17000041698338464,
+      "view": "COVERAGE"
+    }
+  ],
+  "source_access_denied": [
+    "ANALYTICS.FACT_EPA_HOURLY",
+    "BRONZE.LIVE_RECORD",
+    "SILVER.PA_HOURLY",
+    "SERVING_DATA.S19_DAY"
+  ],
+  "status": "verified",
+  "warehouse": "AQ_XS"
+}

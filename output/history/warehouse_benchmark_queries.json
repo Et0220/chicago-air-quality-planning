@@ -1,0 +1,98 @@
+[
+  {
+    "query_id": "01c8dac7-010a-375c-0013-ceb200018246",
+    "query_type": "SELECT",
+    "execution_status": "RUNNING",
+    "total_elapsed_time": -1796425432532,
+    "bytes_scanned": 0,
+    "start_time": "2026-12-04 23:03:52.532000+00:00"
+  },
+  {
+    "query_id": "01c8dac7-010a-5382-0013-ceb200015556",
+    "query_type": "SELECT",
+    "execution_status": "FAILED_WITH_ERROR",
+    "total_elapsed_time": 68,
+    "bytes_scanned": 0,
+    "start_time": "2026-12-04 23:03:40.497000+00:00"
+  },
+  {
+    "query_id": "01c8dac6-010a-5382-0013-ceb200015552",
+    "query_type": "COPY",
+    "execution_status": "RUNNING",
+    "total_elapsed_time": -1796425376994,
+    "bytes_scanned": 1056070589,
+    "start_time": "2026-12-04 23:02:56.994000+00:00"
+  },
+  {
+    "query_id": "01c8dac6-010a-5382-0013-ceb20001554e",
+    "query_type": "CREATE_TABLE",
+    "execution_status": "SUCCESS",
+    "total_elapsed_time": 778,
+    "bytes_scanned": 0,
+    "start_time": "2026-12-04 23:02:56.164000+00:00"
+  },
+  {
+    "query_id": "01c8dac6-010a-375c-0013-ceb20001823e",
+    "query_type": "INSERT",
+    "execution_status": "SUCCESS",
+    "total_elapsed_time": 728,
+    "bytes_scanned": 0,
+    "start_time": "2026-12-04 23:02:55.347000+00:00"
+  },
+  {
+    "query_id": "01c8dac6-010a-5109-0000-0013ceb24bb9",
+    "query_type": "CREATE_TABLE",
+    "execution_status": "SUCCESS",
+    "total_elapsed_time": 248,
+    "bytes_scanned": 0,
+    "start_time": "2026-12-04 23:02:54.935000+00:00"
+  },
+  {
+    "query_id": "01c8dac6-010a-375c-0013-ceb20001823a",
+    "query_type": "DESCRIBE",
+    "execution_status": "SUCCESS",
+    "total_elapsed_time": 93,
+    "bytes_scanned": 0,
+    "start_time": "2026-12-04 23:02:54.774000+00:00"
+  },
+  {
+    "query_id": "01c8dac6-010a-5382-0013-ceb20001554a",
+    "query_type": "SELECT",
+    "execution_status": "SUCCESS",
+    "total_elapsed_time": 217,
+    "bytes_scanned": 0,
+    "start_time": "2026-12-04 23:02:54.516000+00:00"
+  },
+  {
+    "query_id": "01c8dac2-010a-5382-0013-ceb200015542",
+    "query_type": "SELECT",
+    "execution_status": "SUCCESS",
+    "total_elapsed_time": 58,
+    "bytes_scanned": 0,
+    "start_time": "2026-12-04 22:58:10.333000+00:00"
+  },
+  {
+    "query_id": "01c8dac2-010a-5382-0013-ceb20001553e",
+    "query_type": "SELECT",
+    "execution_status": "SUCCESS",
+    "total_elapsed_time": 323,
+    "bytes_scanned": 0,
+    "start_time": "2026-12-04 22:58:09.968000+00:00"
+  },
+  {
+    "query_id": "01c8dac1-010a-5109-0000-0013ceb24bb1",
+    "query_type": "SELECT",
+    "execution_status": "SUCCESS",
+    "total_elapsed_time": 651,
+    "bytes_scanned": 374666240,
+    "start_time": "2026-12-04 22:57:48.238000+00:00"
+  },
+  {
+    "query_id": "01c8dac1-010a-375c-0013-ceb200018236",
+    "query_type": "SELECT",
+    "execution_status": "SUCCESS",
+    "total_elapsed_time": 679,
+    "bytes_scanned": 1536,
+    "start_time": "2026-12-04 22:57:47.455000+00:00"
+  }
+]

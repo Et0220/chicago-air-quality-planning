@@ -1,0 +1,31 @@
+{
+  "capacity": {
+    "regional_dcu_limit": 30,
+    "required_dcu": 28,
+    "reserved_live_dcu": 12
+  },
+  "completed_at_utc": "2026-12-04T23:26:47.623530+00:00",
+  "compute_ttl_estimate_usd": 0.96,
+  "cost_note": "TTL estimate only; excludes shuffle, storage, egress and Snowflake.",
+  "executors_per_job": 3,
+  "failed_years": [
+    2024
+  ],
+  "image": "us-central1-docker.pkg.dev/final-team-514205/air-quality/spark-python315@sha256:22bfeeadd8de25752a45e9617e3e4820b73870835e573f3d921af24efb96103b",
+  "input_rows": 31117155,
+  "started_at_utc": "2026-12-04T23:07:42.963476+00:00",
+  "status": "failed",
+  "ttl_minutes": 60,
+  "workers": 1,
+  "years": {
+    "2024": {
+      "batch": "aq-s12-2024-20261204230745",
+      "compute_and_shuffle_usd_estimate": 0.248043,
+      "error": "000014 (HYT00): Query timed out after 120s (request_id=89ba0efc-372b-4f07-aff3-0808177d2845)",
+      "error_type": "OperationalError",
+      "rows": 31117155,
+      "status": "failed",
+      "updated_at_utc": "2026-12-04T23:26:47.497927+00:00"
+    }
+  }
+}

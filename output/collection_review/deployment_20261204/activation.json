@@ -1,0 +1,12 @@
+{
+  "activation_utc": "2026-12-04T21:00:00Z",
+  "first_full_hour_utc": "2026-12-04T21:00:00+00:00",
+  "first_72h_review_after_utc": "2026-12-07T21:05:00+00:00",
+  "stop_after_utc": "2026-12-10T06:00:00+00:00",
+  "expected_scheduled_calls": 2580,
+  "points_including_preflight_and_10pct": 468435,
+  "projected_balance_after_allowance": 451263,
+  "status": "active_verified",
+  "first_scheduled_poll_id": "4bbb3d65-dbd9-4a10-afd6-d7aff3f98d20",
+  "first_scheduled_requested_at_utc": "2026-12-04T21:00:26.300261+00:00"
+}

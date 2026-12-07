@@ -1,0 +1,291 @@
+{
+  "batch": "aq-live-20261204212850-76ae0f1b",
+  "code_artifact": {
+    "generation": "1796419917626702",
+    "md5": "s0EkzzF82NOl7ea31w3Alw==",
+    "uri": "gs://final-team-514205-air-quality/staging/live/bronze/_runs/aq-live-20261204212850-76ae0f1b/live_spark.zip"
+  },
+  "code_fingerprint": "8216e3ea275c71c2781525c67f6bfccc01c817780dbabbc3b10b2740433834ab",
+  "contract_version": "live-bronze-v1",
+  "counts": [
+    {
+      "record_type": "observation",
+      "rows": 20,
+      "snapshot_id": "3ed3f018a589f6fe5d6cb82685151dc01c37083ec2c7e6b8c286d305135c1427"
+    },
+    {
+      "record_type": "snapshot",
+      "rows": 1,
+      "snapshot_id": "3ed3f018a589f6fe5d6cb82685151dc01c37083ec2c7e6b8c286d305135c1427"
+    },
+    {
+      "record_type": "observation",
+      "rows": 26202,
+      "snapshot_id": "559044a9f7667b85f25d8e2b22c70a94d1c9bdbd45bddaada6cac7fae741351e"
+    },
+    {
+      "record_type": "snapshot",
+      "rows": 1,
+      "snapshot_id": "559044a9f7667b85f25d8e2b22c70a94d1c9bdbd45bddaada6cac7fae741351e"
+    },
+    {
+      "record_type": "observation",
+      "rows": 20,
+      "snapshot_id": "5d25a770a44a037efd19af4068db5d813ec8a2251d7c4d93e0a550fbed978219"
+    },
+    {
+      "record_type": "snapshot",
+      "rows": 1,
+      "snapshot_id": "5d25a770a44a037efd19af4068db5d813ec8a2251d7c4d93e0a550fbed978219"
+    },
+    {
+      "record_type": "observation",
+      "rows": 20,
+      "snapshot_id": "7a3766a2419e31e869b29d1bd20b3402c4c725f0abd6213a82117b580e404e46"
+    },
+    {
+      "record_type": "snapshot",
+      "rows": 1,
+      "snapshot_id": "7a3766a2419e31e869b29d1bd20b3402c4c725f0abd6213a82117b580e404e46"
+    },
+    {
+      "record_type": "observation",
+      "rows": 26202,
+      "snapshot_id": "8b0af8eed2139e7b1787acf2ae15eacf5583e70f48c7338880d0e32865780851"
+    },
+    {
+      "record_type": "snapshot",
+      "rows": 1,
+      "snapshot_id": "8b0af8eed2139e7b1787acf2ae15eacf5583e70f48c7338880d0e32865780851"
+    },
+    {
+      "record_type": "observation",
+      "rows": 26202,
+      "snapshot_id": "977071e55968183e1dbb84acf7b8194f8285db24e37e1ab3b3e3a91b9bf048e7"
+    },
+    {
+      "record_type": "snapshot",
+      "rows": 1,
+      "snapshot_id": "977071e55968183e1dbb84acf7b8194f8285db24e37e1ab3b3e3a91b9bf048e7"
+    },
+    {
+      "record_type": "observation",
+      "rows": 20,
+      "snapshot_id": "d1b469d6cf64f4571b1d2c008745bd2ef23cc16fb85606cc570c3fba2bcee46d"
+    },
+    {
+      "record_type": "snapshot",
+      "rows": 1,
+      "snapshot_id": "d1b469d6cf64f4571b1d2c008745bd2ef23cc16fb85606cc570c3fba2bcee46d"
+    },
+    {
+      "record_type": "observation",
+      "rows": 20,
+      "snapshot_id": "d709ce9ee6cfb2997b5eee7226cb9c33812846ce5b081b141f2b448b50ecd728"
+    },
+    {
+      "record_type": "snapshot",
+      "rows": 1,
+      "snapshot_id": "d709ce9ee6cfb2997b5eee7226cb9c33812846ce5b081b141f2b448b50ecd728"
+    },
+    {
+      "record_type": "observation",
+      "rows": 26202,
+      "snapshot_id": "fdc7a80c953abdba5f894fad6b140c221fa8da80d79a4043d52fd69cab8e723e"
+    },
+    {
+      "record_type": "snapshot",
+      "rows": 1,
+      "snapshot_id": "fdc7a80c953abdba5f894fad6b140c221fa8da80d79a4043d52fd69cab8e723e"
+    },
+    {
+      "record_type": "observation",
+      "rows": 26202,
+      "snapshot_id": "fe306557f261e04a53389f33053805d330c89379688c02dbaf82e7f19b1a36b2"
+    },
+    {
+      "record_type": "snapshot",
+      "rows": 1,
+      "snapshot_id": "fe306557f261e04a53389f33053805d330c89379688c02dbaf82e7f19b1a36b2"
+    }
+  ],
+  "files": [
+    {
+      "bytes": 6770865,
+      "generation": "1796419916708338",
+      "md5": "7P+H1EMKwNRn6IW6CzUOSw==",
+      "uri": "gs://final-team-514205-air-quality/staging/live/bronze/batches/aq-live-20261204212850-76ae0f1b/part-00000-9dca4a1d-e74c-4236-b341-c0f8ca095e27-c000.snappy.parquet"
+    },
+    {
+      "bytes": 6781649,
+      "generation": "1796419916904641",
+      "md5": "7Gc+ta9GSvio/LeJ6IZ3uw==",
+      "uri": "gs://final-team-514205-air-quality/staging/live/bronze/batches/aq-live-20261204212850-76ae0f1b/part-00001-9dca4a1d-e74c-4236-b341-c0f8ca095e27-c000.snappy.parquet"
+    },
+    {
+      "bytes": 6214221,
+      "generation": "1796419917094331",
+      "md5": "DT0m5akAu5tL26pF+PHsIQ==",
+      "uri": "gs://final-team-514205-air-quality/staging/live/bronze/batches/aq-live-20261204212850-76ae0f1b/part-00002-9dca4a1d-e74c-4236-b341-c0f8ca095e27-c000.snappy.parquet"
+    },
+    {
+      "bytes": 4036386,
+      "generation": "1796419917306723",
+      "md5": "BSuTG+pEsNtKCZ4BVebzOg==",
+      "uri": "gs://final-team-514205-air-quality/staging/live/bronze/batches/aq-live-20261204212850-76ae0f1b/part-00003-9dca4a1d-e74c-4236-b341-c0f8ca095e27-c000.snappy.parquet"
+    }
+  ],
+  "input_fingerprint": "8216e3ea275c71c2781525c67f6bfccc01c817780dbabbc3b10b2740433834ab",
+  "parquet_files": [
+    {
+      "bytes": 6770865,
+      "uri": "gs://final-team-514205-aq-spark-scratch/live/runs/aq-live-20261204212850-76ae0f1b/result/data/part-00000-9dca4a1d-e74c-4236-b341-c0f8ca095e27-c000.snappy.parquet"
+    },
+    {
+      "bytes": 6781649,
+      "uri": "gs://final-team-514205-aq-spark-scratch/live/runs/aq-live-20261204212850-76ae0f1b/result/data/part-00001-9dca4a1d-e74c-4236-b341-c0f8ca095e27-c000.snappy.parquet"
+    },
+    {
+      "bytes": 6214221,
+      "uri": "gs://final-team-514205-aq-spark-scratch/live/runs/aq-live-20261204212850-76ae0f1b/result/data/part-00002-9dca4a1d-e74c-4236-b341-c0f8ca095e27-c000.snappy.parquet"
+    },
+    {
+      "bytes": 4036386,
+      "uri": "gs://final-team-514205-aq-spark-scratch/live/runs/aq-live-20261204212850-76ae0f1b/result/data/part-00003-9dca4a1d-e74c-4236-b341-c0f8ca095e27-c000.snappy.parquet"
+    }
+  ],
+  "parse_error_rows": 7560,
+  "row_count": 131120,
+  "snapshot_count": 10,
+  "snapshot_ids": [
+    "3ed3f018a589f6fe5d6cb82685151dc01c37083ec2c7e6b8c286d305135c1427",
+    "559044a9f7667b85f25d8e2b22c70a94d1c9bdbd45bddaada6cac7fae741351e",
+    "5d25a770a44a037efd19af4068db5d813ec8a2251d7c4d93e0a550fbed978219",
+    "7a3766a2419e31e869b29d1bd20b3402c4c725f0abd6213a82117b580e404e46",
+    "8b0af8eed2139e7b1787acf2ae15eacf5583e70f48c7338880d0e32865780851",
+    "977071e55968183e1dbb84acf7b8194f8285db24e37e1ab3b3e3a91b9bf048e7",
+    "d1b469d6cf64f4571b1d2c008745bd2ef23cc16fb85606cc570c3fba2bcee46d",
+    "d709ce9ee6cfb2997b5eee7226cb9c33812846ce5b081b141f2b448b50ecd728",
+    "fdc7a80c953abdba5f894fad6b140c221fa8da80d79a4043d52fd69cab8e723e",
+    "fe306557f261e04a53389f33053805d330c89379688c02dbaf82e7f19b1a36b2"
+  ],
+  "sources": [
+    {
+      "bytes": 1549,
+      "input_generation": "1796419279875582",
+      "input_uri": "gs://final-team-514205-aq-spark-scratch/live/inputs/d1b469d6cf64f4571b1d2c008745bd2ef23cc16fb85606cc570c3fba2bcee46d/raw",
+      "md5": "C4POloqREfpJRidJ8yWrxw==",
+      "retrieved_at_utc": "2026-12-04T20:55:55.815000+00:00",
+      "source": "purpleair",
+      "source_generation": "1796417755804394",
+      "source_uri": "gs://final-team-514205-air-quality/raw/purpleair/dt=2026-12-04/hh=20/purpleair_20261204T205555Z_7208d69d.json",
+      "time_basis": "gcs_creation_time"
+    },
+    {
+      "bytes": 996078,
+      "input_generation": "1796419280108779",
+      "input_uri": "gs://final-team-514205-aq-spark-scratch/live/inputs/fe306557f261e04a53389f33053805d330c89379688c02dbaf82e7f19b1a36b2/raw",
+      "md5": "QG5G1eZmhFngYohi0Yw1RA==",
+      "retrieved_at_utc": "2026-12-04T19:41:37.474759+00:00",
+      "snapshot_hour_utc": "2026-12-04T12:00:00+00:00",
+      "source": "airnow",
+      "source_generation": "1796413297646158",
+      "source_uri": "gs://final-team-514205-air-quality/raw/airnow/dt=2026-12-04/hh=12/HourlyAQObs_2026120412_ec676fa1b9dff8953ff5b8fbadca530886bde57252d67c48dcb408de78c619d1.dat",
+      "time_basis": "legacy_first_retrieval"
+    },
+    {
+      "bytes": 1550,
+      "input_generation": "1796419280337588",
+      "input_uri": "gs://final-team-514205-aq-spark-scratch/live/inputs/3ed3f018a589f6fe5d6cb82685151dc01c37083ec2c7e6b8c286d305135c1427/raw",
+      "md5": "GCM2Nq7jjrSKmwKfwGm1Cw==",
+      "retrieved_at_utc": "2026-12-04T21:00:28.795000+00:00",
+      "source": "purpleair",
+      "source_generation": "1796418028789776",
+      "source_uri": "gs://final-team-514205-air-quality/raw/purpleair/dt=2026-12-04/hh=21/purpleair_20261204T210026Z_4bbb3d65.json",
+      "time_basis": "gcs_creation_time"
+    },
+    {
+      "bytes": 996503,
+      "input_generation": "1796419280538948",
+      "input_uri": "gs://final-team-514205-aq-spark-scratch/live/inputs/fdc7a80c953abdba5f894fad6b140c221fa8da80d79a4043d52fd69cab8e723e/raw",
+      "md5": "kOcqCCX1rSx8NbJMKVbTAg==",
+      "retrieved_at_utc": "2026-12-04T19:41:38.128595+00:00",
+      "snapshot_hour_utc": "2026-12-04T13:00:00+00:00",
+      "source": "airnow",
+      "source_generation": "1796413298271090",
+      "source_uri": "gs://final-team-514205-air-quality/raw/airnow/dt=2026-12-04/hh=13/HourlyAQObs_2026120413_a131d6d8570c73a3abb10cd1414b2505e54071b660027b34551aa82df2b9bd39.dat",
+      "time_basis": "legacy_first_retrieval"
+    },
+    {
+      "bytes": 1549,
+      "input_generation": "1796419280770854",
+      "input_uri": "gs://final-team-514205-aq-spark-scratch/live/inputs/7a3766a2419e31e869b29d1bd20b3402c4c725f0abd6213a82117b580e404e46/raw",
+      "md5": "OqE351lvYQ6XEdm9G1xdNQ==",
+      "retrieved_at_utc": "2026-12-04T21:05:02.483000+00:00",
+      "source": "purpleair",
+      "source_generation": "1796418302474963",
+      "source_uri": "gs://final-team-514205-air-quality/raw/purpleair/dt=2026-12-04/hh=21/purpleair_20261204T210459Z_5050241b.json",
+      "time_basis": "gcs_creation_time"
+    },
+    {
+      "bytes": 996602,
+      "input_generation": "1796419280984384",
+      "input_uri": "gs://final-team-514205-aq-spark-scratch/live/inputs/559044a9f7667b85f25d8e2b22c70a94d1c9bdbd45bddaada6cac7fae741351e/raw",
+      "md5": "qz/R+pDYSeVMPWIz6oW4lQ==",
+      "retrieved_at_utc": "2026-12-04T19:41:38.754090+00:00",
+      "snapshot_hour_utc": "2026-12-04T14:00:00+00:00",
+      "source": "airnow",
+      "source_generation": "1796413298900644",
+      "source_uri": "gs://final-team-514205-air-quality/raw/airnow/dt=2026-12-04/hh=14/HourlyAQObs_2026120414_863138d2a3b4a3788ca3f465e98ec0a12f64d4cf5b77a4aacccf2f2349852a82.dat",
+      "time_basis": "legacy_first_retrieval"
+    },
+    {
+      "bytes": 1548,
+      "input_generation": "1796419281203366",
+      "input_uri": "gs://final-team-514205-aq-spark-scratch/live/inputs/d709ce9ee6cfb2997b5eee7226cb9c33812846ce5b081b141f2b448b50ecd728/raw",
+      "md5": "L8JvGUZm3P4z71dH5VgEqw==",
+      "retrieved_at_utc": "2026-12-04T21:07:54.523000+00:00",
+      "source": "purpleair",
+      "source_generation": "1796418474516468",
+      "source_uri": "gs://final-team-514205-air-quality/raw/purpleair/dt=2026-12-04/hh=21/purpleair_20261204T210753Z_00f5b0d4.json",
+      "time_basis": "gcs_creation_time"
+    },
+    {
+      "bytes": 996469,
+      "input_generation": "1796419281399553",
+      "input_uri": "gs://final-team-514205-aq-spark-scratch/live/inputs/8b0af8eed2139e7b1787acf2ae15eacf5583e70f48c7338880d0e32865780851/raw",
+      "md5": "JwU94d07LZSuSxYiq59m3g==",
+      "retrieved_at_utc": "2026-12-04T19:41:39.387514+00:00",
+      "snapshot_hour_utc": "2026-12-04T15:00:00+00:00",
+      "source": "airnow",
+      "source_generation": "1796413299524198",
+      "source_uri": "gs://final-team-514205-air-quality/raw/airnow/dt=2026-12-04/hh=15/HourlyAQObs_2026120415_cb00899bb323a4bf4d1119cddd7d90a95d45faaab42c2f034b6c0f3d5c1618bf.dat",
+      "time_basis": "legacy_first_retrieval"
+    },
+    {
+      "bytes": 1548,
+      "input_generation": "1796419281597271",
+      "input_uri": "gs://final-team-514205-aq-spark-scratch/live/inputs/5d25a770a44a037efd19af4068db5d813ec8a2251d7c4d93e0a550fbed978219/raw",
+      "md5": "IXxPUlgjoCCP+VgQEjfJjQ==",
+      "retrieved_at_utc": "2026-12-04T21:10:58.709000+00:00",
+      "source": "purpleair",
+      "source_generation": "1796418658699954",
+      "source_uri": "gs://final-team-514205-air-quality/raw/purpleair/dt=2026-12-04/hh=21/purpleair_20261204T211057Z_2c53b8ec.json",
+      "time_basis": "gcs_creation_time"
+    },
+    {
+      "bytes": 996435,
+      "input_generation": "1796419281805473",
+      "input_uri": "gs://final-team-514205-aq-spark-scratch/live/inputs/977071e55968183e1dbb84acf7b8194f8285db24e37e1ab3b3e3a91b9bf048e7/raw",
+      "md5": "1W3jholh/XMpI6jPxa5yFA==",
+      "retrieved_at_utc": "2026-12-04T19:41:40.007133+00:00",
+      "snapshot_hour_utc": "2026-12-04T16:00:00+00:00",
+      "source": "airnow",
+      "source_generation": "1796413300126382",
+      "source_uri": "gs://final-team-514205-air-quality/raw/airnow/dt=2026-12-04/hh=16/HourlyAQObs_2026120416_52b7c5bd34dd4fba7e009151244dd3a8765e0a50f68a369fde868b579999473e.dat",
+      "time_basis": "legacy_first_retrieval"
+    }
+  ],
+  "spark_version": "3.5.3",
+  "status": "verified"
+}

@@ -1,0 +1,125 @@
+{
+  "snapshot_sha256": "3988cc392c2c075524ad7ee9e289ae8c7bf6986f94add36776b62aa3b4834577",
+  "snapshot_utc": "2026-12-05T22:50:31.906000Z",
+  "source_query_id": "01c8e05a-010a-533d-0013-ceb20002fa26",
+  "source_status": {
+    "airnow": {
+      "coverage_gap_distance": 1,
+      "exploratory": 4,
+      "primary": 5
+    },
+    "epa": {
+      "coverage_gap_distance": 1,
+      "exploratory": 4,
+      "primary": 5
+    },
+    "purpleair": {
+      "exploratory": 4,
+      "primary": 6
+    }
+  },
+  "venues": 10,
+  "warehouse": {
+    "current_venues_verified": 10,
+    "dml": [
+      {
+        "query_id": "01c8e05b-010a-533d-0013-ceb20002fa82",
+        "rows_affected": 0
+      },
+      {
+        "query_id": "01c8e05b-010a-5382-0013-ceb200037366",
+        "rows_affected": 0
+      },
+      {
+        "query_id": "01c8e05b-010a-5382-0013-ceb20003736a",
+        "rows_affected": 0
+      }
+    ],
+    "role": "AQ_LOADER",
+    "status": "unchanged",
+    "table": "AIR_QUALITY.ANALYTICS.DIM_VENUE",
+    "venues": [
+      {
+        "distance_km": 4.179215113765325,
+        "monitor_key": "17-031-6005-88101-03",
+        "row_hash": "b874d56742909ba74e9f2a432d438a4d75222abbce4488285a0a7a7d3a2c8e7a",
+        "valid_from_utc": "2026-12-05T22:50:31.906000Z",
+        "venue_key": "douglass_park",
+        "venue_sk": "5ba3ef3aa13a84946d7452286d613d5611d4ee5afff829b722cc18f4fea46838"
+      },
+      {
+        "distance_km": 2.889339129337174,
+        "monitor_key": "17-031-6005-88101-03",
+        "row_hash": "d15047c02110c687dfb558f597da2325a8ef7d3923c18bab41707b6a2ae53d46",
+        "valid_from_utc": "2026-12-05T22:50:31.906000Z",
+        "venue_key": "garfield_park",
+        "venue_sk": "2cb0389758ec5022af2b84a76cfe4d6afff6bf74a6592c5d8d31b98a106839e8"
+      },
+      {
+        "distance_km": 9.456862719362242,
+        "monitor_key": "17-031-0057-88101-03",
+        "row_hash": "3868ac9be22bed604fee9a9a9b47372186350c47e01efd0aaffdf94743315023",
+        "valid_from_utc": "2026-12-05T22:50:31.906000Z",
+        "venue_key": "grant_park",
+        "venue_sk": "a4e83e64da486378f9570e71404f89d7a1f7a919962b0519bedae30219087ac5"
+      },
+      {
+        "distance_km": 2.0883196736518146,
+        "monitor_key": "17-031-0057-88101-03",
+        "row_hash": "85d1a039f6b3fa295dbcb8bd24775fa04739d4ba8611aa3785d38eb770a855e7",
+        "valid_from_utc": "2026-12-05T22:50:31.906000Z",
+        "venue_key": "humboldt_park",
+        "venue_sk": "cfbac0a19120749817f3137fe3f2e2fc20e338bb5f63d0b08ca4d1f4a8c0c3fa"
+      },
+      {
+        "distance_km": null,
+        "monitor_key": null,
+        "row_hash": "c4f87d3575b6b79b4b78fd6636fa06984870787cda0c50f4ad9fbf7bcbd124df",
+        "valid_from_utc": "2026-12-05T22:50:31.906000Z",
+        "venue_key": "jackson_park",
+        "venue_sk": "199064b8d54be35865ae2a136ba7fdd32affe135e1e464c77608da4dc906a9b2"
+      },
+      {
+        "distance_km": 7.760175980845017,
+        "monitor_key": "17-031-0057-88101-03",
+        "row_hash": "daaf8238af179bf2b87d0976151da3cc18032666bd272a920ba3f58323793914",
+        "valid_from_utc": "2026-12-05T22:50:31.906000Z",
+        "venue_key": "lincoln_park",
+        "venue_sk": "63b2da6634e7ea29eaa1e7f3be7ebd9e96ecd38d217452b739a4a169b5afd531"
+      },
+      {
+        "distance_km": 2.4174980384245246,
+        "monitor_key": "17-031-0076-88101-03",
+        "row_hash": "ffd6fdbb49f1829b2bc9de2d48ce5a7a6588aadd90d3626d777df1d832d69100",
+        "valid_from_utc": "2026-12-05T22:50:31.906000Z",
+        "venue_key": "marquette_park",
+        "venue_sk": "6e86b5daca96554090c8433caa8a16703fa1dfdfa9173a3d65dc921279c0ce38"
+      },
+      {
+        "distance_km": 9.488880936657663,
+        "monitor_key": "17-031-0057-88101-03",
+        "row_hash": "ca1eae4351e922d10a5eced4300d9c78b78ee21cb90c4bac2578d30b4a255470",
+        "valid_from_utc": "2026-12-05T22:50:31.906000Z",
+        "venue_key": "ping_tom_park",
+        "venue_sk": "5f9c0bcca97663b2e18a5157799d48b387cc4703c12ac0f6495b91d4a0695207"
+      },
+      {
+        "distance_km": 1.7099263932912192,
+        "monitor_key": "17-031-0052-88101-03",
+        "row_hash": "76e728bd314aa2fcb3a4bd6a409af26497b4ac8cd3d752008f46f134b0449e56",
+        "valid_from_utc": "2026-12-05T22:50:31.906000Z",
+        "venue_key": "portage_park",
+        "venue_sk": "402060e67c6998158796ba93c21aa6bbc70043aa9cbd08461c78c703ac5a757e"
+      },
+      {
+        "distance_km": 9.971182298510836,
+        "monitor_key": "17-031-0076-88101-03",
+        "row_hash": "cc935a554b75d341da4db578d0d48e1cfaf9ea940033aa2e4afb297e249eeb44",
+        "valid_from_utc": "2026-12-05T22:50:31.906000Z",
+        "venue_key": "washington_park",
+        "venue_sk": "74eeac7f25bda4eb4544d5e74de6f15bdc1f1bfa56ae41e31db8fb889c7880ab"
+      }
+    ],
+    "verification_query_id": "01c8e05b-010a-533d-0013-ceb20002fa86"
+  }
+}

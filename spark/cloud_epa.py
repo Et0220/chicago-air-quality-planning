@@ -14,6 +14,8 @@ from pathlib import Path
 
 import yaml
 
+from spark.dataproc_api import BatchNotFound, batch_body, request
+
 ROOT = Path(__file__).resolve().parents[1]
 CODE_FILES = (
     "spark/__init__.py",
@@ -140,7 +142,7 @@ def submit(args, client, sources):
                     }
                 )
             )
-            return
+            return {"status": "unchanged", "year": args.year, "batch": prior["batch"]}
     batch = f"aq-s12-{args.year}-{datetime.now(UTC):%Y%m%d%H%M%S}"
     folder = ROOT / "output/spark" / batch
     lock = target_bucket.blob(f"{args.curated_prefix}/_locks/{args.year}.json")
@@ -165,6 +167,7 @@ def submit(args, client, sources):
         "image": args.image,
         "runtime": args.runtime,
         "ttl_minutes": args.ttl_minutes,
+        "executors": getattr(args, "executors", 2),
         "status": "preparing",
     }
     save(folder / "submission.json", state)
@@ -205,55 +208,52 @@ def submit(args, client, sources):
         uris[label] = f"gs://{args.scratch}/{blob.name}"
     output = f"gs://{args.scratch}/s12/runs/{batch}/result"
     state.update({"output": output, "status": "ready"})
-    save(folder / "submission.json", state)
-    properties = (
-        "spark.dynamicAllocation.enabled=false,spark.executor.instances=2,"
-        "spark.executor.cores=4,spark.driver.cores=4,spark.sql.shuffle.partitions=64,"
-        "spark.sql.adaptive.enabled=true,spark.executorEnv.TZ=UTC,"
-        "spark.driverEnv.TZ=UTC"
+    body = batch_body(state, uris, args.image, args.runtime, args.ttl_minutes)
+    body["runtimeConfig"]["properties"].update(
+        {
+            "spark.sql.shuffle.partitions": "64",
+            "spark.sql.adaptive.enabled": "true",
+            "spark.executor.instances": str(state["executors"]),
+        }
     )
-    result = gcloud(
-        "dataproc",
-        "batches",
-        "submit",
-        "pyspark",
-        uris["main"],
-        f"--project={args.project}",
-        f"--region={args.region}",
-        f"--batch={batch}",
-        f"--version={args.runtime}",
-        f"--container-image={args.image}",
-        f"--service-account=aq-spark@{args.project}.iam.gserviceaccount.com",
-        f"--subnet=projects/{args.project}/regions/{args.region}/subnetworks/aq-spark",
-        "--tags=aq-spark",
-        f"--staging-bucket={args.scratch}",
-        f"--deps-bucket=gs://{args.scratch}",
-        f"--ttl={args.ttl_minutes}m",
-        f"--py-files={uris['package']}",
-        f"--files={uris['manifest']}",
-        f"--properties={properties}",
-        "--async",
-        "--",
-        "--manifest=manifest.json",
-        f"--output={output}",
-    )
+    state["request"] = body
+    persist_submission(client, state)
+    result = request(state, body)
     state["status"] = "submitted"
-    save(folder / "submission.json", state)
+    persist_submission(client, state)
     save(folder / "batch.json", result)
     print(json.dumps({"batch": batch, "folder": str(folder), "status": "submitted"}))
+    return state
+
+
+def persist_submission(client, state):
+    save(ROOT / "output/spark" / state["batch"] / "submission.json", state)
+    client.bucket(state["bucket"]).blob(
+        f"{state['curated_prefix']}/_runs/{state['batch']}/submission.json"
+    ).upload_from_string(json.dumps(state), content_type="application/json")
+
+
+def resume(args, client):
+    folder = ROOT / "output/spark" / args.batch
+    state = json.loads((folder / "submission.json").read_text())
+    try:
+        result = request(state)
+    except BatchNotFound:
+        if state["status"] != "ready" or not state.get("request"):
+            raise ValueError(
+                "Only a persisted ready request can be resubmitted"
+            ) from None
+        result = request(state, state["request"])
+        state["status"] = "submitted"
+        persist_submission(client, state)
+    save(folder / "batch.json", result)
+    return state
 
 
 def finalize(args, client):
     folder = ROOT / "output/spark" / args.batch
     state = json.loads((folder / "submission.json").read_text())
-    batch = gcloud(
-        "dataproc",
-        "batches",
-        "describe",
-        args.batch,
-        f"--project={state['project']}",
-        f"--region={state['region']}",
-    )
+    batch = request(state)
     save(folder / "batch.json", batch)
     if batch["state"] != "SUCCEEDED":
         raise ValueError(f"Batch is {batch['state']}; no output was published")
@@ -291,7 +291,9 @@ def finalize(args, client):
                 if str(old_lock.generation) == state["lock_generation"]:
                     old_lock.delete(if_generation_match=int(state["lock_generation"]))
             print(json.dumps({"status": "already_published", "batch": args.batch}))
-            return
+            state["status"] = "published"
+            persist_submission(client, state)
+            return current
     lock = bucket.blob(f"{prefix}/_locks/{state['year']}.json")
     lock.reload()
     if str(lock.generation) != state["lock_generation"]:
@@ -363,7 +365,7 @@ def finalize(args, client):
     save(folder / "commit.json", result)
     lock.delete(if_generation_match=int(state["lock_generation"]))
     state["status"] = "published"
-    save(folder / "submission.json", state)
+    persist_submission(client, state)
     print(
         json.dumps(
             {
@@ -375,20 +377,14 @@ def finalize(args, client):
             }
         )
     )
+    return result
 
 
 def release_failed(args, client):
     """Release only the matching lock of a confirmed failed/cancelled batch."""
     folder = ROOT / "output/spark" / args.batch
     state = json.loads((folder / "submission.json").read_text())
-    batch = gcloud(
-        "dataproc",
-        "batches",
-        "describe",
-        args.batch,
-        f"--project={state['project']}",
-        f"--region={state['region']}",
-    )
+    batch = request(state)
     save(folder / "batch.json", batch)
     retire = getattr(args, "action", None) == "retire-unpublished"
     if retire and not args.reason:
@@ -425,16 +421,26 @@ def release_failed(args, client):
     state["status"] = "diagnostic_retired" if retire else "failed_lock_released"
     if retire:
         state["retirement_reason"] = args.reason
-    save(folder / "submission.json", state)
+    persist_submission(client, state)
     print(json.dumps({"status": state["status"], "batch": args.batch}))
 
 
 def main():
+    from warehouse.connection import environment
+
+    environment()
     settings = yaml.safe_load((ROOT / "config/settings.yaml").read_text())
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "action",
-        choices=["plan", "submit", "finalize", "release-failed", "retire-unpublished"],
+        choices=[
+            "plan",
+            "submit",
+            "resume",
+            "finalize",
+            "release-failed",
+            "retire-unpublished",
+        ],
     )
     parser.add_argument("--year", type=int, default=2026)
     parser.add_argument("--batch")
@@ -445,6 +451,7 @@ def main():
     parser.add_argument("--region", default="us-central1")
     parser.add_argument("--runtime", default="2.2")
     parser.add_argument("--ttl-minutes", type=int, default=30)
+    parser.add_argument("--executors", type=int, choices=[2, 3], default=2)
     parser.add_argument("--image", default=os.getenv("AIR_QUALITY_SPARK_IMAGE"))
     parser.add_argument(
         "--curated-prefix",
@@ -467,7 +474,7 @@ def main():
                     "files": len(sources),
                     "input_rows": sum(r["staged_rows"] for r in sources),
                     "input_bytes": sum(r["csv_bytes"] for r in sources),
-                    "executors": 2,
+                    "executors": args.executors,
                     "cores_each": 4,
                     "driver_cores": 4,
                     "ttl_minutes": args.ttl_minutes,
@@ -493,6 +500,8 @@ def main():
             parser.error("--batch must be an S12 batch ID")
         if args.action in {"release-failed", "retire-unpublished"}:
             release_failed(args, client)
+        elif args.action == "resume":
+            resume(args, client)
         else:
             finalize(args, client)
 

@@ -2,13 +2,41 @@
 
 ## Current scope and evidence
 
-The implementation is prepared for **2026 only**, commit
+The December 5 final acceptance verified **907,024,502 rows** across all
+37 archive years, 1990–2025 and partial 2026. Catalog, staged CSV, curated
+Parquet and warehouse counts agree for every year/pollutant. All **2,012 files**
+match the committed versions; there are **zero duplicate monitor-hour keys,
+null keys or incorrect fact-lineage rows**. The final uncached Chicago monthly
+query took **2.508 seconds** on `AQ_XS`; the largest annual measurement was
+3.308 seconds. See [national acceptance](../output/history/coverage_final.json),
+[final load](../output/warehouse/aq-s12-1990-20261205220904/load_result.json),
+the [completed run ledger](../output/history/latest_run.json), and the
+[backfill runbook](epa_backfill.md).
+
+The final table metadata reports **43,599,047,680 compressed bytes**
+(43.599 decimal GB / 40.605 GiB), with all 907,024,502 rows present. This differs
+from the 218.661 GB of staged CSV and 67.390 GB of committed Parquet because
+the formats and physical encodings differ. Storage size is not a completeness
+check; use the reconciled row counts and file ledger.
+[Storage evidence](../output/history/snowflake_storage_final.json).
+Snowflake stores table data in a compressed columnar representation; see
+[its storage documentation](https://docs.snowflake.com/en/user-guide/cost-understanding-data-storage).
+
+The original **2026 pilot** uses commit
 `aq-s12-2026-20261109221230`, generation `1794262923562000`: **50 files,
-514,136,327 bytes, 6,988,009 rows**. The GCS preflight succeeded. See
-[the generated load plan](../output/warehouse/aq-s12-2026-20261109221230/load_plan.json).
-This is preparation evidence, **not a claim that Snowflake has loaded rows**.
-The user confirmed an available trial account with ACCOUNTADMIN; account
-identifier, username, and browser authentication are still needed.
+514,136,327 bytes, 6,988,009 rows**. On December 4, 2026, the actual Snowflake
+load reconciled all seven pollutant counts and replay returned `unchanged`.
+The Chicago monthly-average query completed in **0.34 seconds**. See the
+[load result](../output/warehouse/aq-s12-2026-20261109221230/load_result.json),
+[replay](../output/warehouse/aq-s12-2026-20261109221230/replay.json), and
+[actual SCD2/history checks](../output/warehouse/history_check.json).
+
+The ANALYTICS schema, separate EPA storage integration and prefix-limited GCP
+read grant are deployed. All currently loaded facts resolve to unknown site
+and monitor dimension versions because earlier effective-date evidence is
+unavailable; original source identifiers and observation attributes remain in
+the facts. This is conservative history handling, not complete historical
+dimension coverage. Historical backfill does not invent earlier dimension versions.
 
 Python is **3.15** throughout. Snowflake Connector **5.2.0** was installed
 and imported on Python 3.15.2. The SQL executes in Snowflake; Python controls
@@ -32,8 +60,8 @@ erDiagram
 | Table | Grain / interpretation |
 | --- | --- |
 | `fact_epa_hourly` | Monitor key × UTC hour. Preserves every curated field, exact sample time, source year, file/generation, batch, and dimension surrogate keys. |
-| `fact_pa_hourly` | Sensor × UTC hour after S16 QC; empty in this S13 scope. |
-| `fact_airnow_hourly` | AirNow site × pollutant × UTC hour, latest revision; empty until S14. |
+| `fact_pa_hourly` | Legacy ANALYTICS definition; live processed sensor × UTC-hour data is populated in `SILVER.PA_HOURLY`, with accepted results in `SILVER.PA_HOURLY_ACCEPTED`. |
+| `fact_airnow_hourly` | Legacy ANALYTICS definition; live site × pollutant × UTC-hour data is populated in `SILVER.AIRNOW_HOURLY`, including revision/withdrawal status. |
 | `dim_pollutant` | Observed parameter STRING; `LEAD` is never a parameter value. |
 | `dim_date` | Calendar date; usable in UTC and Chicago date roles. |
 | `dim_hour` | Unique UTC hour, plus UTC date/hour and Chicago date/hour/offset. Repeated fall DST 01:00 hours remain distinct. |
@@ -50,9 +78,10 @@ and `pollutant` are populated from the validated manifest paths as INT and
 STRING; they are not inferred from Parquet payloads.
 
 The EPA table records a date/pollutant clustering key. Automatic reclustering
-is suspended for the pilot. `AQ_XS` is X-Small, auto-suspends after 60 seconds,
-and has a 600-second statement timeout. No Snowpipe, scheduled task, full
-historical backfill, or paid-account upgrade is enabled by this work.
+remains suspended. `AQ_XS` is X-Small, auto-suspends after 60 seconds,
+and has a 600-second statement timeout. Historical loading used the bounded
+annual coordinator; live loading uses the separate hourly Cloud Run controller.
+Neither path requires Snowpipe or a paid-account upgrade.
 
 ## Defensible dimension history
 
@@ -115,9 +144,9 @@ warehouse ledger and returns `unchanged` instead of duplicating rows.
 
 ## Step-by-step account handoff and execution
 
-The project code, dependencies, SQL, and GCS preflight are already prepared
-on this machine. The immediate human handoff is steps 1–2 below; the agent can
-perform the remaining steps once authentication is available.
+The following steps document account setup and reproduction. They were
+completed on this machine on December 4; no further credential handoff is
+needed for the verified 2026 load.
 
 1. Sign in to the existing **trial** account. In a SQL worksheet run:
 
@@ -181,7 +210,7 @@ perform the remaining steps once authentication is available.
    .venv/bin/python -m warehouse.check_history
    ```
 
-6. Load only 2026, then repeat to verify idempotency:
+6. Exercise one year, then repeat to verify idempotency:
 
    ```sh
    .venv/bin/python -m warehouse.load prepare --year 2026
@@ -189,17 +218,29 @@ perform the remaining steps once authentication is available.
    .venv/bin/python -m warehouse.load load --year 2026
    ```
 
-   Expected: first `loaded` with 6,988,009 rows; second `unchanged`. Inspect
+   On an empty warehouse, expect first `loaded` with 6,988,009 rows and then
+   `unchanged`; the completed project warehouse returns `unchanged` immediately.
+   Inspect
    `load_result.json`, `replay.json`, and `history_check.json` before claiming
    S13 acceptance. `load_result.json` includes an uncached Chicago PM2.5 monthly
    query ID and elapsed time; the target is under ten seconds on X-Small.
 
 ## S14 handoff and acceptance limits
 
-Live landing tables are `landing_pa_reading`, `landing_pa_sensor_history`,
-`landing_airnow_obs`, and `airnow_obs_history`. They preserve raw grain and
-revision lineage; no live sync occurs in this task. Sensor and venue SCD2
-tables contain only unknown members until supported S14/S18 events arrive.
+**December 5 architecture status:** live sources use the separate
+`AIR_QUALITY.BRONZE` schema after raw GCS → PySpark/Dataproc preprocessing;
+the hourly controller then updates `AIR_QUALITY.SILVER`. The
+[S14 runbook](live_bronze.md) and [Silver methods](purpleair_methods.md) describe
+their verified deployment. The ANALYTICS landing definitions below are the
+earlier handoff contract and are not populated by the current live pipeline.
+
+Legacy landing definitions are `landing_pa_reading`, `landing_pa_sensor_history`,
+`landing_airnow_obs`, and `airnow_obs_history`. Current raw grain and revision
+lineage are retained in BRONZE instead. Sensor and venue SCD2
+tables include unknown members. S18 adds ten current planning assignments to
+`DIM_VENUE` without inferring prior validity. See
+[venue mapping and coverage](venue_mapping.md) for the source-specific fields
+and the historical analysis join.
 Cloud SQL `process_state` remains unchanged; the warehouse commit ledger is
 the S13 load record.
 

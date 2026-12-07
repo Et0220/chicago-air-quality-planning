@@ -1,0 +1,416 @@
+{
+  "aq-purpleair-poll": {
+    "scheduler": {
+      "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll",
+      "httpTarget": {
+        "uri": "https://run.googleapis.com/v2/projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll:run",
+        "httpMethod": "POST",
+        "headers": {
+          "Content-Type": "application/json",
+          "User-Agent": "Google-Cloud-Scheduler"
+        },
+        "body": "e30=",
+        "oauthToken": {
+          "serviceAccountEmail": "aq-scheduler@final-team-514205.iam.gserviceaccount.com",
+          "scope": "https://www.googleapis.com/auth/cloud-platform"
+        }
+      },
+      "userUpdateTime": "2026-12-04T20:57:24.710450Z",
+      "state": "ENABLED",
+      "status": {},
+      "scheduleTime": "2026-12-04T21:54:03.190822Z",
+      "lastAttemptTime": "2026-12-04T21:51:14.145805Z",
+      "schedule": "*/3 * * * *",
+      "timeZone": "Etc/UTC",
+      "attemptDeadline": "180s"
+    },
+    "job": {
+      "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll",
+      "uid": "bbe90a20-fce3-456c-a01d-a55d539cb9f3",
+      "generation": "6",
+      "labels": {
+        "goog-terraform-provisioned": "true",
+        "managed_by": "terraform",
+        "project": "air-quality",
+        "segment": "s02"
+      },
+      "createTime": "2026-11-09T05:28:01.978636Z",
+      "updateTime": "2026-12-04T20:57:12.254133Z",
+      "creator": "liu0220@uchicago.edu",
+      "lastModifier": "liu0220@uchicago.edu",
+      "launchStage": "GA",
+      "template": {
+        "parallelism": 1,
+        "taskCount": 1,
+        "template": {
+          "containers": [
+            {
+              "image": "us-central1-docker.pkg.dev/final-team-514205/air-quality/purpleair-poll@sha256:586c084a9e99193ad44c07e6fad6cbfeef14ea2477dded3cf24ab0540ba2c662",
+              "command": [
+                "python",
+                "-m",
+                "ingestion.purpleair_poll"
+              ],
+              "args": [
+                "--db",
+                "--raw-store",
+                "gcs"
+              ],
+              "env": [
+                {
+                  "name": "AIR_QUALITY_PURPLEAIR_STOP_AFTER_UTC",
+                  "value": "2026-12-10T06:00:00Z"
+                },
+                {
+                  "name": "AIR_QUALITY_CLOUDSQL_DB",
+                  "value": "air_quality"
+                },
+                {
+                  "name": "AIR_QUALITY_PURPLEAIR_TARGET_POLL_SECONDS",
+                  "value": "180"
+                },
+                {
+                  "name": "AIR_QUALITY_GCP_PROJECT_ID",
+                  "value": "final-team-514205"
+                },
+                {
+                  "name": "AIR_QUALITY_PURPLEAIR_SENSOR_IDS",
+                  "value": "164317,175417,287190,192837,185079,101643,310731,195219,175455,254189,312091,304088,244039,325302,288452,314513,271809,87741,247067,280642"
+                },
+                {
+                  "name": "AIR_QUALITY_GCS_BUCKET",
+                  "value": "final-team-514205-air-quality"
+                },
+                {
+                  "name": "AIR_QUALITY_PURPLEAIR_STALE_AFTER_SECONDS",
+                  "value": "180"
+                },
+                {
+                  "name": "AIR_QUALITY_PURPLEAIR_NOT_BEFORE_UTC",
+                  "value": "2026-12-04T21:00:00Z"
+                },
+                {
+                  "name": "AIR_QUALITY_CLOUDSQL_IAM_USER",
+                  "value": "aq-purpleair@final-team-514205.iam"
+                },
+                {
+                  "name": "AIR_QUALITY_CLOUDSQL_CONNECTION_NAME",
+                  "value": "final-team-514205:us-central1:aq-operational"
+                },
+                {
+                  "name": "AIR_QUALITY_PURPLEAIR_MAX_AGE_SECONDS",
+                  "value": "300"
+                },
+                {
+                  "name": "AIR_QUALITY_PURPLEAIR_READ_KEY",
+                  "valueSource": {
+                    "secretKeyRef": {
+                      "secret": "aq-purpleair-read-key",
+                      "version": "latest"
+                    }
+                  }
+                }
+              ],
+              "resources": {
+                "limits": {
+                  "cpu": "1",
+                  "memory": "512Mi"
+                }
+              },
+              "volumeMounts": [
+                {
+                  "name": "cloudsql",
+                  "mountPath": "/cloudsql"
+                }
+              ]
+            }
+          ],
+          "volumes": [
+            {
+              "name": "cloudsql",
+              "cloudSqlInstance": {
+                "instances": [
+                  "final-team-514205:us-central1:aq-operational"
+                ]
+              }
+            }
+          ],
+          "maxRetries": 0,
+          "timeout": "300s",
+          "serviceAccount": "aq-purpleair@final-team-514205.iam.gserviceaccount.com",
+          "executionEnvironment": "EXECUTION_ENVIRONMENT_GEN2"
+        }
+      },
+      "observedGeneration": "6",
+      "terminalCondition": {
+        "type": "Ready",
+        "state": "CONDITION_SUCCEEDED"
+      },
+      "executionCount": 636,
+      "latestCreatedExecution": {
+        "name": "aq-purpleair-poll-b99hl",
+        "createTime": "2026-12-04T21:51:14.215919Z",
+        "completionStatus": "EXECUTION_PENDING"
+      },
+      "etag": "\"CKjSzNgGEIiGl3k/cHJvamVjdHMvZmluYWwtdGVhbS01MTQyMDUvbG9jYXRpb25zL3VzLWNlbnRyYWwxL2pvYnMvYXEtcHVycGxlYWlyLXBvbGw\""
+    }
+  },
+  "aq-airnow-collect": {
+    "scheduler": {
+      "name": "projects/final-team-514205/locations/us-central1/jobs/aq-airnow-collect",
+      "httpTarget": {
+        "uri": "https://run.googleapis.com/v2/projects/final-team-514205/locations/us-central1/jobs/aq-airnow-collect:run",
+        "httpMethod": "POST",
+        "headers": {
+          "User-Agent": "Google-Cloud-Scheduler",
+          "Content-Type": "application/json"
+        },
+        "body": "e30=",
+        "oauthToken": {
+          "serviceAccountEmail": "aq-scheduler@final-team-514205.iam.gserviceaccount.com",
+          "scope": "https://www.googleapis.com/auth/cloud-platform"
+        }
+      },
+      "userUpdateTime": "2026-11-09T07:43:34.432264Z",
+      "state": "ENABLED",
+      "status": {},
+      "scheduleTime": "2026-12-04T22:40:03.875678Z",
+      "lastAttemptTime": "2026-12-04T21:40:19.829968Z",
+      "schedule": "40 * * * *",
+      "timeZone": "Etc/UTC",
+      "attemptDeadline": "180s"
+    },
+    "job": {
+      "name": "projects/final-team-514205/locations/us-central1/jobs/aq-airnow-collect",
+      "uid": "72709753-9d2a-41b3-a592-d83aad807af7",
+      "generation": "5",
+      "labels": {
+        "goog-terraform-provisioned": "true",
+        "managed_by": "terraform",
+        "project": "air-quality",
+        "segment": "s02"
+      },
+      "createTime": "2026-11-09T05:28:01.979919Z",
+      "updateTime": "2026-12-04T21:19:21.373696Z",
+      "creator": "liu0220@uchicago.edu",
+      "lastModifier": "liu0220@uchicago.edu",
+      "launchStage": "GA",
+      "template": {
+        "parallelism": 1,
+        "taskCount": 1,
+        "template": {
+          "containers": [
+            {
+              "image": "us-central1-docker.pkg.dev/final-team-514205/air-quality/airnow-collect@sha256:3214f612b060becb6c45a6acd1f3138f34b0723c5e5fc088c1eac5031e2de6ef",
+              "command": [
+                "python",
+                "-m",
+                "ingestion.airnow_collect"
+              ],
+              "env": [
+                {
+                  "name": "AIR_QUALITY_CLOUDSQL_DB",
+                  "value": "air_quality"
+                },
+                {
+                  "name": "AIR_QUALITY_GCP_PROJECT_ID",
+                  "value": "final-team-514205"
+                },
+                {
+                  "name": "AIR_QUALITY_GCS_BUCKET",
+                  "value": "final-team-514205-air-quality"
+                },
+                {
+                  "name": "AIR_QUALITY_CLOUDSQL_CONNECTION_NAME",
+                  "value": "final-team-514205:us-central1:aq-operational"
+                },
+                {
+                  "name": "AIR_QUALITY_CLOUDSQL_IAM_USER",
+                  "value": "aq-airnow@final-team-514205.iam"
+                }
+              ],
+              "resources": {
+                "limits": {
+                  "cpu": "1",
+                  "memory": "512Mi"
+                }
+              },
+              "volumeMounts": [
+                {
+                  "name": "cloudsql",
+                  "mountPath": "/cloudsql"
+                }
+              ]
+            }
+          ],
+          "volumes": [
+            {
+              "name": "cloudsql",
+              "cloudSqlInstance": {
+                "instances": [
+                  "final-team-514205:us-central1:aq-operational"
+                ]
+              }
+            }
+          ],
+          "maxRetries": 1,
+          "timeout": "1800s",
+          "serviceAccount": "aq-airnow@final-team-514205.iam.gserviceaccount.com",
+          "executionEnvironment": "EXECUTION_ENVIRONMENT_GEN2"
+        }
+      },
+      "observedGeneration": "5",
+      "terminalCondition": {
+        "type": "Ready",
+        "state": "CONDITION_SUCCEEDED"
+      },
+      "executionCount": 619,
+      "latestCreatedExecution": {
+        "name": "aq-airnow-collect-rm6zp",
+        "createTime": "2026-12-04T21:40:19.913378Z",
+        "completionTime": "2026-12-04T21:41:20.817532Z",
+        "completionStatus": "EXECUTION_SUCCEEDED"
+      },
+      "etag": "\"CNnczNgGEIDMmLIB/cHJvamVjdHMvZmluYWwtdGVhbS01MTQyMDUvbG9jYXRpb25zL3VzLWNlbnRyYWwxL2pvYnMvYXEtYWlybm93LWNvbGxlY3Q\""
+    }
+  },
+  "aq-live-sync": {
+    "scheduler": {
+      "name": "projects/final-team-514205/locations/us-central1/jobs/aq-live-sync",
+      "httpTarget": {
+        "uri": "https://run.googleapis.com/v2/projects/final-team-514205/locations/us-central1/jobs/aq-live-sync:run",
+        "httpMethod": "POST",
+        "headers": {
+          "User-Agent": "Google-Cloud-Scheduler",
+          "Content-Type": "application/json"
+        },
+        "body": "e30=",
+        "oauthToken": {
+          "serviceAccountEmail": "aq-scheduler@final-team-514205.iam.gserviceaccount.com",
+          "scope": "https://www.googleapis.com/auth/cloud-platform"
+        }
+      },
+      "userUpdateTime": "2026-12-04T21:35:42.929358Z",
+      "state": "ENABLED",
+      "status": {},
+      "scheduleTime": "2026-12-04T22:50:01.335406Z",
+      "lastAttemptTime": "2026-12-04T21:50:04.233733Z",
+      "schedule": "50 * * * *",
+      "timeZone": "Etc/UTC",
+      "attemptDeadline": "180s"
+    },
+    "job": {
+      "name": "projects/final-team-514205/locations/us-central1/jobs/aq-live-sync",
+      "uid": "397f272b-0f1e-45ba-98ac-2ac14838479d",
+      "generation": "5",
+      "labels": {
+        "goog-terraform-provisioned": "true",
+        "managed_by": "terraform",
+        "project": "air-quality",
+        "segment": "s02"
+      },
+      "createTime": "2026-11-09T05:28:01.992015Z",
+      "updateTime": "2026-12-04T21:35:30.733240Z",
+      "creator": "liu0220@uchicago.edu",
+      "lastModifier": "liu0220@uchicago.edu",
+      "launchStage": "GA",
+      "template": {
+        "parallelism": 1,
+        "taskCount": 1,
+        "template": {
+          "containers": [
+            {
+              "image": "us-central1-docker.pkg.dev/final-team-514205/air-quality/live-sync@sha256:b81713fad6cffb0685d07b9253a0bb23d281a3a6e39e913f69b0d14303991af1",
+              "command": [
+                "python",
+                "-m",
+                "warehouse.live_pipeline"
+              ],
+              "env": [
+                {
+                  "name": "AIR_QUALITY_SNOWFLAKE_CREDENTIALS_JSON",
+                  "valueSource": {
+                    "secretKeyRef": {
+                      "secret": "aq-snowflake-creds",
+                      "version": "1"
+                    }
+                  }
+                },
+                {
+                  "name": "AIR_QUALITY_CLOUDSQL_DB",
+                  "value": "air_quality"
+                },
+                {
+                  "name": "AIR_QUALITY_GCP_PROJECT_ID",
+                  "value": "final-team-514205"
+                },
+                {
+                  "name": "AIR_QUALITY_GCS_BUCKET",
+                  "value": "final-team-514205-air-quality"
+                },
+                {
+                  "name": "AIR_QUALITY_CLOUDSQL_CONNECTION_NAME",
+                  "value": "final-team-514205:us-central1:aq-operational"
+                },
+                {
+                  "name": "AIR_QUALITY_LIVE_MAX_FILES",
+                  "value": "200"
+                },
+                {
+                  "name": "AIR_QUALITY_GCP_REGION",
+                  "value": "us-central1"
+                },
+                {
+                  "name": "AIR_QUALITY_SPARK_IMAGE",
+                  "value": "us-central1-docker.pkg.dev/final-team-514205/air-quality/spark-python315@sha256:22bfeeadd8de25752a45e9617e3e4820b73870835e573f3d921af24efb96103b"
+                },
+                {
+                  "name": "AIR_QUALITY_CLOUDSQL_IAM_USER",
+                  "value": "aq-sync@final-team-514205.iam"
+                }
+              ],
+              "resources": {
+                "limits": {
+                  "cpu": "1",
+                  "memory": "1Gi"
+                }
+              },
+              "volumeMounts": [
+                {
+                  "name": "cloudsql",
+                  "mountPath": "/cloudsql"
+                }
+              ]
+            }
+          ],
+          "volumes": [
+            {
+              "name": "cloudsql",
+              "cloudSqlInstance": {
+                "instances": [
+                  "final-team-514205:us-central1:aq-operational"
+                ]
+              }
+            }
+          ],
+          "maxRetries": 0,
+          "timeout": "3300s",
+          "serviceAccount": "aq-sync@final-team-514205.iam.gserviceaccount.com",
+          "executionEnvironment": "EXECUTION_ENVIRONMENT_GEN2"
+        }
+      },
+      "observedGeneration": "5",
+      "terminalCondition": {
+        "type": "Ready",
+        "state": "CONDITION_SUCCEEDED"
+      },
+      "executionCount": 5,
+      "latestCreatedExecution": {
+        "name": "aq-live-sync-2zxv9",
+        "createTime": "2026-12-04T21:50:04.325668Z",
+        "completionStatus": "EXECUTION_RUNNING"
+      },
+      "etag": "\"CKLkzNgGEMC10d0C/cHJvamVjdHMvZmluYWwtdGVhbS01MTQyMDUvbG9jYXRpb25zL3VzLWNlbnRyYWwxL2pvYnMvYXEtbGl2ZS1zeW5j\""
+    }
+  }
+}

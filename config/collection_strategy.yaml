@@ -1,8 +1,10 @@
-# Proposed collection campaign; this file does not change the deployed jobs.
-status: proposed_not_deployed
+# Approved three-minute campaign; cloud activation is recorded after preflight.
+status: active_verified
 python: '3.15'
 reviewed_at_utc: '2026-11-17T04:10:09.995433+00:00'
+cadence_approved_date_local: '2026-12-04'
 evidence: output/collection_review/summary.json
+deployment_evidence: output/collection_review/deployment_20261204/summary.json
 purpleair:
   sensor_ids:
   - 164317
@@ -31,10 +33,10 @@ purpleair:
   - 182281
   - 309644
   maximum_active_sensors: 20
-  interval_seconds: 600
-  cron: 5,15,25,35,45,55 * * * *
+  interval_seconds: 180
+  cron: '*/3 * * * *'
   scheduler_timezone: Etc/UTC
-  planned_first_poll_utc: null
+  planned_first_poll_utc: '2026-12-04T21:00:00Z'
   activation_rule: Set the next future cron slot only after deployment preflight passes;
     never enable a campaign solely because the former November 17 target has arrived.
   stop_after_utc: '2026-12-10T06:00:00Z'
@@ -53,27 +55,29 @@ purpleair:
   outdoor_only: true
   cloud_run_retries: 0
   measured_points_per_full_call: 165
-  calls_per_day: 144
-  points_per_day: 23760
-  planning_days: 23
-  base_points: 546480
+  calls_per_day: 480
+  points_per_day: 79200
+  planning_days: 6 # Conservative ceiling; actual activation leaves less than six days.
+  base_points: 475200
   contingency_fraction: 0.1
-  points_with_contingency: 601128
+  points_with_contingency: 522720
   campaign_point_limit: 610000
   minimum_remaining_points: 250000
   first_review_after_hours: 72
   minimum_call_success_fraction: 0.95
-  first_review_expected_calls: 432
-  first_review_minimum_successful_calls: 411
+  first_review_expected_calls: 1440
+  first_review_minimum_successful_calls: 1368
 quality:
   retain_all_raw: true
   dedupe_key:
   - sensor_id
   - report_ts_utc
   hour_key: UTC hour containing last_seen; never the request hour
-  minimum_distinct_samples_per_hour: 5
-  expected_samples_per_hour: 6
-  minimum_distinct_10minute_bins: 5
+  minimum_distinct_samples_per_hour: 17
+  expected_samples_per_hour: 20
+  sample_bin_minutes: 3
+  sample_bin_basis: response_timestamp_of_unique_report
+  minimum_distinct_sample_bins: 17
   minimum_sample_span_minutes: 35
   require_both_pm_channels: true
   require_humidity: true

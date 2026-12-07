@@ -1,0 +1,780 @@
+{
+  "checked_at_utc": "2026-12-06T02:20:01.323081+00:00",
+  "query_ids": {
+    "pa_reports": "01c8e12c-030a-570b-0013-ceb20003569a",
+    "pa_rejection_reasons": "01c8e12c-030a-5382-0013-ceb200037b9a",
+    "pa_hours": "01c8e12c-030a-375c-0013-ceb200034dee",
+    "pa_campaign_hours": "01c8e12c-030a-5382-0013-ceb200037b9e",
+    "airnow_status": "01c8e12c-030a-375c-0013-ceb200034df2",
+    "airnow_coverage": "01c8e12c-030a-5382-0013-ceb200037ba2",
+    "airnow_excluded_snapshots": "01c8e12c-030a-533d-0013-ceb20003a1ba",
+    "ledger": "01c8e12c-030a-533d-0013-ceb20003a1be"
+  },
+  "pa_reports": [
+    {
+      "cohort": "campaign_3min",
+      "reports": 10911,
+      "usable_reports": 10837,
+      "sensors": 20,
+      "latest_report": "2026-12-06 01:49:33"
+    },
+    {
+      "cohort": "prior_trial",
+      "reports": 9712,
+      "usable_reports": 7582,
+      "sensors": 134,
+      "latest_report": "2026-12-04 20:59:45"
+    }
+  ],
+  "pa_rejection_reasons": [
+    {
+      "cohort": "campaign_3min",
+      "reason": "project_ab_disagreement",
+      "flagged_reports": 21,
+      "fraction_of_reports": 0.00192466318394281
+    },
+    {
+      "cohort": "campaign_3min",
+      "reason": "stale_or_invalid_clock",
+      "flagged_reports": 53,
+      "fraction_of_reports": 0.004857483273760425
+    },
+    {
+      "cohort": "prior_trial",
+      "reason": "missing_channel",
+      "flagged_reports": 74,
+      "fraction_of_reports": 0.007619439868204283
+    },
+    {
+      "cohort": "prior_trial",
+      "reason": "missing_humidity",
+      "flagged_reports": 708,
+      "fraction_of_reports": 0.0728995057660626
+    },
+    {
+      "cohort": "prior_trial",
+      "reason": "project_ab_disagreement",
+      "flagged_reports": 1508,
+      "fraction_of_reports": 0.15527182866556838
+    },
+    {
+      "cohort": "prior_trial",
+      "reason": "stale_or_invalid_clock",
+      "flagged_reports": 170,
+      "fraction_of_reports": 0.017504118616144974
+    }
+  ],
+  "pa_hours": [
+    {
+      "cohort": "campaign_3min",
+      "hours": 600,
+      "closed_hours": 580,
+      "eligible_hours": 529,
+      "empty_hours": 20,
+      "first_hour": "2026-12-04 21:00:00",
+      "last_hour": "2026-12-06 02:00:00"
+    },
+    {
+      "cohort": "prior_trial",
+      "hours": 8377,
+      "closed_hours": 8377,
+      "eligible_hours": 0,
+      "empty_hours": 0,
+      "first_hour": "2026-11-09 07:00:00",
+      "last_hour": "2026-12-04 20:00:00"
+    }
+  ],
+  "pa_campaign_hours": [
+    {
+      "observed_hour_utc": "2026-12-04 21:00:00",
+      "sensors": 20,
+      "reports": 368,
+      "valid_reports": 365,
+      "minimum_bins": 18,
+      "maximum_bins": 19,
+      "eligible_sensors": 20
+    },
+    {
+      "observed_hour_utc": "2026-12-04 22:00:00",
+      "sensors": 20,
+      "reports": 360,
+      "valid_reports": 353,
+      "minimum_bins": 10,
+      "maximum_bins": 20,
+      "eligible_sensors": 16
+    },
+    {
+      "observed_hour_utc": "2026-12-04 23:00:00",
+      "sensors": 20,
+      "reports": 391,
+      "valid_reports": 387,
+      "minimum_bins": 17,
+      "maximum_bins": 21,
+      "eligible_sensors": 20
+    },
+    {
+      "observed_hour_utc": "2026-12-05 00:00:00",
+      "sensors": 20,
+      "reports": 378,
+      "valid_reports": 376,
+      "minimum_bins": 16,
+      "maximum_bins": 20,
+      "eligible_sensors": 19
+    },
+    {
+      "observed_hour_utc": "2026-12-05 01:00:00",
+      "sensors": 20,
+      "reports": 389,
+      "valid_reports": 389,
+      "minimum_bins": 18,
+      "maximum_bins": 20,
+      "eligible_sensors": 20
+    },
+    {
+      "observed_hour_utc": "2026-12-05 02:00:00",
+      "sensors": 20,
+      "reports": 375,
+      "valid_reports": 371,
+      "minimum_bins": 15,
+      "maximum_bins": 20,
+      "eligible_sensors": 19
+    },
+    {
+      "observed_hour_utc": "2026-12-05 03:00:00",
+      "sensors": 20,
+      "reports": 373,
+      "valid_reports": 373,
+      "minimum_bins": 16,
+      "maximum_bins": 20,
+      "eligible_sensors": 19
+    },
+    {
+      "observed_hour_utc": "2026-12-05 04:00:00",
+      "sensors": 20,
+      "reports": 380,
+      "valid_reports": 378,
+      "minimum_bins": 9,
+      "maximum_bins": 20,
+      "eligible_sensors": 19
+    },
+    {
+      "observed_hour_utc": "2026-12-05 05:00:00",
+      "sensors": 20,
+      "reports": 394,
+      "valid_reports": 394,
+      "minimum_bins": 14,
+      "maximum_bins": 20,
+      "eligible_sensors": 19
+    },
+    {
+      "observed_hour_utc": "2026-12-05 06:00:00",
+      "sensors": 20,
+      "reports": 383,
+      "valid_reports": 379,
+      "minimum_bins": 12,
+      "maximum_bins": 20,
+      "eligible_sensors": 19
+    },
+    {
+      "observed_hour_utc": "2026-12-05 07:00:00",
+      "sensors": 20,
+      "reports": 362,
+      "valid_reports": 358,
+      "minimum_bins": 15,
+      "maximum_bins": 20,
+      "eligible_sensors": 17
+    },
+    {
+      "observed_hour_utc": "2026-12-05 08:00:00",
+      "sensors": 20,
+      "reports": 387,
+      "valid_reports": 381,
+      "minimum_bins": 17,
+      "maximum_bins": 20,
+      "eligible_sensors": 20
+    },
+    {
+      "observed_hour_utc": "2026-12-05 09:00:00",
+      "sensors": 20,
+      "reports": 371,
+      "valid_reports": 368,
+      "minimum_bins": 15,
+      "maximum_bins": 20,
+      "eligible_sensors": 14
+    },
+    {
+      "observed_hour_utc": "2026-12-05 10:00:00",
+      "sensors": 20,
+      "reports": 393,
+      "valid_reports": 392,
+      "minimum_bins": 18,
+      "maximum_bins": 20,
+      "eligible_sensors": 20
+    },
+    {
+      "observed_hour_utc": "2026-12-05 11:00:00",
+      "sensors": 20,
+      "reports": 371,
+      "valid_reports": 369,
+      "minimum_bins": 17,
+      "maximum_bins": 20,
+      "eligible_sensors": 20
+    },
+    {
+      "observed_hour_utc": "2026-12-05 12:00:00",
+      "sensors": 20,
+      "reports": 376,
+      "valid_reports": 375,
+      "minimum_bins": 14,
+      "maximum_bins": 20,
+      "eligible_sensors": 18
+    },
+    {
+      "observed_hour_utc": "2026-12-05 13:00:00",
+      "sensors": 20,
+      "reports": 380,
+      "valid_reports": 379,
+      "minimum_bins": 16,
+      "maximum_bins": 20,
+      "eligible_sensors": 19
+    },
+    {
+      "observed_hour_utc": "2026-12-05 14:00:00",
+      "sensors": 20,
+      "reports": 382,
+      "valid_reports": 382,
+      "minimum_bins": 17,
+      "maximum_bins": 21,
+      "eligible_sensors": 20
+    },
+    {
+      "observed_hour_utc": "2026-12-05 15:00:00",
+      "sensors": 20,
+      "reports": 381,
+      "valid_reports": 380,
+      "minimum_bins": 16,
+      "maximum_bins": 20,
+      "eligible_sensors": 19
+    },
+    {
+      "observed_hour_utc": "2026-12-05 16:00:00",
+      "sensors": 20,
+      "reports": 376,
+      "valid_reports": 373,
+      "minimum_bins": 15,
+      "maximum_bins": 21,
+      "eligible_sensors": 17
+    },
+    {
+      "observed_hour_utc": "2026-12-05 17:00:00",
+      "sensors": 20,
+      "reports": 362,
+      "valid_reports": 358,
+      "minimum_bins": 10,
+      "maximum_bins": 20,
+      "eligible_sensors": 17
+    },
+    {
+      "observed_hour_utc": "2026-12-05 18:00:00",
+      "sensors": 20,
+      "reports": 371,
+      "valid_reports": 370,
+      "minimum_bins": 14,
+      "maximum_bins": 21,
+      "eligible_sensors": 19
+    },
+    {
+      "observed_hour_utc": "2026-12-05 19:00:00",
+      "sensors": 20,
+      "reports": 372,
+      "valid_reports": 367,
+      "minimum_bins": 14,
+      "maximum_bins": 19,
+      "eligible_sensors": 19
+    },
+    {
+      "observed_hour_utc": "2026-12-05 20:00:00",
+      "sensors": 20,
+      "reports": 383,
+      "valid_reports": 380,
+      "minimum_bins": 17,
+      "maximum_bins": 20,
+      "eligible_sensors": 20
+    },
+    {
+      "observed_hour_utc": "2026-12-05 21:00:00",
+      "sensors": 20,
+      "reports": 379,
+      "valid_reports": 378,
+      "minimum_bins": 14,
+      "maximum_bins": 20,
+      "eligible_sensors": 19
+    },
+    {
+      "observed_hour_utc": "2026-12-05 22:00:00",
+      "sensors": 20,
+      "reports": 389,
+      "valid_reports": 386,
+      "minimum_bins": 18,
+      "maximum_bins": 20,
+      "eligible_sensors": 20
+    },
+    {
+      "observed_hour_utc": "2026-12-05 23:00:00",
+      "sensors": 20,
+      "reports": 399,
+      "valid_reports": 396,
+      "minimum_bins": 17,
+      "maximum_bins": 21,
+      "eligible_sensors": 20
+    },
+    {
+      "observed_hour_utc": "2026-12-06 00:00:00",
+      "sensors": 20,
+      "reports": 392,
+      "valid_reports": 392,
+      "minimum_bins": 15,
+      "maximum_bins": 21,
+      "eligible_sensors": 19
+    },
+    {
+      "observed_hour_utc": "2026-12-06 01:00:00",
+      "sensors": 20,
+      "reports": 294,
+      "valid_reports": 288,
+      "minimum_bins": 3,
+      "maximum_bins": 17,
+      "eligible_sensors": 2
+    },
+    {
+      "observed_hour_utc": "2026-12-06 02:00:00",
+      "sensors": 20,
+      "reports": 0,
+      "valid_reports": 0,
+      "minimum_bins": 0,
+      "maximum_bins": 0,
+      "eligible_sensors": 0
+    }
+  ],
+  "airnow_status": [
+    {
+      "pollutant": "CO",
+      "observation_status": "blank_slot",
+      "station_hours": 24738,
+      "usable": 0,
+      "usable_aqi": 0
+    },
+    {
+      "pollutant": "NO2",
+      "observation_status": "blank_slot",
+      "station_hours": 24090,
+      "usable": 0,
+      "usable_aqi": 0
+    },
+    {
+      "pollutant": "NO2",
+      "observation_status": "present",
+      "station_hours": 648,
+      "usable": 640,
+      "usable_aqi": 648
+    },
+    {
+      "pollutant": "OZONE",
+      "observation_status": "aqi_only",
+      "station_hours": 44,
+      "usable": 0,
+      "usable_aqi": 44
+    },
+    {
+      "pollutant": "OZONE",
+      "observation_status": "blank_slot",
+      "station_hours": 21627,
+      "usable": 0,
+      "usable_aqi": 0
+    },
+    {
+      "pollutant": "OZONE",
+      "observation_status": "present",
+      "station_hours": 3067,
+      "usable": 3067,
+      "usable_aqi": 3067
+    },
+    {
+      "pollutant": "PM10",
+      "observation_status": "aqi_only",
+      "station_hours": 53,
+      "usable": 0,
+      "usable_aqi": 53
+    },
+    {
+      "pollutant": "PM10",
+      "observation_status": "blank_slot",
+      "station_hours": 22398,
+      "usable": 0,
+      "usable_aqi": 0
+    },
+    {
+      "pollutant": "PM10",
+      "observation_status": "present",
+      "station_hours": 2287,
+      "usable": 2285,
+      "usable_aqi": 2286
+    },
+    {
+      "pollutant": "PM25",
+      "observation_status": "aqi_only",
+      "station_hours": 48,
+      "usable": 0,
+      "usable_aqi": 48
+    },
+    {
+      "pollutant": "PM25",
+      "observation_status": "blank_slot",
+      "station_hours": 11398,
+      "usable": 0,
+      "usable_aqi": 0
+    },
+    {
+      "pollutant": "PM25",
+      "observation_status": "present",
+      "station_hours": 13276,
+      "usable": 13176,
+      "usable_aqi": 13261
+    },
+    {
+      "pollutant": "PM25",
+      "observation_status": "withdrawn_value",
+      "station_hours": 16,
+      "usable": 0,
+      "usable_aqi": 0
+    },
+    {
+      "pollutant": "SO2",
+      "observation_status": "blank_slot",
+      "station_hours": 22802,
+      "usable": 0,
+      "usable_aqi": 0
+    },
+    {
+      "pollutant": "SO2",
+      "observation_status": "present",
+      "station_hours": 1936,
+      "usable": 1936,
+      "usable_aqi": 0
+    }
+  ],
+  "airnow_coverage": [
+    {
+      "pollutant": "CO",
+      "station_hours": 24738,
+      "stations": 38,
+      "distinct_hours": 651,
+      "first_hour": "2026-11-06 07:00:00",
+      "last_hour": "2026-12-06 00:00:00"
+    },
+    {
+      "pollutant": "NO2",
+      "station_hours": 24738,
+      "stations": 38,
+      "distinct_hours": 651,
+      "first_hour": "2026-11-06 07:00:00",
+      "last_hour": "2026-12-06 00:00:00"
+    },
+    {
+      "pollutant": "OZONE",
+      "station_hours": 24738,
+      "stations": 38,
+      "distinct_hours": 651,
+      "first_hour": "2026-11-06 07:00:00",
+      "last_hour": "2026-12-06 00:00:00"
+    },
+    {
+      "pollutant": "PM10",
+      "station_hours": 24738,
+      "stations": 38,
+      "distinct_hours": 651,
+      "first_hour": "2026-11-06 07:00:00",
+      "last_hour": "2026-12-06 00:00:00"
+    },
+    {
+      "pollutant": "PM25",
+      "station_hours": 24738,
+      "stations": 38,
+      "distinct_hours": 651,
+      "first_hour": "2026-11-06 07:00:00",
+      "last_hour": "2026-12-06 00:00:00"
+    },
+    {
+      "pollutant": "SO2",
+      "station_hours": 24738,
+      "stations": 38,
+      "distinct_hours": 651,
+      "first_hour": "2026-11-06 07:00:00",
+      "last_hour": "2026-12-06 00:00:00"
+    }
+  ],
+  "airnow_excluded_snapshots": [
+    {
+      "hours_with_newer_excluded_snapshot": 0,
+      "excluded_snapshots": 0
+    }
+  ],
+  "ledger": [
+    {
+      "batch": "aq-live-20261204202007-668f0773",
+      "commit_sha256": "e57b4542acb2a234529ad8ca76e884ff77a8545a506341dc2ca5050b06eb416f",
+      "commit_generation": "1796415826418222",
+      "bronze_row_count": 26335,
+      "method_version": "silver-v1-aa2418d6738f8135",
+      "processed_at_utc": "2026-12-04 22:30:38.472601"
+    },
+    {
+      "batch": "aq-live-20261204212850-76ae0f1b",
+      "commit_sha256": "6c9b5a6ad075e9327212c72f1313a51aa054b94673d31f5baefe406bd3004b45",
+      "commit_generation": "1796419917733035",
+      "bronze_row_count": 131120,
+      "method_version": "silver-v1-aa2418d6738f8135",
+      "processed_at_utc": "2026-12-04 22:30:38.472601"
+    },
+    {
+      "batch": "aq-live-20261204213746-ee47288d",
+      "commit_sha256": "e918fcefb7455dd5ad2b5c6c31573ff2d2e2fa24ca26c754aeaf878f635819bd",
+      "commit_generation": "1796421011722228",
+      "bronze_row_count": 3126744,
+      "method_version": "silver-v1-aa2418d6738f8135",
+      "processed_at_utc": "2026-12-04 22:30:38.472601"
+    },
+    {
+      "batch": "aq-live-20261204215126-f9c42ae8",
+      "commit_sha256": "cc057e0450ff104f8e251e4409b7caf0d4da696d3f057e0a3a54fbdf78c35cec",
+      "commit_generation": "1796422093064304",
+      "bronze_row_count": 5108214,
+      "method_version": "silver-v1-aa2418d6738f8135",
+      "processed_at_utc": "2026-12-04 22:30:38.472601"
+    },
+    {
+      "batch": "aq-live-20261204225152-7f468677",
+      "commit_sha256": "26781a3de4c63e1ec3a0390d4a6b146cc15bf9ffa786a4086baa6ebc8a05cbff",
+      "commit_generation": "1796425655599424",
+      "bronze_row_count": 4689494,
+      "method_version": "silver-v1-aa2418d6738f8135",
+      "processed_at_utc": "2026-12-04 23:08:46.569571"
+    },
+    {
+      "batch": "aq-live-20261204235153-f286c9c3",
+      "commit_sha256": "47472b7591af36728066712e4955a0cebe16f68bcd2a66bcfb363cd5f16f8478",
+      "commit_generation": "1796429286242701",
+      "bronze_row_count": 4715664,
+      "method_version": "silver-v1-aa2418d6738f8135",
+      "processed_at_utc": "2026-12-05 00:09:15.001068"
+    },
+    {
+      "batch": "aq-live-20261205005218-57b6d94f",
+      "commit_sha256": "01439988162a49bb592450bf3bc6f1895baa4384e02489fa22407b90e3f76509",
+      "commit_generation": "1796432837284044",
+      "bronze_row_count": 4715664,
+      "method_version": "silver-v1-aa2418d6738f8135",
+      "processed_at_utc": "2026-12-05 01:08:26.284793"
+    },
+    {
+      "batch": "aq-live-20261205015200-978f2f25",
+      "commit_sha256": "ec86c7d09e434ccc7ed9bfd9a77a3117beab7b0c291817e8caf8cfd31adb13a4",
+      "commit_generation": "1796436512709878",
+      "bronze_row_count": 4715940,
+      "method_version": "silver-v1-aa2418d6738f8135",
+      "processed_at_utc": "2026-12-05 02:09:40.904016"
+    },
+    {
+      "batch": "aq-live-20261205025158-32d94278",
+      "commit_sha256": "3d4e8fd685fef5ff2d20c6470d00adbc1ed5525292224a9072dc51771099ae5b",
+      "commit_generation": "1796440140484157",
+      "bronze_row_count": 4742488,
+      "method_version": "silver-v1-aa2418d6738f8135",
+      "processed_at_utc": "2026-12-05 03:10:09.931824"
+    },
+    {
+      "batch": "aq-live-20261205035148-e57ec94d",
+      "commit_sha256": "4ece9082a2d2aee875f66ff4d443e7e1cffcf08584bf0d8c2cf0bd26aae5b363",
+      "commit_generation": "1796443649799973",
+      "bronze_row_count": 4716312,
+      "method_version": "silver-v1-aa2418d6738f8135",
+      "processed_at_utc": "2026-12-05 04:08:39.110565"
+    },
+    {
+      "batch": "aq-live-20261205045143-9582104d",
+      "commit_sha256": "ec3594d7b1fea7e6a089f8cb806a5204c0f959f0197c91fb617aab6346570952",
+      "commit_generation": "1796447232487026",
+      "bronze_row_count": 4716312,
+      "method_version": "silver-v1-aa2418d6738f8135",
+      "processed_at_utc": "2026-12-05 05:08:22.966875"
+    },
+    {
+      "batch": "aq-live-20261205055138-559e793d",
+      "commit_sha256": "3336a77e886d939acbd33644b20d05e1d571b08289b178f19ac6541b32e03ed2",
+      "commit_generation": "1796450793665201",
+      "bronze_row_count": 4716312,
+      "method_version": "silver-v1-aa2418d6738f8135",
+      "processed_at_utc": "2026-12-05 06:07:57.016293"
+    },
+    {
+      "batch": "aq-live-20261205065152-e15a0d89",
+      "commit_sha256": "248a7c2d2560aa8cc0e7a039e03f8993d8a2febb717e9770aa19347704c04ac6",
+      "commit_generation": "1796454481718411",
+      "bronze_row_count": 4690136,
+      "method_version": "silver-v1-aa2418d6738f8135",
+      "processed_at_utc": "2026-12-05 07:09:12.851615"
+    },
+    {
+      "batch": "aq-live-20261205075155-86f8744e",
+      "commit_sha256": "0ed82fcdc6e8e138389ebc1be156cc244a24faff43d44c8ed12511c96bdaaf89",
+      "commit_generation": "1796457998145779",
+      "bronze_row_count": 4716312,
+      "method_version": "silver-v1-aa2418d6738f8135",
+      "processed_at_utc": "2026-12-05 08:07:54.279003"
+    },
+    {
+      "batch": "aq-live-20261205085205-f46f248e",
+      "commit_sha256": "a840c8d9847d1b12097770a70d51419ffc99561ae19c7631edefdc681f1debc7",
+      "commit_generation": "1796461634117167",
+      "bronze_row_count": 4716312,
+      "method_version": "silver-v1-aa2418d6738f8135",
+      "processed_at_utc": "2026-12-05 09:08:27.417363"
+    },
+    {
+      "batch": "aq-live-20261205095157-720cf475",
+      "commit_sha256": "4491efa7a9303ca765b3a01d0e1882bc94944bb0fc17caf2f8af53c54365f804",
+      "commit_generation": "1796465230265763",
+      "bronze_row_count": 4716312,
+      "method_version": "silver-v1-aa2418d6738f8135",
+      "processed_at_utc": "2026-12-05 10:08:20.192827"
+    },
+    {
+      "batch": "aq-live-20261205105158-a670aebd",
+      "commit_sha256": "56112aef4cc3bb04cd9f4abc7d89a7dd530fa0830fce37bf11615b1900b5a146",
+      "commit_generation": "1796468878158483",
+      "bronze_row_count": 4716312,
+      "method_version": "silver-v1-aa2418d6738f8135",
+      "processed_at_utc": "2026-12-05 11:09:15.120279"
+    },
+    {
+      "batch": "aq-live-20261205115206-7b24426c",
+      "commit_sha256": "42b06fce1ced93a58f8f3d721ce0e919abd2932890179b456804d96f8288f37d",
+      "commit_generation": "1796472481701197",
+      "bronze_row_count": 4716312,
+      "method_version": "silver-v1-aa2418d6738f8135",
+      "processed_at_utc": "2026-12-05 12:09:14.699714"
+    },
+    {
+      "batch": "aq-live-20261205125201-69b05afc",
+      "commit_sha256": "6e66097a9d50a821d3a2e2928f3a38f4674069d21aa310ff963f9df240b521e4",
+      "commit_generation": "1796476065437049",
+      "bronze_row_count": 4716312,
+      "method_version": "silver-v1-aa2418d6738f8135",
+      "processed_at_utc": "2026-12-05 13:08:57.600236"
+    },
+    {
+      "batch": "aq-live-20261205135207-d146505e",
+      "commit_sha256": "b607eec3f5f6f5900b7d3e3f18b668eca1c7502dc7ec7865218613613522961c",
+      "commit_generation": "1796479701502784",
+      "bronze_row_count": 4716312,
+      "method_version": "silver-v1-aa2418d6738f8135",
+      "processed_at_utc": "2026-12-05 14:09:41.147296"
+    },
+    {
+      "batch": "aq-live-20261205145212-cce65147",
+      "commit_sha256": "d5d95839e9f9124d73040d64d7faeab898a805e8a232732d0ba68a626493e6a4",
+      "commit_generation": "1796483248219488",
+      "bronze_row_count": 4716312,
+      "method_version": "silver-v1-aa2418d6738f8135",
+      "processed_at_utc": "2026-12-05 15:08:39.889038"
+    },
+    {
+      "batch": "aq-live-20261205155158-0eb1337c",
+      "commit_sha256": "3354dc6607cf24d3192ceca06df178dcddf647cbd86c0c92461fea69183ca558",
+      "commit_generation": "1796486910504805",
+      "bronze_row_count": 4742488,
+      "method_version": "silver-v1-aa2418d6738f8135",
+      "processed_at_utc": "2026-12-05 16:09:44.145516"
+    },
+    {
+      "batch": "aq-live-20261205165150-6bde512f",
+      "commit_sha256": "a871a15cd08246a9591ef328339f899e6695b01cc8f029ff798cf6b2be733448",
+      "commit_generation": "1796490518480231",
+      "bronze_row_count": 4716924,
+      "method_version": "silver-v1-aa2418d6738f8135",
+      "processed_at_utc": "2026-12-05 17:09:53.839172"
+    },
+    {
+      "batch": "aq-live-20261205175159-487c0dec",
+      "commit_sha256": "37244c2adcf3a9639605ebd64d04bbf729b460cf985c3590af317411a069c3c6",
+      "commit_generation": "1796494032370910",
+      "bronze_row_count": 4690778,
+      "method_version": "silver-v1-aa2418d6738f8135",
+      "processed_at_utc": "2026-12-05 18:08:27.040174"
+    },
+    {
+      "batch": "aq-live-20261205185156-2e6d54d0",
+      "commit_sha256": "da18d067828d0927df0ca212eb02636366882731c40fecd7cd64882851bb4afb",
+      "commit_generation": "1796497634509802",
+      "bronze_row_count": 4743142,
+      "method_version": "silver-v1-aa2418d6738f8135",
+      "processed_at_utc": "2026-12-05 19:08:25.601019"
+    },
+    {
+      "batch": "aq-live-20261205195206-c5ca3f07",
+      "commit_sha256": "d27f8fc5b8e94bbe020e9532c6b5662f5820ba0bdde6f689fde76735b66ead54",
+      "commit_generation": "1796501282349501",
+      "bronze_row_count": 4690778,
+      "method_version": "silver-v1-aa2418d6738f8135",
+      "processed_at_utc": "2026-12-05 20:09:15.413826"
+    },
+    {
+      "batch": "aq-live-20261205205150-bb90866e",
+      "commit_sha256": "0f8958150f37e333489fbb1a15e4bfcb69c02c1ba9747af5f0baeade0f190b0c",
+      "commit_generation": "1796504871457430",
+      "bronze_row_count": 4743142,
+      "method_version": "silver-v1-aa2418d6738f8135",
+      "processed_at_utc": "2026-12-05 21:09:07.389796"
+    },
+    {
+      "batch": "aq-live-20261205215149-8cdbb123",
+      "commit_sha256": "2c9558fcbef5653239bf19c173ad79ff76839bc4d2c8af926295351fdd6da50f",
+      "commit_generation": "1796508411026829",
+      "bronze_row_count": 4716960,
+      "method_version": "silver-v1-aa2418d6738f8135",
+      "processed_at_utc": "2026-12-05 22:08:30.100030"
+    },
+    {
+      "batch": "aq-live-20261205225138-e1444858",
+      "commit_sha256": "5b03a9c70c47fae038b0c18724fd92e46ea8a3e56c5bb56663c23fa2025017c4",
+      "commit_generation": "1796512045418113",
+      "bronze_row_count": 4716960,
+      "method_version": "silver-v1-aa2418d6738f8135",
+      "processed_at_utc": "2026-12-05 23:08:38.852754"
+    },
+    {
+      "batch": "aq-live-20261205235136-cdd83cec",
+      "commit_sha256": "a72259d933495403767a5252280d358d859fbac378efc08d2ace5756ab5ea92e",
+      "commit_generation": "1796515641871075",
+      "bronze_row_count": 4716960,
+      "method_version": "silver-v1-aa2418d6738f8135",
+      "processed_at_utc": "2026-12-06 00:08:38.132318"
+    },
+    {
+      "batch": "aq-live-20261206005148-e1a2fc51",
+      "commit_sha256": "727128e01775b41a645f9fe1754e59a919a96cd0d10678fce98b8fd9b8503633",
+      "commit_generation": "1796519301087334",
+      "bronze_row_count": 4716960,
+      "method_version": "silver-v1-aa2418d6738f8135",
+      "processed_at_utc": "2026-12-06 01:09:37.858129"
+    },
+    {
+      "batch": "aq-live-20261206015200-9a5b925b",
+      "commit_sha256": "328c5d56579f000cac596a819c0aa3ca0c34b6b7ef2eba9af7ec2f409dac1b13",
+      "commit_generation": "1796522840664472",
+      "bronze_row_count": 4690778,
+      "method_version": "silver-v1-aa2418d6738f8135",
+      "processed_at_utc": "2026-12-06 02:08:42.607611"
+    }
+  ]
+}

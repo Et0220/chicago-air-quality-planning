@@ -1,0 +1,29 @@
+{
+  "contract_version": "live-bronze-v1",
+  "input_fingerprint": "b99fd2cc7f0d7399665ecb89c3a035253a4470cdfd4c8598a4332f23d629f673",
+  "sources": [
+    {
+      "bytes": 7985,
+      "input_generation": "1796415130044425",
+      "input_uri": "gs://final-team-514205-aq-spark-scratch/live/inputs/b21afe97914fa38579f258d5730583530809c413c91efe395793e8ea48006397/raw",
+      "md5": "uFHhzUMGJd93FLqD9d1SRw==",
+      "retrieved_at_utc": "2026-11-09T07:39:31.360000+00:00",
+      "source": "purpleair",
+      "source_generation": "1794209971355170",
+      "source_uri": "gs://final-team-514205-air-quality/raw/purpleair/dt=2026-11-09/hh=07/purpleair_20261109T073930Z_e5edcce9.json",
+      "time_basis": "gcs_creation_time"
+    },
+    {
+      "bytes": 997118,
+      "input_generation": "1796415130525654",
+      "input_uri": "gs://final-team-514205-aq-spark-scratch/live/inputs/887c93e4ab1f3c01c241946a8001a10bc2bb24d6482f1bb3b4aacacd7b01df13/raw",
+      "md5": "wsAnfudZ+OcaSnUYgL1eEg==",
+      "retrieved_at_utc": "2026-11-09T07:39:30.443712+00:00",
+      "snapshot_hour_utc": "2026-11-06T07:00:00+00:00",
+      "source": "airnow",
+      "source_generation": "1794209970658877",
+      "source_uri": "gs://final-team-514205-air-quality/raw/airnow/dt=2026-11-06/hh=07/HourlyAQObs_2026110607_70d7356cbdb3ff92774948ff71cd59c7d7738bd8b320ea4e2fbdbc8edb2547c2.dat",
+      "time_basis": "legacy_first_retrieval"
+    }
+  ]
+}

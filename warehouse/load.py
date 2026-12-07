@@ -84,7 +84,10 @@ def bootstrap(config):
             for statement in sqlparse.split(render(path, config)):
                 cur.execute(statement)
         username = cur.execute("SELECT CURRENT_USER()").fetchone()[0]
-        cur.execute("GRANT ROLE AQ_LOADER TO USER IDENTIFIER(%s)", (username,))
+        cur.execute(
+            "GRANT ROLE AQ_LOADER TO USER IDENTIFIER(%s)",
+            ('"' + username.replace('"', '""') + '"',),
+        )
         properties = cur.execute("DESC STORAGE INTEGRATION AQ_GCS_READ").fetchall()
         principal = next(
             row[2] for row in properties if row[0] == "STORAGE_GCP_SERVICE_ACCOUNT"
@@ -98,7 +101,7 @@ def stage_epa(cur, snapshot, config):
     properties = cur.execute("DESC STAGE EPA_CURATED_STAGE").fetchall()
     url = next(row[3] for row in properties if row[1] == "URL")
     expected_url = f"gcs://{config['bucket']}/{config['prefix']}/"
-    if url != expected_url:
+    if json.loads(url) != [expected_url]:
         raise ValueError("External stage URL does not match the validated commit root")
     cur.execute(
         "CREATE OR REPLACE TEMP TABLE COMMITTED_FILES ("
@@ -243,12 +246,17 @@ LEFT JOIN dim_monitor dm ON {alias}.monitor_key = dm.monitor_key
 """
 
 
-def promote(cur, snapshot, references):
-    year, batch = snapshot["commit"]["year"], snapshot["commit"]["batch"]
-    generation = snapshot["commit_generation"]
+def apply_reference_history(cur):
+    new_events = cur.execute("""SELECT COUNT(*) FROM EVENT_INPUT i
+        WHERE i.kind IN ('site','monitor') AND NOT EXISTS (
+        SELECT 1 FROM DIMENSION_EVENT e WHERE e.kind=i.kind
+        AND e.natural_key=i.natural_key
+        AND e.effective_at_utc=i.effective_at_utc)""").fetchone()[0]
     cur.execute("CALL apply_dimension_events()")
     # New historical evidence may change the valid version for already loaded facts.
-    cur.execute(f"""UPDATE fact_epa_hourly f
+    # Unchanged reference events do not require rescanning every prior archive year.
+    if new_events:
+        cur.execute(f"""UPDATE fact_epa_hourly f
         SET site_sk = j.site_sk, monitor_sk = j.monitor_sk
         FROM (SELECT s.monitor_key, s.observed_hour_utc,
             COALESCE(ds.site_sk,'0') AS site_sk,
@@ -256,6 +264,16 @@ def promote(cur, snapshot, references):
             FROM fact_epa_hourly s {dimension_join()}) j
         WHERE f.monitor_key=j.monitor_key AND f.observed_hour_utc=j.observed_hour_utc
         AND (f.site_sk <> j.site_sk OR f.monitor_sk <> j.monitor_sk)""")
+    return {
+        "new_reference_events": new_events,
+        "historical_rekey_performed": bool(new_events),
+    }
+
+
+def promote(cur, snapshot, references):
+    year, batch = snapshot["commit"]["year"], snapshot["commit"]["batch"]
+    generation = snapshot["commit_generation"]
+    reference_update = apply_reference_history(cur)
     cur.execute("""MERGE INTO dim_pollutant d USING (
         SELECT pollutant, MIN(parameter_name) AS parameter_name,
         MIN(unit_standard) AS unit_standard FROM EPA_TYPED GROUP BY pollutant
@@ -316,6 +334,7 @@ def promote(cur, snapshot, references):
             sum(snapshot["expected"].values()),
         ),
     )
+    return reference_update
 
 
 def verify_facts(cur, snapshot):
@@ -382,7 +401,7 @@ def load(client, config, year):
             # All temp-table DDL is complete before the atomic fact/dimension promotion.
             cur.execute("BEGIN")
             try:
-                promote(cur, snapshot, references)
+                reference_update = promote(cur, snapshot, references)
                 unknown = verify_facts(cur, snapshot)
                 verify_snapshot(client, snapshot)
                 cur.execute("COMMIT")
@@ -405,6 +424,7 @@ def load(client, config, year):
                 "by_pollutant": snapshot["expected"],
                 "unknown_dimensions": unknown,
                 "reference_sha256": references["sha256"],
+                "reference_update": reference_update,
                 "monthly_query_seconds": elapsed,
                 "monthly_query_under_10s": elapsed < 10,
                 "monthly_query_id": cur.sfqid,

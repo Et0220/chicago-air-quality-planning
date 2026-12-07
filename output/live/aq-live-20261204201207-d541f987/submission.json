@@ -1,0 +1,12 @@
+{
+  "batch": "aq-live-20261204201207-d541f987",
+  "bucket": "final-team-514205-air-quality",
+  "failure_reason": "CLI credential refresh failed before Dataproc creation",
+  "input_fingerprint": "b99fd2cc7f0d7399665ecb89c3a035253a4470cdfd4c8598a4332f23d629f673",
+  "lock_generation": "1796415128074333",
+  "output": "gs://final-team-514205-aq-spark-scratch/live/runs/aq-live-20261204201207-d541f987/result",
+  "project": "final-team-514205",
+  "region": "us-central1",
+  "scratch": "final-team-514205-aq-spark-scratch",
+  "status": "failed_lock_released"
+}

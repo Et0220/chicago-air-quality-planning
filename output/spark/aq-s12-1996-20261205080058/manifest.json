@@ -1,0 +1,81 @@
+{
+  "ingested_at_utc": "2026-12-05T08:00:59.969882+00:00",
+  "input_fingerprint": "1cd747013c80a3eda727b2d57b3e4fb8a00d15f3ac2f613404e2577ffb44f840",
+  "sources": [
+    {
+      "csv_bytes": 984040422,
+      "csv_columns": 24,
+      "csv_md5": "7d787cf8140412f398b77d57fa81533a",
+      "input_generation": "1796457658763962",
+      "input_uri": "gs://final-team-514205-aq-spark-scratch/s12/inputs/1996/carbon_monoxide/g1794210472474956.csv",
+      "listed_rows": 4292088,
+      "pollutant": "carbon_monoxide",
+      "raw_generation": "1794205162757265",
+      "raw_uri": "gs://final-team-514205-air-quality/raw/epa/1996/hourly_42101_1996.zip",
+      "stage_generation": "1794210472474956",
+      "stage_uri": "gs://final-team-514205-air-quality/staging/epa/42101/1996/hourly_42101_1996__g1794205162757265.csv",
+      "staged_rows": 4292088,
+      "year": 1996
+    },
+    {
+      "csv_bytes": 707045481,
+      "csv_columns": 24,
+      "csv_md5": "b1acece2e08f4f8ca54c6b364be4483e",
+      "input_generation": "1796457659071159",
+      "input_uri": "gs://final-team-514205-aq-spark-scratch/s12/inputs/1996/nitrogen_dioxide/g1794210611945536.csv",
+      "listed_rows": 3080475,
+      "pollutant": "nitrogen_dioxide",
+      "raw_generation": "1794205182602217",
+      "raw_uri": "gs://final-team-514205-air-quality/raw/epa/1996/hourly_42602_1996.zip",
+      "stage_generation": "1794210611945536",
+      "stage_uri": "gs://final-team-514205-air-quality/staging/epa/42602/1996/hourly_42602_1996__g1794205182602217.csv",
+      "staged_rows": 3080475,
+      "year": 1996
+    },
+    {
+      "csv_bytes": 1445793904,
+      "csv_columns": 24,
+      "csv_md5": "70e830558042a599140476329381603d",
+      "input_generation": "1796457659351468",
+      "input_uri": "gs://final-team-514205-aq-spark-scratch/s12/inputs/1996/ozone/g1794210555443141.csv",
+      "listed_rows": 6739523,
+      "pollutant": "ozone",
+      "raw_generation": "1794205358087514",
+      "raw_uri": "gs://final-team-514205-air-quality/raw/epa/1996/hourly_44201_1996.zip",
+      "stage_generation": "1794210555443141",
+      "stage_uri": "gs://final-team-514205-air-quality/staging/epa/44201/1996/hourly_44201_1996__g1794205358087514.csv",
+      "staged_rows": 6739523,
+      "year": 1996
+    },
+    {
+      "csv_bytes": 228705689,
+      "csv_columns": 24,
+      "csv_md5": "1676da9829de99069021cbd3f149dee2",
+      "input_generation": "1796457659599442",
+      "input_uri": "gs://final-team-514205-aq-spark-scratch/s12/inputs/1996/pm10/g1794210624945238.csv",
+      "listed_rows": 887679,
+      "pollutant": "pm10",
+      "raw_generation": "1794205187531367",
+      "raw_uri": "gs://final-team-514205-air-quality/raw/epa/1996/hourly_81102_1996.zip",
+      "stage_generation": "1794210624945238",
+      "stage_uri": "gs://final-team-514205-air-quality/staging/epa/81102/1996/hourly_81102_1996__g1794205187531367.csv",
+      "staged_rows": 887679,
+      "year": 1996
+    },
+    {
+      "csv_bytes": 1256144037,
+      "csv_columns": 24,
+      "csv_md5": "07655c85697c0aee0ab021f3397706e3",
+      "input_generation": "1796457659901624",
+      "input_uri": "gs://final-team-514205-aq-spark-scratch/s12/inputs/1996/sulfur_dioxide/g1794210624336459.csv",
+      "listed_rows": 5587328,
+      "pollutant": "sulfur_dioxide",
+      "raw_generation": "1794205381314293",
+      "raw_uri": "gs://final-team-514205-air-quality/raw/epa/1996/hourly_42401_1996.zip",
+      "stage_generation": "1794210624336459",
+      "stage_uri": "gs://final-team-514205-air-quality/staging/epa/42401/1996/hourly_42401_1996__g1794205381314293.csv",
+      "staged_rows": 5587328,
+      "year": 1996
+    }
+  ]
+}

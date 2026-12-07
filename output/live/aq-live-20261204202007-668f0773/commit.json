@@ -1,0 +1,106 @@
+{
+  "batch": "aq-live-20261204202007-668f0773",
+  "code_fingerprint": "42d6b8f12e789b0ba6e05940fbe79db8413f45e3188f127c35efcecff5ac63f9",
+  "contract_version": "live-bronze-v1",
+  "counts": [
+    {
+      "record_type": "observation",
+      "rows": 26202,
+      "snapshot_id": "887c93e4ab1f3c01c241946a8001a10bc2bb24d6482f1bb3b4aacacd7b01df13"
+    },
+    {
+      "record_type": "snapshot",
+      "rows": 1,
+      "snapshot_id": "887c93e4ab1f3c01c241946a8001a10bc2bb24d6482f1bb3b4aacacd7b01df13"
+    },
+    {
+      "record_type": "observation",
+      "rows": 131,
+      "snapshot_id": "b21afe97914fa38579f258d5730583530809c413c91efe395793e8ea48006397"
+    },
+    {
+      "record_type": "snapshot",
+      "rows": 1,
+      "snapshot_id": "b21afe97914fa38579f258d5730583530809c413c91efe395793e8ea48006397"
+    }
+  ],
+  "files": [
+    {
+      "bytes": 1180206,
+      "generation": "1796415824482598",
+      "md5": "iypoJhs+kodoGwx+2qXkcg==",
+      "uri": "gs://final-team-514205-air-quality/staging/live/bronze/batches/aq-live-20261204202007-668f0773/part-00000-b2e3fd5a-267c-4d18-99cb-df851a9e8278-c000.snappy.parquet"
+    },
+    {
+      "bytes": 1222315,
+      "generation": "1796415825069782",
+      "md5": "w07Z3EELvgg6SzapvIAKOQ==",
+      "uri": "gs://final-team-514205-air-quality/staging/live/bronze/batches/aq-live-20261204202007-668f0773/part-00001-b2e3fd5a-267c-4d18-99cb-df851a9e8278-c000.snappy.parquet"
+    },
+    {
+      "bytes": 1217073,
+      "generation": "1796415825482090",
+      "md5": "B88+5VGHqVLArpWa3cNPiw==",
+      "uri": "gs://final-team-514205-air-quality/staging/live/bronze/batches/aq-live-20261204202007-668f0773/part-00002-b2e3fd5a-267c-4d18-99cb-df851a9e8278-c000.snappy.parquet"
+    },
+    {
+      "bytes": 644446,
+      "generation": "1796415825930576",
+      "md5": "bYIbQoe+Ocyw4IW6FsRJTA==",
+      "uri": "gs://final-team-514205-air-quality/staging/live/bronze/batches/aq-live-20261204202007-668f0773/part-00003-b2e3fd5a-267c-4d18-99cb-df851a9e8278-c000.snappy.parquet"
+    }
+  ],
+  "input_fingerprint": "42d6b8f12e789b0ba6e05940fbe79db8413f45e3188f127c35efcecff5ac63f9",
+  "parquet_files": [
+    {
+      "bytes": 1180206,
+      "uri": "gs://final-team-514205-aq-spark-scratch/live/runs/aq-live-20261204202007-668f0773/result/data/part-00000-b2e3fd5a-267c-4d18-99cb-df851a9e8278-c000.snappy.parquet"
+    },
+    {
+      "bytes": 1222315,
+      "uri": "gs://final-team-514205-aq-spark-scratch/live/runs/aq-live-20261204202007-668f0773/result/data/part-00001-b2e3fd5a-267c-4d18-99cb-df851a9e8278-c000.snappy.parquet"
+    },
+    {
+      "bytes": 1217073,
+      "uri": "gs://final-team-514205-aq-spark-scratch/live/runs/aq-live-20261204202007-668f0773/result/data/part-00002-b2e3fd5a-267c-4d18-99cb-df851a9e8278-c000.snappy.parquet"
+    },
+    {
+      "bytes": 644446,
+      "uri": "gs://final-team-514205-aq-spark-scratch/live/runs/aq-live-20261204202007-668f0773/result/data/part-00003-b2e3fd5a-267c-4d18-99cb-df851a9e8278-c000.snappy.parquet"
+    }
+  ],
+  "parse_error_rows": 1512,
+  "row_count": 26335,
+  "snapshot_count": 2,
+  "snapshot_ids": [
+    "887c93e4ab1f3c01c241946a8001a10bc2bb24d6482f1bb3b4aacacd7b01df13",
+    "b21afe97914fa38579f258d5730583530809c413c91efe395793e8ea48006397"
+  ],
+  "sources": [
+    {
+      "bytes": 7985,
+      "input_generation": "1796415130044425",
+      "input_uri": "gs://final-team-514205-aq-spark-scratch/live/inputs/b21afe97914fa38579f258d5730583530809c413c91efe395793e8ea48006397/raw",
+      "md5": "uFHhzUMGJd93FLqD9d1SRw==",
+      "retrieved_at_utc": "2026-11-09T07:39:31.360000+00:00",
+      "source": "purpleair",
+      "source_generation": "1794209971355170",
+      "source_uri": "gs://final-team-514205-air-quality/raw/purpleair/dt=2026-11-09/hh=07/purpleair_20261109T073930Z_e5edcce9.json",
+      "time_basis": "gcs_creation_time"
+    },
+    {
+      "bytes": 997118,
+      "input_generation": "1796415130525654",
+      "input_uri": "gs://final-team-514205-aq-spark-scratch/live/inputs/887c93e4ab1f3c01c241946a8001a10bc2bb24d6482f1bb3b4aacacd7b01df13/raw",
+      "md5": "wsAnfudZ+OcaSnUYgL1eEg==",
+      "retrieved_at_utc": "2026-11-09T07:39:30.443712+00:00",
+      "snapshot_hour_utc": "2026-11-06T07:00:00+00:00",
+      "source": "airnow",
+      "source_generation": "1794209970658877",
+      "source_uri": "gs://final-team-514205-air-quality/raw/airnow/dt=2026-11-06/hh=07/HourlyAQObs_2026110607_70d7356cbdb3ff92774948ff71cd59c7d7738bd8b320ea4e2fbdbc8edb2547c2.dat",
+      "time_basis": "legacy_first_retrieval"
+    }
+  ],
+  "spark_version": "3.5.3",
+  "status": "verified"
+}

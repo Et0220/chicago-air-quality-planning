@@ -1,0 +1,70 @@
+{
+  "approved_snowflake_schema": "AIR_QUALITY.BRONZE",
+  "role": "AQ_LIVE_LOADER",
+  "integration": "AQ_LIVE_GCS_READ",
+  "gcs_service_account": "k23360000@awsuseast2-a5c7.iam.gserviceaccount.com",
+  "read_prefix": "gs://final-team-514205-air-quality/staging/live/bronze/",
+  "tests": {
+    "pytest_passed": 157,
+    "pytest_skipped": 4,
+    "terraform_mock_tests_passed": 19,
+    "ruff": "passed"
+  },
+  "dataproc_batch": "aq-live-20261204202007-668f0773",
+  "dataproc_status": "SUCCEEDED",
+  "published_rows": 26335,
+  "snowflake_load": "verified",
+  "code_artifact": {
+    "uri": "gs://final-team-514205-air-quality/staging/live/bronze/_runs/aq-live-20261204202007-668f0773/live_spark.zip",
+    "generation": "1796416096852333",
+    "md5": "KPz2WdvOnKuI2PhPVRU2IQ=="
+  },
+  "gcs_access": "applied",
+  "snowflake_schema": "created",
+  "snowflake_verification": {
+    "replay": {
+      "status": "unchanged",
+      "batch": "aq-live-20261204202007-668f0773"
+    },
+    "counts": [
+      {
+        "source": "airnow",
+        "record_type": "observation",
+        "rows": 26202
+      },
+      {
+        "source": "airnow",
+        "record_type": "snapshot",
+        "rows": 1
+      },
+      {
+        "source": "purpleair",
+        "record_type": "observation",
+        "rows": 131
+      },
+      {
+        "source": "purpleair",
+        "record_type": "snapshot",
+        "rows": 1
+      }
+    ],
+    "rows": 26335,
+    "unique_record_ids": 26335,
+    "views": {
+      "PURPLEAIR_READING": 131,
+      "AIRNOW_OBS": 26202,
+      "LIVE_SNAPSHOT": 2,
+      "LIVE_EXCEPTION": 1512
+    },
+    "parse_flags": {
+      "invalid_airnow_site_id": 1512
+    },
+    "load_ledger_rows": 1,
+    "last_query_id": "01c8da2d-010a-5109-0000-0013ceb24141"
+  },
+  "publication_replay": "already_published",
+  "airnow_receipt_deployment": "deployed_verified_20261204",
+  "recurring_bronze_sync": "enabled_hourly_20261204",
+  "evidence_scope": "original_manual_pilot_20261204T202007Z",
+  "current_deployment_evidence": "output/live/deployment_20261204/summary.json"
+}

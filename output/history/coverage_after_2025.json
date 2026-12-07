@@ -1,0 +1,1639 @@
+{
+  "catalog_rows": 907024502,
+  "checked_at_utc": "2026-12-04T23:07:55.479479+00:00",
+  "chicago_by_month_pollutant": [
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-01-01",
+      "eligible_rows": 1480,
+      "monitors": 2,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42101",
+      "row_count": 1480,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-02-01",
+      "eligible_rows": 1312,
+      "monitors": 2,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42101",
+      "row_count": 1312,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-03-01",
+      "eligible_rows": 1460,
+      "monitors": 2,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42101",
+      "row_count": 1460,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-04-01",
+      "eligible_rows": 1434,
+      "monitors": 2,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42101",
+      "row_count": 1434,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-05-01",
+      "eligible_rows": 1480,
+      "monitors": 2,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42101",
+      "row_count": 1480,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-06-01",
+      "eligible_rows": 1399,
+      "monitors": 2,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42101",
+      "row_count": 1399,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-07-01",
+      "eligible_rows": 1321,
+      "monitors": 2,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42101",
+      "row_count": 1321,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-08-01",
+      "eligible_rows": 1474,
+      "monitors": 2,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42101",
+      "row_count": 1474,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-09-01",
+      "eligible_rows": 1437,
+      "monitors": 2,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42101",
+      "row_count": 1437,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-10-01",
+      "eligible_rows": 1405,
+      "monitors": 2,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42101",
+      "row_count": 1405,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-11-01",
+      "eligible_rows": 1129,
+      "monitors": 2,
+      "negative_rows": 10,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42101",
+      "row_count": 1139,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-12-01",
+      "eligible_rows": 1482,
+      "monitors": 2,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42101",
+      "row_count": 1482,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-01-01",
+      "eligible_rows": 3406,
+      "monitors": 6,
+      "negative_rows": 731,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42401",
+      "row_count": 4137,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-02-01",
+      "eligible_rows": 3336,
+      "monitors": 6,
+      "negative_rows": 463,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42401",
+      "row_count": 3799,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-03-01",
+      "eligible_rows": 3423,
+      "monitors": 6,
+      "negative_rows": 539,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42401",
+      "row_count": 3962,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-04-01",
+      "eligible_rows": 3524,
+      "monitors": 6,
+      "negative_rows": 697,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42401",
+      "row_count": 4221,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-05-01",
+      "eligible_rows": 3751,
+      "monitors": 6,
+      "negative_rows": 604,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42401",
+      "row_count": 4355,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-06-01",
+      "eligible_rows": 2933,
+      "monitors": 6,
+      "negative_rows": 1281,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42401",
+      "row_count": 4214,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-07-01",
+      "eligible_rows": 2659,
+      "monitors": 6,
+      "negative_rows": 1448,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42401",
+      "row_count": 4107,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-08-01",
+      "eligible_rows": 3639,
+      "monitors": 6,
+      "negative_rows": 150,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42401",
+      "row_count": 3789,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-09-01",
+      "eligible_rows": 3702,
+      "monitors": 6,
+      "negative_rows": 459,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42401",
+      "row_count": 4161,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-10-01",
+      "eligible_rows": 3625,
+      "monitors": 6,
+      "negative_rows": 256,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42401",
+      "row_count": 3881,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-11-01",
+      "eligible_rows": 3513,
+      "monitors": 6,
+      "negative_rows": 28,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42401",
+      "row_count": 3541,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-12-01",
+      "eligible_rows": 4024,
+      "monitors": 6,
+      "negative_rows": 26,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42401",
+      "row_count": 4050,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-01-01",
+      "eligible_rows": 4327,
+      "monitors": 6,
+      "negative_rows": 7,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42602",
+      "row_count": 4334,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-02-01",
+      "eligible_rows": 3142,
+      "monitors": 6,
+      "negative_rows": 16,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42602",
+      "row_count": 3158,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-03-01",
+      "eligible_rows": 3936,
+      "monitors": 6,
+      "negative_rows": 48,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42602",
+      "row_count": 3984,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-04-01",
+      "eligible_rows": 3859,
+      "monitors": 6,
+      "negative_rows": 103,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42602",
+      "row_count": 3962,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-05-01",
+      "eligible_rows": 3759,
+      "monitors": 6,
+      "negative_rows": 163,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42602",
+      "row_count": 3922,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-06-01",
+      "eligible_rows": 4665,
+      "monitors": 7,
+      "negative_rows": 53,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42602",
+      "row_count": 4718,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-07-01",
+      "eligible_rows": 4710,
+      "monitors": 7,
+      "negative_rows": 8,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42602",
+      "row_count": 4718,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-08-01",
+      "eligible_rows": 4731,
+      "monitors": 7,
+      "negative_rows": 137,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42602",
+      "row_count": 4868,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-09-01",
+      "eligible_rows": 3914,
+      "monitors": 7,
+      "negative_rows": 161,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42602",
+      "row_count": 4075,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-10-01",
+      "eligible_rows": 4297,
+      "monitors": 6,
+      "negative_rows": 130,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42602",
+      "row_count": 4427,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-11-01",
+      "eligible_rows": 4257,
+      "monitors": 6,
+      "negative_rows": 42,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42602",
+      "row_count": 4299,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-12-01",
+      "eligible_rows": 4362,
+      "monitors": 6,
+      "negative_rows": 10,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42602",
+      "row_count": 4372,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-01-01",
+      "eligible_rows": 2210,
+      "monitors": 3,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "44201",
+      "row_count": 2210,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-02-01",
+      "eligible_rows": 1996,
+      "monitors": 3,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "44201",
+      "row_count": 1996,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-03-01",
+      "eligible_rows": 12077,
+      "monitors": 17,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "44201",
+      "row_count": 12077,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-04-01",
+      "eligible_rows": 11640,
+      "monitors": 17,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "44201",
+      "row_count": 11640,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-05-01",
+      "eligible_rows": 11905,
+      "monitors": 17,
+      "negative_rows": 1,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "44201",
+      "row_count": 11906,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-06-01",
+      "eligible_rows": 11857,
+      "monitors": 17,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "44201",
+      "row_count": 11857,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-07-01",
+      "eligible_rows": 12157,
+      "monitors": 17,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "44201",
+      "row_count": 12157,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-08-01",
+      "eligible_rows": 12258,
+      "monitors": 17,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "44201",
+      "row_count": 12258,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-09-01",
+      "eligible_rows": 12076,
+      "monitors": 17,
+      "negative_rows": 2,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "44201",
+      "row_count": 12078,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-10-01",
+      "eligible_rows": 12569,
+      "monitors": 17,
+      "negative_rows": 3,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "44201",
+      "row_count": 12572,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-11-01",
+      "eligible_rows": 2163,
+      "monitors": 17,
+      "negative_rows": 1,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "44201",
+      "row_count": 2164,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-12-01",
+      "eligible_rows": 2203,
+      "monitors": 3,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "44201",
+      "row_count": 2203,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-01-01",
+      "eligible_rows": 2960,
+      "monitors": 4,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "81102",
+      "row_count": 2960,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-02-01",
+      "eligible_rows": 2675,
+      "monitors": 4,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "81102",
+      "row_count": 2675,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-03-01",
+      "eligible_rows": 2909,
+      "monitors": 4,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "81102",
+      "row_count": 2909,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-04-01",
+      "eligible_rows": 2857,
+      "monitors": 4,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "81102",
+      "row_count": 2857,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-05-01",
+      "eligible_rows": 2915,
+      "monitors": 5,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "81102",
+      "row_count": 2915,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-06-01",
+      "eligible_rows": 2868,
+      "monitors": 4,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "81102",
+      "row_count": 2868,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-07-01",
+      "eligible_rows": 2834,
+      "monitors": 4,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "81102",
+      "row_count": 2834,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-08-01",
+      "eligible_rows": 2902,
+      "monitors": 4,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "81102",
+      "row_count": 2902,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-09-01",
+      "eligible_rows": 2873,
+      "monitors": 4,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "81102",
+      "row_count": 2873,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-10-01",
+      "eligible_rows": 2964,
+      "monitors": 4,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "81102",
+      "row_count": 2964,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-11-01",
+      "eligible_rows": 2876,
+      "monitors": 4,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "81102",
+      "row_count": 2876,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-12-01",
+      "eligible_rows": 2970,
+      "monitors": 4,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "81102",
+      "row_count": 2970,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-01-01",
+      "eligible_rows": 13875,
+      "monitors": 19,
+      "negative_rows": 1,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "88101",
+      "row_count": 13876,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-02-01",
+      "eligible_rows": 14065,
+      "monitors": 21,
+      "negative_rows": 2,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "88101",
+      "row_count": 14067,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-03-01",
+      "eligible_rows": 15400,
+      "monitors": 21,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "88101",
+      "row_count": 15400,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-04-01",
+      "eligible_rows": 15514,
+      "monitors": 22,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "88101",
+      "row_count": 15514,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-05-01",
+      "eligible_rows": 15822,
+      "monitors": 22,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "88101",
+      "row_count": 15822,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-06-01",
+      "eligible_rows": 15987,
+      "monitors": 23,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "88101",
+      "row_count": 15987,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-07-01",
+      "eligible_rows": 16614,
+      "monitors": 23,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "88101",
+      "row_count": 16614,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-08-01",
+      "eligible_rows": 16658,
+      "monitors": 23,
+      "negative_rows": 2,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "88101",
+      "row_count": 16660,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-09-01",
+      "eligible_rows": 16471,
+      "monitors": 23,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "88101",
+      "row_count": 16471,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-10-01",
+      "eligible_rows": 16956,
+      "monitors": 23,
+      "negative_rows": 2,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "88101",
+      "row_count": 16958,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-11-01",
+      "eligible_rows": 16524,
+      "monitors": 23,
+      "negative_rows": 4,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "88101",
+      "row_count": 16528,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-12-01",
+      "eligible_rows": 16890,
+      "monitors": 23,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "88101",
+      "row_count": 16890,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2025-01-01",
+      "eligible_rows": 725,
+      "monitors": 2,
+      "negative_rows": 9,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "88502",
+      "row_count": 734,
+      "year": 2025
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2026-01-01",
+      "eligible_rows": 1474,
+      "monitors": 2,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42101",
+      "row_count": 1474,
+      "year": 2026
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2026-02-01",
+      "eligible_rows": 1339,
+      "monitors": 2,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42101",
+      "row_count": 1339,
+      "year": 2026
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2026-03-01",
+      "eligible_rows": 1483,
+      "monitors": 2,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42101",
+      "row_count": 1483,
+      "year": 2026
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2026-04-01",
+      "eligible_rows": 1431,
+      "monitors": 2,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42101",
+      "row_count": 1431,
+      "year": 2026
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2026-05-01",
+      "eligible_rows": 2,
+      "monitors": 2,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42101",
+      "row_count": 2,
+      "year": 2026
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2026-01-01",
+      "eligible_rows": 3838,
+      "monitors": 6,
+      "negative_rows": 416,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42401",
+      "row_count": 4254,
+      "year": 2026
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2026-02-01",
+      "eligible_rows": 2762,
+      "monitors": 6,
+      "negative_rows": 1105,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42401",
+      "row_count": 3867,
+      "year": 2026
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2026-03-01",
+      "eligible_rows": 2994,
+      "monitors": 6,
+      "negative_rows": 1425,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42401",
+      "row_count": 4419,
+      "year": 2026
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2026-04-01",
+      "eligible_rows": 1011,
+      "monitors": 6,
+      "negative_rows": 723,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42401",
+      "row_count": 1734,
+      "year": 2026
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2026-05-01",
+      "eligible_rows": 1,
+      "monitors": 3,
+      "negative_rows": 2,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42401",
+      "row_count": 3,
+      "year": 2026
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2026-01-01",
+      "eligible_rows": 4225,
+      "monitors": 6,
+      "negative_rows": 28,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42602",
+      "row_count": 4253,
+      "year": 2026
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2026-02-01",
+      "eligible_rows": 3946,
+      "monitors": 6,
+      "negative_rows": 56,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42602",
+      "row_count": 4002,
+      "year": 2026
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2026-03-01",
+      "eligible_rows": 4270,
+      "monitors": 6,
+      "negative_rows": 131,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42602",
+      "row_count": 4401,
+      "year": 2026
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2026-04-01",
+      "eligible_rows": 4059,
+      "monitors": 6,
+      "negative_rows": 163,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42602",
+      "row_count": 4222,
+      "year": 2026
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2026-05-01",
+      "eligible_rows": 5,
+      "monitors": 6,
+      "negative_rows": 1,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "42602",
+      "row_count": 6,
+      "year": 2026
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2026-01-01",
+      "eligible_rows": 2169,
+      "monitors": 3,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "44201",
+      "row_count": 2169,
+      "year": 2026
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2026-02-01",
+      "eligible_rows": 1988,
+      "monitors": 3,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "44201",
+      "row_count": 1988,
+      "year": 2026
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2026-03-01",
+      "eligible_rows": 12276,
+      "monitors": 17,
+      "negative_rows": 30,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "44201",
+      "row_count": 12306,
+      "year": 2026
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2026-04-01",
+      "eligible_rows": 11404,
+      "monitors": 17,
+      "negative_rows": 1,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "44201",
+      "row_count": 11405,
+      "year": 2026
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2026-05-01",
+      "eligible_rows": 16,
+      "monitors": 16,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "44201",
+      "row_count": 16,
+      "year": 2026
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2026-01-01",
+      "eligible_rows": 2883,
+      "monitors": 4,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "81102",
+      "row_count": 2883,
+      "year": 2026
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2026-02-01",
+      "eligible_rows": 2680,
+      "monitors": 4,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "81102",
+      "row_count": 2680,
+      "year": 2026
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2026-03-01",
+      "eligible_rows": 2965,
+      "monitors": 4,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "81102",
+      "row_count": 2965,
+      "year": 2026
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2026-04-01",
+      "eligible_rows": 2870,
+      "monitors": 4,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "81102",
+      "row_count": 2870,
+      "year": 2026
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2026-05-01",
+      "eligible_rows": 4,
+      "monitors": 4,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "81102",
+      "row_count": 4,
+      "year": 2026
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2026-01-01",
+      "eligible_rows": 16909,
+      "monitors": 23,
+      "negative_rows": 27,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "88101",
+      "row_count": 16936,
+      "year": 2026
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2026-02-01",
+      "eligible_rows": 15379,
+      "monitors": 23,
+      "negative_rows": 4,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "88101",
+      "row_count": 15383,
+      "year": 2026
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2026-03-01",
+      "eligible_rows": 16335,
+      "monitors": 23,
+      "negative_rows": 28,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "88101",
+      "row_count": 16363,
+      "year": 2026
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2026-04-01",
+      "eligible_rows": 16312,
+      "monitors": 23,
+      "negative_rows": 23,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "88101",
+      "row_count": 16335,
+      "year": 2026
+    },
+    {
+      "advisory_rows": 0,
+      "chicago_month": "2026-05-01",
+      "eligible_rows": 23,
+      "monitors": 23,
+      "negative_rows": 0,
+      "non_hour_aligned_rows": 0,
+      "parameter_code": "88101",
+      "row_count": 23,
+      "year": 2026
+    }
+  ],
+  "curated_commits": {
+    "2025": {
+      "batch": "aq-s12-2025-20261204223512",
+      "duplicate_rows": 0,
+      "generation": "1796425360679779",
+      "input_rows": 30888996,
+      "pollutants": {
+        "42101": 1674907,
+        "42401": 2940386,
+        "42602": 3489728,
+        "44201": 8867266,
+        "81102": 3949057,
+        "88101": 8367660,
+        "88502": 1599992
+      },
+      "rejected_rows": 0,
+      "rows": 30888996
+    },
+    "2026": {
+      "batch": "aq-s12-2026-20261109221230",
+      "duplicate_rows": 0,
+      "generation": "1794262923562000",
+      "input_rows": 6988009,
+      "pollutants": {
+        "42101": 368027,
+        "42401": 741160,
+        "42602": 805803,
+        "44201": 1906626,
+        "81102": 850829,
+        "88101": 1979862,
+        "88502": 335702
+      },
+      "rejected_rows": 0,
+      "rows": 6988009
+    }
+  },
+  "current_staged_objects": 233,
+  "loaded_rows": 37877005,
+  "loaded_years": [
+    2025,
+    2026
+  ],
+  "mismatches": [],
+  "reconciliation_errors": [],
+  "remaining_years": [
+    1990,
+    1991,
+    1992,
+    1993,
+    1994,
+    1995,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "status": "verified_partial",
+  "warehouse_by_year_pollutant": [
+    {
+      "first_sample": "2025-01-01 04:00:00",
+      "last_sample": "2026-01-01 09:00:00",
+      "parameter_code": "42101",
+      "row_count": 1674907,
+      "year": 2025
+    },
+    {
+      "first_sample": "2025-01-01 04:00:00",
+      "last_sample": "2026-01-01 09:00:00",
+      "parameter_code": "42401",
+      "row_count": 2940386,
+      "year": 2025
+    },
+    {
+      "first_sample": "2025-01-01 05:00:00",
+      "last_sample": "2026-01-01 09:00:00",
+      "parameter_code": "42602",
+      "row_count": 3489728,
+      "year": 2025
+    },
+    {
+      "first_sample": "2025-01-01 04:00:00",
+      "last_sample": "2026-01-01 09:00:00",
+      "parameter_code": "44201",
+      "row_count": 8867266,
+      "year": 2025
+    },
+    {
+      "first_sample": "2025-01-01 04:00:00",
+      "last_sample": "2026-01-01 09:00:00",
+      "parameter_code": "81102",
+      "row_count": 3949057,
+      "year": 2025
+    },
+    {
+      "first_sample": "2025-01-01 05:00:00",
+      "last_sample": "2026-01-01 09:00:00",
+      "parameter_code": "88101",
+      "row_count": 8367660,
+      "year": 2025
+    },
+    {
+      "first_sample": "2025-01-01 04:00:00",
+      "last_sample": "2026-01-01 08:00:00",
+      "parameter_code": "88502",
+      "row_count": 1599992,
+      "year": 2025
+    },
+    {
+      "first_sample": "2026-01-01 04:00:00",
+      "last_sample": "2026-06-01 06:00:00",
+      "parameter_code": "42101",
+      "row_count": 368027,
+      "year": 2026
+    },
+    {
+      "first_sample": "2026-01-01 04:00:00",
+      "last_sample": "2026-06-01 06:00:00",
+      "parameter_code": "42401",
+      "row_count": 741160,
+      "year": 2026
+    },
+    {
+      "first_sample": "2026-01-01 05:00:00",
+      "last_sample": "2026-06-01 06:00:00",
+      "parameter_code": "42602",
+      "row_count": 805803,
+      "year": 2026
+    },
+    {
+      "first_sample": "2026-01-01 05:00:00",
+      "last_sample": "2026-06-01 07:00:00",
+      "parameter_code": "44201",
+      "row_count": 1906626,
+      "year": 2026
+    },
+    {
+      "first_sample": "2026-01-01 05:00:00",
+      "last_sample": "2026-06-01 07:00:00",
+      "parameter_code": "81102",
+      "row_count": 850829,
+      "year": 2026
+    },
+    {
+      "first_sample": "2026-01-01 05:00:00",
+      "last_sample": "2026-06-01 07:00:00",
+      "parameter_code": "88101",
+      "row_count": 1979862,
+      "year": 2026
+    },
+    {
+      "first_sample": "2026-01-01 04:00:00",
+      "last_sample": "2026-06-01 05:00:00",
+      "parameter_code": "88502",
+      "row_count": 335702,
+      "year": 2026
+    }
+  ],
+  "warehouse_commits": [
+    {
+      "commit_generation": "1794262923562000",
+      "commit_sha256": "fa74c51e23674369359504fdd4dfb9b1a9f3eba10b33fbeba20bbd9764f582b7",
+      "loaded_at_utc": "2026-12-04 21:23:55.469000",
+      "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+      "row_count": 6988009,
+      "s12_batch": "aq-s12-2026-20261109221230",
+      "year": 2026
+    },
+    {
+      "commit_generation": "1796425360679779",
+      "commit_sha256": "34969e184bd06d87feb6e2660d0d7f5e22a8820c97b82074a93cedcbea00d050",
+      "loaded_at_utc": "2026-12-04 23:06:54.559000",
+      "reference_sha256": "900ddc49a34203a65fe321aaadee13024734c500392acd70d73dcd14f2ff586c",
+      "row_count": 30888996,
+      "s12_batch": "aq-s12-2025-20261204223512",
+      "year": 2025
+    }
+  ],
+  "years": {
+    "1990": {
+      "catalog_rows": 18282990,
+      "csv_bytes": 4106538368,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 5,
+      "staged_rows": 18282990
+    },
+    "1991": {
+      "catalog_rows": 18728352,
+      "csv_bytes": 4202135633,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 5,
+      "staged_rows": 18728352
+    },
+    "1992": {
+      "catalog_rows": 19305580,
+      "csv_bytes": 4328318116,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 5,
+      "staged_rows": 19305580
+    },
+    "1993": {
+      "catalog_rows": 19678642,
+      "csv_bytes": 4410139068,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 5,
+      "staged_rows": 19678642
+    },
+    "1994": {
+      "catalog_rows": 20016747,
+      "csv_bytes": 4495193781,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 5,
+      "staged_rows": 20016747
+    },
+    "1995": {
+      "catalog_rows": 20519849,
+      "csv_bytes": 4609090964,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 5,
+      "staged_rows": 20519849
+    },
+    "1996": {
+      "catalog_rows": 20587093,
+      "csv_bytes": 4621729533,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 5,
+      "staged_rows": 20587093
+    },
+    "1997": {
+      "catalog_rows": 20956633,
+      "csv_bytes": 4712304057,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 5,
+      "staged_rows": 20956633
+    },
+    "1998": {
+      "catalog_rows": 20867665,
+      "csv_bytes": 4689195855,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 6,
+      "staged_rows": 20867665
+    },
+    "1999": {
+      "catalog_rows": 20578171,
+      "csv_bytes": 4621158835,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 6,
+      "staged_rows": 20578171
+    },
+    "2000": {
+      "catalog_rows": 21137073,
+      "csv_bytes": 4757461661,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 6,
+      "staged_rows": 21137073
+    },
+    "2001": {
+      "catalog_rows": 21496890,
+      "csv_bytes": 4850677502,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 6,
+      "staged_rows": 21496890
+    },
+    "2002": {
+      "catalog_rows": 21774904,
+      "csv_bytes": 4924134268,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 6,
+      "staged_rows": 21774904
+    },
+    "2003": {
+      "catalog_rows": 21886862,
+      "csv_bytes": 4979953967,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 6,
+      "staged_rows": 21886862
+    },
+    "2004": {
+      "catalog_rows": 22459358,
+      "csv_bytes": 5144670045,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 6,
+      "staged_rows": 22459358
+    },
+    "2005": {
+      "catalog_rows": 23017103,
+      "csv_bytes": 5319452322,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 6,
+      "staged_rows": 23017103
+    },
+    "2006": {
+      "catalog_rows": 23212164,
+      "csv_bytes": 5390862244,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 6,
+      "staged_rows": 23212164
+    },
+    "2007": {
+      "catalog_rows": 23852307,
+      "csv_bytes": 5575252831,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 6,
+      "staged_rows": 23852307
+    },
+    "2008": {
+      "catalog_rows": 23982419,
+      "csv_bytes": 5640507273,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 7,
+      "staged_rows": 23982419
+    },
+    "2009": {
+      "catalog_rows": 24367908,
+      "csv_bytes": 5773606913,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 7,
+      "staged_rows": 24367908
+    },
+    "2010": {
+      "catalog_rows": 25151959,
+      "csv_bytes": 6201918951,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 7,
+      "staged_rows": 25151959
+    },
+    "2011": {
+      "catalog_rows": 25918683,
+      "csv_bytes": 6432556787,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 7,
+      "staged_rows": 25918683
+    },
+    "2012": {
+      "catalog_rows": 26597369,
+      "csv_bytes": 6611297289,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 7,
+      "staged_rows": 26597369
+    },
+    "2013": {
+      "catalog_rows": 27282592,
+      "csv_bytes": 6796107359,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 7,
+      "staged_rows": 27282592
+    },
+    "2014": {
+      "catalog_rows": 27697760,
+      "csv_bytes": 6909804903,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 7,
+      "staged_rows": 27697760
+    },
+    "2015": {
+      "catalog_rows": 28141745,
+      "csv_bytes": 7037852459,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 7,
+      "staged_rows": 28141745
+    },
+    "2016": {
+      "catalog_rows": 28572376,
+      "csv_bytes": 7155999648,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 7,
+      "staged_rows": 28572376
+    },
+    "2017": {
+      "catalog_rows": 29709624,
+      "csv_bytes": 7449093724,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 7,
+      "staged_rows": 29709624
+    },
+    "2018": {
+      "catalog_rows": 30530351,
+      "csv_bytes": 7682548225,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 7,
+      "staged_rows": 30530351
+    },
+    "2019": {
+      "catalog_rows": 31367205,
+      "csv_bytes": 7929456199,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 7,
+      "staged_rows": 31367205
+    },
+    "2020": {
+      "catalog_rows": 31901221,
+      "csv_bytes": 8085751871,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 7,
+      "staged_rows": 31901221
+    },
+    "2021": {
+      "catalog_rows": 32737893,
+      "csv_bytes": 8335537323,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 7,
+      "staged_rows": 32737893
+    },
+    "2022": {
+      "catalog_rows": 33118747,
+      "csv_bytes": 8461776354,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 7,
+      "staged_rows": 33118747
+    },
+    "2023": {
+      "catalog_rows": 32594107,
+      "csv_bytes": 8387850053,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 7,
+      "staged_rows": 32594107
+    },
+    "2024": {
+      "catalog_rows": 31117155,
+      "csv_bytes": 8108785808,
+      "curated_rows": 0,
+      "loaded_rows": 0,
+      "staged_files": 7,
+      "staged_rows": 31117155
+    },
+    "2025": {
+      "catalog_rows": 30888996,
+      "csv_bytes": 8090353391,
+      "curated_rows": 30888996,
+      "loaded_rows": 30888996,
+      "staged_files": 7,
+      "staged_rows": 30888996
+    },
+    "2026": {
+      "catalog_rows": 6988009,
+      "csv_bytes": 1832308769,
+      "curated_rows": 6988009,
+      "loaded_rows": 6988009,
+      "staged_files": 7,
+      "staged_rows": 6988009
+    }
+  }
+}

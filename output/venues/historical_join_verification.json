@@ -1,0 +1,61 @@
+{
+  "status": "verified",
+  "query_id": "01c8e05c-010a-533d-0013-ceb20002fa8a",
+  "venue_series_verified": 9,
+  "rows": [
+    {
+      "venue_key": "douglass_park",
+      "paired_dates": 454,
+      "first_date": "2025-02-01",
+      "last_date": "2026-04-30"
+    },
+    {
+      "venue_key": "garfield_park",
+      "paired_dates": 454,
+      "first_date": "2025-02-01",
+      "last_date": "2026-04-30"
+    },
+    {
+      "venue_key": "grant_park",
+      "paired_dates": 514,
+      "first_date": "2024-12-03",
+      "last_date": "2026-04-30"
+    },
+    {
+      "venue_key": "humboldt_park",
+      "paired_dates": 514,
+      "first_date": "2024-12-03",
+      "last_date": "2026-04-30"
+    },
+    {
+      "venue_key": "lincoln_park",
+      "paired_dates": 514,
+      "first_date": "2024-12-03",
+      "last_date": "2026-04-30"
+    },
+    {
+      "venue_key": "marquette_park",
+      "paired_dates": 446,
+      "first_date": "2025-01-01",
+      "last_date": "2026-04-30"
+    },
+    {
+      "venue_key": "ping_tom_park",
+      "paired_dates": 514,
+      "first_date": "2024-12-03",
+      "last_date": "2026-04-30"
+    },
+    {
+      "venue_key": "portage_park",
+      "paired_dates": 554,
+      "first_date": "2024-10-04",
+      "last_date": "2026-04-30"
+    },
+    {
+      "venue_key": "washington_park",
+      "paired_dates": 446,
+      "first_date": "2025-01-01",
+      "last_date": "2026-04-30"
+    }
+  ]
+}

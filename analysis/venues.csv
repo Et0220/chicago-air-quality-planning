@@ -1,0 +1,11 @@
+venue_key,venue_name,region,activity_point,cpd_park_no,cpd_gisobjid,latitude,longitude,source_facility,source_uri,source_sha256
+lincoln_park,Lincoln Park,North,Southfield,100,3040,41.91407312,-87.62890447,FOOTBALL/SOCCER COMBO FLD,https://data.cityofchicago.org/d/eix4-gf83,f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b
+portage_park,Portage Park,Northwest,East football/soccer field,147,3696,41.95509926,-87.76517469,FOOTBALL/SOCCER COMBO FLD,https://data.cityofchicago.org/d/eix4-gf83,f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b
+humboldt_park,Humboldt Park,West,Artificial turf field,219,2669,41.90090963,-87.70307104,ARTIFICIAL TURF REG,https://data.cityofchicago.org/d/eix4-gf83,f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b
+garfield_park,Garfield Park,West,Northwest football/soccer field,204,2317,41.87791487,-87.71907187,FOOTBALL/SOCCER COMBO FLD,https://data.cityofchicago.org/d/eix4-gf83,f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b
+douglass_park,Douglass Park,West,West football/soccer field,218,2064,41.85795727,-87.69918896,FOOTBALL/SOCCER COMBO FLD,https://data.cityofchicago.org/d/eix4-gf83,f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b
+grant_park,Grant Park,Downtown,Central plaza,24,6760,41.8758069054,-87.6197524975,PLAZA,https://data.cityofchicago.org/d/eix4-gf83,f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b
+ping_tom_park,Ping Tom Memorial Park,Near South,Boathouse riverfront anchor,481,5791,41.8581774,-87.63453751,BOAT LAUNCH NON-MOTORIZED,https://data.cityofchicago.org/d/eix4-gf83,f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b
+washington_park,Washington Park,South,Central football/soccer field,21,4326,41.79793077,-87.61070262,FOOTBALL/SOCCER COMBO FLD,https://data.cityofchicago.org/d/eix4-gf83,f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b
+jackson_park,Jackson Park,South,Southwest football/soccer field,19,2747,41.77911604,-87.58283704,FOOTBALL/SOCCER COMBO FLD,https://data.cityofchicago.org/d/eix4-gf83,f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b
+marquette_park,Marquette Park,Southwest,Fitness course,10,5735,41.77093983,-87.70071062,FITNESS COURSE,https://data.cityofchicago.org/d/eix4-gf83,f9a92964d668ac02fc78197de1ff54f95f5f4a305e4e39d42b99b54d4520f64b

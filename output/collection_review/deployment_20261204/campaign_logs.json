@@ -1,0 +1,956 @@
+[
+  {
+    "protoPayload": {
+      "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+      "status": {
+        "message": "Execution aq-purpleair-poll-hnzmv has completed successfully."
+      },
+      "serviceName": "run.googleapis.com",
+      "methodName": "/Jobs.RunJob",
+      "resourceName": "namespaces/final-team-514205/executions/aq-purpleair-poll-hnzmv",
+      "response": {
+        "metadata": {
+          "name": "aq-purpleair-poll-hnzmv",
+          "namespace": "1071566625900",
+          "selfLink": "/apis/run.googleapis.com/v1/namespaces/1071566625900/executions/aq-purpleair-poll-hnzmv",
+          "uid": "af8bfeeb-4b2b-48fc-8051-44cefdeb722c",
+          "resourceVersion": "AAZh1Ss1We8",
+          "generation": 1,
+          "creationTimestamp": "2026-12-04T21:00:00.958566Z",
+          "labels": {
+            "run.googleapis.com/job": "aq-purpleair-poll",
+            "run.googleapis.com/jobResourceVersion": "1796417832602536",
+            "run.googleapis.com/jobGeneration": "6",
+            "run.googleapis.com/jobUid": "bbe90a20-fce3-456c-a01d-a55d539cb9f3",
+            "cloud.googleapis.com/location": "us-central1"
+          },
+          "annotations": {
+            "run.googleapis.com/creator": "aq-scheduler@final-team-514205.iam.gserviceaccount.com",
+            "run.googleapis.com/execution-environment": "gen2",
+            "run.googleapis.com/cloudsql-instances": "final-team-514205:us-central1:aq-operational",
+            "run.googleapis.com/lastModifier": "aq-scheduler@final-team-514205.iam.gserviceaccount.com",
+            "run.googleapis.com/operation-id": "d5a2d4ee-ba0e-48e3-920b-67a3c427cdd0"
+          },
+          "ownerReferences": [
+            {
+              "kind": "Job",
+              "name": "aq-purpleair-poll",
+              "uid": "bbe90a20-fce3-456c-a01d-a55d539cb9f3",
+              "apiVersion": "serving.knative.dev/v1",
+              "controller": true,
+              "blockOwnerDeletion": true
+            }
+          ]
+        },
+        "apiVersion": "run.googleapis.com/v1",
+        "kind": "Execution",
+        "spec": {
+          "parallelism": 1,
+          "taskCount": 1,
+          "template": {
+            "spec": {
+              "containers": [
+                {
+                  "image": "us-central1-docker.pkg.dev/final-team-514205/air-quality/purpleair-poll@sha256:586c084a9e99193ad44c07e6fad6cbfeef14ea2477dded3cf24ab0540ba2c662",
+                  "command": [
+                    "python",
+                    "-m",
+                    "ingestion.purpleair_poll"
+                  ],
+                  "args": [
+                    "--db",
+                    "--raw-store",
+                    "gcs"
+                  ],
+                  "env": [
+                    {
+                      "name": "AIR_QUALITY_PURPLEAIR_STOP_AFTER_UTC",
+                      "value": "2026-12-10T06:00:00Z"
+                    },
+                    {
+                      "name": "AIR_QUALITY_CLOUDSQL_DB",
+                      "value": "air_quality"
+                    },
+                    {
+                      "name": "AIR_QUALITY_PURPLEAIR_TARGET_POLL_SECONDS",
+                      "value": "180"
+                    },
+                    {
+                      "name": "AIR_QUALITY_GCP_PROJECT_ID",
+                      "value": "final-team-514205"
+                    },
+                    {
+                      "name": "AIR_QUALITY_PURPLEAIR_SENSOR_IDS",
+                      "value": "164317,175417,287190,192837,185079,101643,310731,195219,175455,254189,312091,304088,244039,325302,288452,314513,271809,87741,247067,280642"
+                    },
+                    {
+                      "name": "AIR_QUALITY_GCS_BUCKET",
+                      "value": "final-team-514205-air-quality"
+                    },
+                    {
+                      "name": "AIR_QUALITY_PURPLEAIR_STALE_AFTER_SECONDS",
+                      "value": "180"
+                    },
+                    {
+                      "name": "AIR_QUALITY_PURPLEAIR_NOT_BEFORE_UTC",
+                      "value": "2026-12-04T21:00:00Z"
+                    },
+                    {
+                      "name": "AIR_QUALITY_CLOUDSQL_IAM_USER",
+                      "value": "aq-purpleair@final-team-514205.iam"
+                    },
+                    {
+                      "name": "AIR_QUALITY_CLOUDSQL_CONNECTION_NAME",
+                      "value": "final-team-514205:us-central1:aq-operational"
+                    },
+                    {
+                      "name": "AIR_QUALITY_PURPLEAIR_MAX_AGE_SECONDS",
+                      "value": "300"
+                    },
+                    {
+                      "name": "AIR_QUALITY_PURPLEAIR_READ_KEY",
+                      "valueFrom": {
+                        "secretKeyRef": {
+                          "key": "latest",
+                          "name": "aq-purpleair-read-key"
+                        }
+                      }
+                    }
+                  ],
+                  "resources": {
+                    "limits": {
+                      "cpu": "1",
+                      "memory": "512Mi"
+                    }
+                  }
+                }
+              ],
+              "maxRetries": 0,
+              "timeoutSeconds": "300",
+              "serviceAccountName": "aq-purpleair@final-team-514205.iam.gserviceaccount.com"
+            }
+          }
+        },
+        "status": {
+          "observedGeneration": 1,
+          "conditions": [
+            {
+              "type": "Completed",
+              "status": "True",
+              "message": "Execution completed successfully in 30.73s.",
+              "lastTransitionTime": "2026-12-04T21:00:34.311399Z"
+            },
+            {
+              "type": "ResourcesAvailable",
+              "status": "True",
+              "message": "Provisioned imported containers.",
+              "lastTransitionTime": "2026-12-04T21:00:02.120855Z"
+            },
+            {
+              "type": "Started",
+              "status": "True",
+              "message": "Started deployed execution in 14.24s.",
+              "lastTransitionTime": "2026-12-04T21:00:16.362612Z"
+            },
+            {
+              "type": "ContainerReady",
+              "status": "True",
+              "message": "Imported container image in 1.06s.",
+              "lastTransitionTime": "2026-12-04T21:00:02.018510Z"
+            },
+            {
+              "type": "Retry",
+              "status": "True",
+              "reason": "ImmediateRetry",
+              "message": "System will retry after 00:00 from lastTransitionTime for attempt 0.",
+              "lastTransitionTime": "2026-12-04T21:00:41.107429Z",
+              "severity": "Info"
+            }
+          ],
+          "startTime": "2026-12-04T21:00:03.576217Z",
+          "completionTime": "2026-12-04T21:00:34.311399Z",
+          "succeededCount": 1,
+          "logUri": "https://console.cloud.google.com/logs/viewer?project=final-team-514205&advancedFilter=resource.type%3D%22cloud_run_job%22%0Aresource.labels.job_name%3D%22aq-purpleair-poll%22%0Aresource.labels.location%3D%22us-central1%22%0Alabels.%22run.googleapis.com/execution_name%22%3D%22aq-purpleair-poll-hnzmv%22"
+        },
+        "@type": "type.googleapis.com/google.cloud.run.v1.Execution"
+      }
+    },
+    "insertId": "p96w3ce2ad62",
+    "resource": {
+      "type": "cloud_run_job",
+      "labels": {
+        "location": "us-central1",
+        "project_id": "final-team-514205",
+        "job_name": "aq-purpleair-poll"
+      }
+    },
+    "timestamp": "2026-12-04T21:00:41.122075Z",
+    "severity": "INFO",
+    "labels": {
+      "run.googleapis.com/execution_name": "aq-purpleair-poll-hnzmv"
+    },
+    "logName": "projects/final-team-514205/logs/cloudaudit.googleapis.com%2Fsystem_event",
+    "receiveTimestamp": "2026-12-04T21:00:42.125878792Z"
+  },
+  {
+    "textPayload": "Container called exit(0).",
+    "insertId": "6b1329ed00067bd2da56f7ed",
+    "resource": {
+      "type": "cloud_run_job",
+      "labels": {
+        "project_id": "final-team-514205",
+        "job_name": "aq-purpleair-poll",
+        "location": "us-central1"
+      }
+    },
+    "timestamp": "2026-12-04T21:00:29.424862Z",
+    "severity": "INFO",
+    "labels": {
+      "run.googleapis.com/task_attempt": "0",
+      "container_name": "worker",
+      "instanceId": "00e8a408bd03441a6860ff3538aa29e904594d47ac8e8c85444706c13148fed8dd521bac51c28876c3d99094376faaa96c4bc09b04ee83c10438a55cfed649b05d0e9b2f108cf4363314fadd4f0895bb1b1da582e50f3145b4b2400a",
+      "run.googleapis.com/task_index": "0",
+      "run.googleapis.com/execution_name": "aq-purpleair-poll-hnzmv"
+    },
+    "logName": "projects/final-team-514205/logs/run.googleapis.com%2Fvarlog%2Fsystem",
+    "receiveTimestamp": "2026-12-04T21:00:29.434723502Z"
+  },
+  {
+    "textPayload": "poll outcome=success http=200 latency_ms=724 sensors=20 inserted=20 duplicates=0 late=0 stale=0 raw=gs://final-team-514205-air-quality/raw/purpleair/dt=2026-12-04/hh=21/purpleair_20261204T210026Z_4bbb3d65.json",
+    "insertId": "6b1329ed000458dbb939d88b",
+    "resource": {
+      "type": "cloud_run_job",
+      "labels": {
+        "location": "us-central1",
+        "job_name": "aq-purpleair-poll",
+        "project_id": "final-team-514205"
+      }
+    },
+    "timestamp": "2026-12-04T21:00:29.284891Z",
+    "labels": {
+      "run.googleapis.com/task_attempt": "0",
+      "run.googleapis.com/task_index": "0",
+      "run.googleapis.com/execution_name": "aq-purpleair-poll-hnzmv",
+      "instanceId": "00e8a408bd03441a6860ff3538aa29e904594d47ac8e8c85444706c13148fed8dd521bac51c28876c3d99094376faaa96c4bc09b04ee83c10438a55cfed649b05d0e9b2f108cf4363314fadd4f0895bb1b1da582e50f3145b4b2400a"
+    },
+    "logName": "projects/final-team-514205/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-04T21:00:29.632471491Z"
+  },
+  {
+    "insertId": "6b1329ed000454c1eaed22cb",
+    "jsonPayload": {
+      "sensors_seen": 20,
+      "late_reports": 0,
+      "rows_inserted": 20,
+      "poll_id": "4bbb3d65-dbd9-4a10-afd6-d7aff3f98d20",
+      "raw_only_reports": 0,
+      "http_status": 200,
+      "completed_at_utc": "2026-12-04T21:00:27.049003+00:00",
+      "outcome": "success",
+      "latency_ms": 724,
+      "error_message": null,
+      "stale_reports": 0,
+      "missing_sensor_ids": [],
+      "raw_uri": "gs://final-team-514205-air-quality/raw/purpleair/dt=2026-12-04/hh=21/purpleair_20261204T210026Z_4bbb3d65.json",
+      "details": {
+        "bbox": null,
+        "max_age_seconds": 300,
+        "fields": [
+          "sensor_index",
+          "last_seen",
+          "latitude",
+          "longitude",
+          "location_type",
+          "pm2.5_cf_1_a",
+          "pm2.5_cf_1_b",
+          "humidity"
+        ],
+        "run_kind": "scheduled",
+        "stale_after_seconds": 180,
+        "sensor_ids": [
+          164317,
+          175417,
+          287190,
+          192837,
+          185079,
+          101643,
+          310731,
+          195219,
+          175455,
+          254189,
+          312091,
+          304088,
+          244039,
+          325302,
+          288452,
+          314513,
+          271809,
+          87741,
+          247067,
+          280642
+        ],
+        "freshness_clock": "response_time_stamp",
+        "poll_seconds": 180
+      },
+      "event": "purpleair_poll",
+      "quality_flags": {},
+      "unexpected_sensor_ids": [],
+      "valid_sensor_ids": [
+        87741,
+        101643,
+        164317,
+        175417,
+        175455,
+        185079,
+        192837,
+        195219,
+        244039,
+        247067,
+        254189,
+        271809,
+        280642,
+        287190,
+        288452,
+        304088,
+        310731,
+        312091,
+        314513,
+        325302
+      ],
+      "duplicate_reports": 0,
+      "requested_at_utc": "2026-12-04T21:00:26.300261+00:00"
+    },
+    "resource": {
+      "type": "cloud_run_job",
+      "labels": {
+        "project_id": "final-team-514205",
+        "location": "us-central1",
+        "job_name": "aq-purpleair-poll"
+      }
+    },
+    "timestamp": "2026-12-04T21:00:29.283841Z",
+    "labels": {
+      "run.googleapis.com/task_index": "0",
+      "instanceId": "00e8a408bd03441a6860ff3538aa29e904594d47ac8e8c85444706c13148fed8dd521bac51c28876c3d99094376faaa96c4bc09b04ee83c10438a55cfed649b05d0e9b2f108cf4363314fadd4f0895bb1b1da582e50f3145b4b2400a",
+      "run.googleapis.com/task_attempt": "0",
+      "run.googleapis.com/execution_name": "aq-purpleair-poll-hnzmv"
+    },
+    "logName": "projects/final-team-514205/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-04T21:00:29.300308992Z"
+  },
+  {
+    "protoPayload": {
+      "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+      "status": {
+        "message": "Ready condition status changed to True for Job aq-purpleair-poll."
+      },
+      "serviceName": "run.googleapis.com",
+      "methodName": "/Jobs.UpdateJob",
+      "resourceName": "namespaces/final-team-514205/jobs/aq-purpleair-poll",
+      "response": {
+        "metadata": {
+          "name": "aq-purpleair-poll",
+          "namespace": "1071566625900",
+          "selfLink": "/apis/run.googleapis.com/v1/namespaces/1071566625900/jobs/aq-purpleair-poll",
+          "uid": "bbe90a20-fce3-456c-a01d-a55d539cb9f3",
+          "resourceVersion": "AAZh1R7Hy6g",
+          "generation": 6,
+          "creationTimestamp": "2026-11-09T05:28:01.978636Z",
+          "labels": {
+            "goog-terraform-provisioned": "true",
+            "managed_by": "terraform",
+            "project": "air-quality",
+            "segment": "s02",
+            "cloud.googleapis.com/location": "us-central1",
+            "run.googleapis.com/lastUpdatedTime": "2026-12-04T20:57:12.254133Z"
+          },
+          "annotations": {
+            "run.googleapis.com/creator": "liu0220@uchicago.edu",
+            "run.googleapis.com/lastModifier": "liu0220@uchicago.edu",
+            "run.googleapis.com/operation-id": "ee871a50-0c6a-4a0f-bbad-f9a8d6574485"
+          }
+        },
+        "apiVersion": "run.googleapis.com/v1",
+        "kind": "Job",
+        "spec": {
+          "template": {
+            "metadata": {
+              "annotations": {
+                "run.googleapis.com/execution-environment": "gen2",
+                "run.googleapis.com/cloudsql-instances": "final-team-514205:us-central1:aq-operational"
+              }
+            },
+            "spec": {
+              "parallelism": 1,
+              "taskCount": 1,
+              "template": {
+                "spec": {
+                  "containers": [
+                    {
+                      "image": "us-central1-docker.pkg.dev/final-team-514205/air-quality/purpleair-poll@sha256:586c084a9e99193ad44c07e6fad6cbfeef14ea2477dded3cf24ab0540ba2c662",
+                      "command": [
+                        "python",
+                        "-m",
+                        "ingestion.purpleair_poll"
+                      ],
+                      "args": [
+                        "--db",
+                        "--raw-store",
+                        "gcs"
+                      ],
+                      "env": [
+                        {
+                          "name": "AIR_QUALITY_PURPLEAIR_STOP_AFTER_UTC",
+                          "value": "2026-12-10T06:00:00Z"
+                        },
+                        {
+                          "name": "AIR_QUALITY_CLOUDSQL_DB",
+                          "value": "air_quality"
+                        },
+                        {
+                          "name": "AIR_QUALITY_PURPLEAIR_TARGET_POLL_SECONDS",
+                          "value": "180"
+                        },
+                        {
+                          "name": "AIR_QUALITY_GCP_PROJECT_ID",
+                          "value": "final-team-514205"
+                        },
+                        {
+                          "name": "AIR_QUALITY_PURPLEAIR_SENSOR_IDS",
+                          "value": "164317,175417,287190,192837,185079,101643,310731,195219,175455,254189,312091,304088,244039,325302,288452,314513,271809,87741,247067,280642"
+                        },
+                        {
+                          "name": "AIR_QUALITY_GCS_BUCKET",
+                          "value": "final-team-514205-air-quality"
+                        },
+                        {
+                          "name": "AIR_QUALITY_PURPLEAIR_STALE_AFTER_SECONDS",
+                          "value": "180"
+                        },
+                        {
+                          "name": "AIR_QUALITY_PURPLEAIR_NOT_BEFORE_UTC",
+                          "value": "2026-12-04T21:00:00Z"
+                        },
+                        {
+                          "name": "AIR_QUALITY_CLOUDSQL_IAM_USER",
+                          "value": "aq-purpleair@final-team-514205.iam"
+                        },
+                        {
+                          "name": "AIR_QUALITY_CLOUDSQL_CONNECTION_NAME",
+                          "value": "final-team-514205:us-central1:aq-operational"
+                        },
+                        {
+                          "name": "AIR_QUALITY_PURPLEAIR_MAX_AGE_SECONDS",
+                          "value": "300"
+                        },
+                        {
+                          "name": "AIR_QUALITY_PURPLEAIR_READ_KEY",
+                          "valueFrom": {
+                            "secretKeyRef": {
+                              "key": "latest",
+                              "name": "aq-purpleair-read-key"
+                            }
+                          }
+                        }
+                      ],
+                      "resources": {
+                        "limits": {
+                          "cpu": "1",
+                          "memory": "512Mi"
+                        }
+                      }
+                    }
+                  ],
+                  "maxRetries": 0,
+                  "timeoutSeconds": "300",
+                  "serviceAccountName": "aq-purpleair@final-team-514205.iam.gserviceaccount.com"
+                }
+              }
+            }
+          }
+        },
+        "status": {
+          "observedGeneration": 6,
+          "conditions": [
+            {
+              "type": "Ready",
+              "status": "True"
+            }
+          ],
+          "executionCount": 618,
+          "latestCreatedExecution": {
+            "name": "aq-purpleair-poll-jfgvz",
+            "completionTimestamp": "2026-12-04T20:56:02.276627Z",
+            "creationTimestamp": "2026-12-04T20:54:39.163276Z",
+            "completionStatus": "EXECUTION_SUCCEEDED"
+          }
+        },
+        "@type": "type.googleapis.com/google.cloud.run.v1.Job"
+      }
+    },
+    "insertId": "-s0n65qe2u80o",
+    "resource": {
+      "type": "cloud_run_job",
+      "labels": {
+        "location": "us-central1",
+        "job_name": "aq-purpleair-poll",
+        "project_id": "final-team-514205"
+      }
+    },
+    "timestamp": "2026-12-04T20:57:12.613393Z",
+    "severity": "INFO",
+    "logName": "projects/final-team-514205/logs/cloudaudit.googleapis.com%2Fsystem_event",
+    "receiveTimestamp": "2026-12-04T20:57:13.086805644Z"
+  },
+  {
+    "protoPayload": {
+      "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+      "status": {},
+      "authenticationInfo": {
+        "principalEmail": "liu0220@uchicago.edu",
+        "principalSubject": "user:liu0220@uchicago.edu",
+        "oauthInfo": {
+          "oauthClientId": "764086051850-6qr4p6gpi6hn506pt8ejuq83di341hur.apps.googleusercontent.com"
+        }
+      },
+      "requestMetadata": {
+        "callerIp": "65.50.172.22",
+        "callerSuppliedUserAgent": "Terraform/1.13.5 (+https://www.terraform.io) Terraform-Plugin-SDK/2.40.1 terraform-provider-google/7.46.2,gzip(gfe)",
+        "requestAttributes": {
+          "time": "2026-12-04T20:57:12.276352Z",
+          "auth": {}
+        },
+        "destinationAttributes": {}
+      },
+      "serviceName": "run.googleapis.com",
+      "methodName": "google.cloud.run.v2.Jobs.UpdateJob",
+      "authorizationInfo": [
+        {
+          "resource": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll",
+          "permission": "run.jobs.update",
+          "granted": true,
+          "resourceAttributes": {},
+          "permissionType": "ADMIN_WRITE"
+        },
+        {
+          "resource": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll",
+          "permission": "run.jobs.update",
+          "granted": true,
+          "resourceAttributes": {
+            "service": "run.googleapis.com/",
+            "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll",
+            "type": "run.googleapis.com/Job"
+          },
+          "permissionType": "ADMIN_WRITE"
+        }
+      ],
+      "resourceName": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll",
+      "request": {
+        "@type": "type.googleapis.com/google.cloud.run.v2.UpdateJobRequest",
+        "job": {
+          "name": "projects/final-team-514205/locations/us-central1/jobs/aq-purpleair-poll",
+          "labels": {
+            "project": "air-quality",
+            "goog-terraform-provisioned": "true",
+            "managed_by": "terraform",
+            "segment": "s02"
+          },
+          "template": {
+            "template": {
+              "timeout": "300s",
+              "maxRetries": 0,
+              "containers": [
+                {
+                  "image": "us-central1-docker.pkg.dev/final-team-514205/air-quality/purpleair-poll@sha256:586c084a9e99193ad44c07e6fad6cbfeef14ea2477dded3cf24ab0540ba2c662",
+                  "volumeMounts": [
+                    {
+                      "name": "cloudsql",
+                      "mountPath": "/cloudsql"
+                    }
+                  ],
+                  "resources": {
+                    "limits": {
+                      "cpu": "1",
+                      "memory": "512Mi"
+                    }
+                  }
+                }
+              ],
+              "serviceAccount": "aq-purpleair@final-team-514205.iam.gserviceaccount.com",
+              "executionEnvironment": "EXECUTION_ENVIRONMENT_GEN2",
+              "volumes": [
+                {
+                  "name": "cloudsql",
+                  "cloudSqlInstance": {
+                    "instances": [
+                      "final-team-514205:us-central1:aq-operational"
+                    ]
+                  }
+                }
+              ]
+            },
+            "taskCount": 1,
+            "parallelism": 1
+          }
+        }
+      },
+      "resourceLocation": {
+        "currentLocations": [
+          "us-central1"
+        ]
+      }
+    },
+    "insertId": "1vg8q81e1v8je",
+    "resource": {
+      "type": "cloud_run_job",
+      "labels": {
+        "location": "us-central1",
+        "job_name": "aq-purpleair-poll",
+        "project_id": "final-team-514205"
+      }
+    },
+    "timestamp": "2026-12-04T20:57:12.093715Z",
+    "severity": "NOTICE",
+    "logName": "projects/final-team-514205/logs/cloudaudit.googleapis.com%2Factivity",
+    "receiveTimestamp": "2026-12-04T20:57:12.727187253Z"
+  },
+  {
+    "protoPayload": {
+      "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+      "status": {
+        "message": "Execution aq-purpleair-poll-jfgvz has completed successfully."
+      },
+      "serviceName": "run.googleapis.com",
+      "methodName": "/Jobs.RunJob",
+      "resourceName": "namespaces/final-team-514205/executions/aq-purpleair-poll-jfgvz",
+      "response": {
+        "metadata": {
+          "name": "aq-purpleair-poll-jfgvz",
+          "namespace": "1071566625900",
+          "selfLink": "/apis/run.googleapis.com/v1/namespaces/1071566625900/executions/aq-purpleair-poll-jfgvz",
+          "uid": "faa28042-aee8-4b28-950a-8d29c5d9e115",
+          "resourceVersion": "AAZh1RtkU88",
+          "generation": 1,
+          "creationTimestamp": "2026-12-04T20:54:39.163276Z",
+          "labels": {
+            "run.googleapis.com/job": "aq-purpleair-poll",
+            "run.googleapis.com/jobResourceVersion": "1796417625767342",
+            "run.googleapis.com/jobGeneration": "5",
+            "run.googleapis.com/jobUid": "bbe90a20-fce3-456c-a01d-a55d539cb9f3",
+            "cloud.googleapis.com/location": "us-central1"
+          },
+          "annotations": {
+            "run.googleapis.com/creator": "liu0220@uchicago.edu",
+            "run.googleapis.com/execution-environment": "gen2",
+            "run.googleapis.com/cloudsql-instances": "final-team-514205:us-central1:aq-operational",
+            "run.googleapis.com/lastModifier": "liu0220@uchicago.edu",
+            "run.googleapis.com/operation-id": "fc6127c9-3461-427c-8c0d-1e664d366d85"
+          },
+          "ownerReferences": [
+            {
+              "kind": "Job",
+              "name": "aq-purpleair-poll",
+              "uid": "bbe90a20-fce3-456c-a01d-a55d539cb9f3",
+              "apiVersion": "serving.knative.dev/v1",
+              "controller": true,
+              "blockOwnerDeletion": true
+            }
+          ]
+        },
+        "apiVersion": "run.googleapis.com/v1",
+        "kind": "Execution",
+        "spec": {
+          "parallelism": 1,
+          "taskCount": 1,
+          "template": {
+            "spec": {
+              "containers": [
+                {
+                  "image": "us-central1-docker.pkg.dev/final-team-514205/air-quality/purpleair-poll@sha256:586c084a9e99193ad44c07e6fad6cbfeef14ea2477dded3cf24ab0540ba2c662",
+                  "command": [
+                    "python",
+                    "-m",
+                    "ingestion.purpleair_poll"
+                  ],
+                  "args": [
+                    "--db",
+                    "--raw-store",
+                    "gcs"
+                  ],
+                  "env": [
+                    {
+                      "name": "AIR_QUALITY_PURPLEAIR_STOP_AFTER_UTC",
+                      "value": "2026-12-10T06:00:00Z"
+                    },
+                    {
+                      "name": "AIR_QUALITY_CLOUDSQL_DB",
+                      "value": "air_quality"
+                    },
+                    {
+                      "name": "AIR_QUALITY_PURPLEAIR_TARGET_POLL_SECONDS",
+                      "value": "180"
+                    },
+                    {
+                      "name": "AIR_QUALITY_GCP_PROJECT_ID",
+                      "value": "final-team-514205"
+                    },
+                    {
+                      "name": "AIR_QUALITY_PURPLEAIR_SENSOR_IDS",
+                      "value": "164317,175417,287190,192837,185079,101643,310731,195219,175455,254189,312091,304088,244039,325302,288452,314513,271809,87741,247067,280642"
+                    },
+                    {
+                      "name": "AIR_QUALITY_GCS_BUCKET",
+                      "value": "final-team-514205-air-quality"
+                    },
+                    {
+                      "name": "AIR_QUALITY_PURPLEAIR_STALE_AFTER_SECONDS",
+                      "value": "180"
+                    },
+                    {
+                      "name": "AIR_QUALITY_CLOUDSQL_IAM_USER",
+                      "value": "aq-purpleair@final-team-514205.iam"
+                    },
+                    {
+                      "name": "AIR_QUALITY_CLOUDSQL_CONNECTION_NAME",
+                      "value": "final-team-514205:us-central1:aq-operational"
+                    },
+                    {
+                      "name": "AIR_QUALITY_PURPLEAIR_MAX_AGE_SECONDS",
+                      "value": "300"
+                    },
+                    {
+                      "name": "AIR_QUALITY_PURPLEAIR_READ_KEY",
+                      "valueFrom": {
+                        "secretKeyRef": {
+                          "key": "latest",
+                          "name": "aq-purpleair-read-key"
+                        }
+                      }
+                    },
+                    {
+                      "name": "AIR_QUALITY_PURPLEAIR_RUN_KIND",
+                      "value": "preflight"
+                    }
+                  ],
+                  "resources": {
+                    "limits": {
+                      "cpu": "1",
+                      "memory": "512Mi"
+                    }
+                  }
+                }
+              ],
+              "maxRetries": 0,
+              "timeoutSeconds": "300",
+              "serviceAccountName": "aq-purpleair@final-team-514205.iam.gserviceaccount.com"
+            }
+          }
+        },
+        "status": {
+          "observedGeneration": 1,
+          "conditions": [
+            {
+              "type": "Completed",
+              "status": "True",
+              "message": "Execution completed successfully in 1m10.46s.",
+              "lastTransitionTime": "2026-12-04T20:56:02.276627Z"
+            },
+            {
+              "type": "ResourcesAvailable",
+              "status": "True",
+              "message": "Provisioned imported containers.",
+              "lastTransitionTime": "2026-12-04T20:54:49.214198Z"
+            },
+            {
+              "type": "Started",
+              "status": "True",
+              "message": "Started deployed execution in 1m1.57s.",
+              "lastTransitionTime": "2026-12-04T20:55:50.785988Z"
+            },
+            {
+              "type": "ContainerReady",
+              "status": "True",
+              "message": "Imported container image in 9.93s.",
+              "lastTransitionTime": "2026-12-04T20:54:49.097295Z"
+            },
+            {
+              "type": "Retry",
+              "status": "True",
+              "reason": "ImmediateRetry",
+              "message": "System will retry after 00:00 from lastTransitionTime for attempt 0.",
+              "lastTransitionTime": "2026-12-04T20:56:15.749761Z",
+              "severity": "Info"
+            }
+          ],
+          "startTime": "2026-12-04T20:54:51.810633Z",
+          "completionTime": "2026-12-04T20:56:02.276627Z",
+          "succeededCount": 1,
+          "logUri": "https://console.cloud.google.com/logs/viewer?project=final-team-514205&advancedFilter=resource.type%3D%22cloud_run_job%22%0Aresource.labels.job_name%3D%22aq-purpleair-poll%22%0Aresource.labels.location%3D%22us-central1%22%0Alabels.%22run.googleapis.com/execution_name%22%3D%22aq-purpleair-poll-jfgvz%22"
+        },
+        "@type": "type.googleapis.com/google.cloud.run.v1.Execution"
+      }
+    },
+    "insertId": "-yxbh58d5ira",
+    "resource": {
+      "type": "cloud_run_job",
+      "labels": {
+        "location": "us-central1",
+        "project_id": "final-team-514205",
+        "job_name": "aq-purpleair-poll"
+      }
+    },
+    "timestamp": "2026-12-04T20:56:15.770946Z",
+    "severity": "INFO",
+    "labels": {
+      "run.googleapis.com/execution_name": "aq-purpleair-poll-jfgvz"
+    },
+    "logName": "projects/final-team-514205/logs/cloudaudit.googleapis.com%2Fsystem_event",
+    "receiveTimestamp": "2026-12-04T20:56:16.605560676Z"
+  },
+  {
+    "textPayload": "Container called exit(0).",
+    "insertId": "6b1328dc000809d3d6653bff",
+    "resource": {
+      "type": "cloud_run_job",
+      "labels": {
+        "job_name": "aq-purpleair-poll",
+        "location": "us-central1",
+        "project_id": "final-team-514205"
+      }
+    },
+    "timestamp": "2026-12-04T20:55:56.526760Z",
+    "severity": "INFO",
+    "labels": {
+      "run.googleapis.com/execution_name": "aq-purpleair-poll-jfgvz",
+      "instanceId": "00e8a408bd33ad1317081f6916d91a2eaf1ddeb54eb0b2a339ca80f8e237b4f3d92200955686705e1b713ae64020325024c92f30f8717e9cf3f6abe7f1c3bcd5ada75dcb43122d5d47477ce96b87d6d2111511038853992725f2fa5d06",
+      "container_name": "worker",
+      "run.googleapis.com/task_index": "0",
+      "run.googleapis.com/task_attempt": "0"
+    },
+    "logName": "projects/final-team-514205/logs/run.googleapis.com%2Fvarlog%2Fsystem",
+    "receiveTimestamp": "2026-12-04T20:55:56.534870512Z"
+  },
+  {
+    "textPayload": "poll outcome=success http=200 latency_ms=289 sensors=20 inserted=20 duplicates=0 late=0 stale=0 raw=gs://final-team-514205-air-quality/raw/purpleair/dt=2026-12-04/hh=20/purpleair_20261204T205555Z_7208d69d.json",
+    "insertId": "6b1328dc00054d9327d96ea6",
+    "resource": {
+      "type": "cloud_run_job",
+      "labels": {
+        "project_id": "final-team-514205",
+        "location": "us-central1",
+        "job_name": "aq-purpleair-poll"
+      }
+    },
+    "timestamp": "2026-12-04T20:55:56.347539Z",
+    "labels": {
+      "run.googleapis.com/task_index": "0",
+      "instanceId": "00e8a408bd33ad1317081f6916d91a2eaf1ddeb54eb0b2a339ca80f8e237b4f3d92200955686705e1b713ae64020325024c92f30f8717e9cf3f6abe7f1c3bcd5ada75dcb43122d5d47477ce96b87d6d2111511038853992725f2fa5d06",
+      "run.googleapis.com/task_attempt": "0",
+      "run.googleapis.com/execution_name": "aq-purpleair-poll-jfgvz"
+    },
+    "logName": "projects/final-team-514205/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-04T20:55:56.687874750Z"
+  },
+  {
+    "insertId": "6b1328dc00054793cdddc294",
+    "jsonPayload": {
+      "latency_ms": 289,
+      "completed_at_utc": "2026-12-04T20:55:55.342723+00:00",
+      "quality_flags": {},
+      "duplicate_reports": 0,
+      "http_status": 200,
+      "event": "purpleair_poll",
+      "raw_only_reports": 0,
+      "details": {
+        "poll_seconds": 180,
+        "run_kind": "preflight",
+        "sensor_ids": [
+          164317,
+          175417,
+          287190,
+          192837,
+          185079,
+          101643,
+          310731,
+          195219,
+          175455,
+          254189,
+          312091,
+          304088,
+          244039,
+          325302,
+          288452,
+          314513,
+          271809,
+          87741,
+          247067,
+          280642
+        ],
+        "stale_after_seconds": 180,
+        "max_age_seconds": 300,
+        "bbox": null,
+        "fields": [
+          "sensor_index",
+          "last_seen",
+          "latitude",
+          "longitude",
+          "location_type",
+          "pm2.5_cf_1_a",
+          "pm2.5_cf_1_b",
+          "humidity"
+        ],
+        "freshness_clock": "response_time_stamp"
+      },
+      "raw_uri": "gs://final-team-514205-air-quality/raw/purpleair/dt=2026-12-04/hh=20/purpleair_20261204T205555Z_7208d69d.json",
+      "rows_inserted": 20,
+      "unexpected_sensor_ids": [],
+      "outcome": "success",
+      "missing_sensor_ids": [],
+      "valid_sensor_ids": [
+        87741,
+        101643,
+        164317,
+        175417,
+        175455,
+        185079,
+        192837,
+        195219,
+        244039,
+        247067,
+        254189,
+        271809,
+        280642,
+        287190,
+        288452,
+        304088,
+        310731,
+        312091,
+        314513,
+        325302
+      ],
+      "error_message": null,
+      "poll_id": "7208d69d-8b8e-4422-957a-6adae4b82a53",
+      "stale_reports": 0,
+      "requested_at_utc": "2026-12-04T20:55:55.020650+00:00",
+      "late_reports": 0,
+      "sensors_seen": 20
+    },
+    "resource": {
+      "type": "cloud_run_job",
+      "labels": {
+        "location": "us-central1",
+        "job_name": "aq-purpleair-poll",
+        "project_id": "final-team-514205"
+      }
+    },
+    "timestamp": "2026-12-04T20:55:56.346003Z",
+    "labels": {
+      "run.googleapis.com/task_attempt": "0",
+      "run.googleapis.com/execution_name": "aq-purpleair-poll-jfgvz",
+      "instanceId": "00e8a408bd33ad1317081f6916d91a2eaf1ddeb54eb0b2a339ca80f8e237b4f3d92200955686705e1b713ae64020325024c92f30f8717e9cf3f6abe7f1c3bcd5ada75dcb43122d5d47477ce96b87d6d2111511038853992725f2fa5d06",
+      "run.googleapis.com/task_index": "0"
+    },
+    "logName": "projects/final-team-514205/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-04T20:55:56.355286235Z"
+  }
+]

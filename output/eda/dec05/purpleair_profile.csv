@@ -1,0 +1,3 @@
+ab_gap_p50,ab_gap_p95,cohort,duplicate_deliveries,first_report_utc,humidity_p05,humidity_p95,interval_p50_seconds,last_report_utc,late_over_180_seconds,missing_channels,missing_humidity,raw_cf1_max,report_age_p95_seconds,reporting_sensors,reports,usable_reports,usable_sensors
+1.1,3.0,campaign_3min,565,2026-12-04 21:02:52.000,49.0,99.99999999999999,239.0,2026-12-06 00:49:33.000,48,0,0,99.4,135.0,20,10555,10487,20
+1.199999999999999,4922.823125000001,prior_trial,29,2026-11-09 07:33:37.000,30.0,76.0,3600.0,2026-12-04 20:59:45.000,170,74,708,6250.9,140.0,134,9712,7582,121

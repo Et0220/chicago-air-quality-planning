@@ -1,0 +1,58 @@
+{
+  "batch": "aq-s12-2014-20261205024834",
+  "bucket": "final-team-514205-air-quality",
+  "curated_prefix": "curated/epa_hourly",
+  "executors": 3,
+  "image": "us-central1-docker.pkg.dev/final-team-514205/air-quality/spark-python315@sha256:22bfeeadd8de25752a45e9617e3e4820b73870835e573f3d921af24efb96103b",
+  "input_fingerprint": "2b89b037e83ef5a6210b814c2becdd03619c60953002fd60f4029b5c2a6a55eb",
+  "lock_generation": "1796438914170001",
+  "output": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2014-20261205024834/result",
+  "prior_commit_generation": "0",
+  "project": "final-team-514205",
+  "region": "us-central1",
+  "request": {
+    "environmentConfig": {
+      "executionConfig": {
+        "networkTags": [
+          "aq-spark"
+        ],
+        "serviceAccount": "aq-spark@final-team-514205.iam.gserviceaccount.com",
+        "stagingBucket": "final-team-514205-aq-spark-scratch",
+        "subnetworkUri": "projects/final-team-514205/regions/us-central1/subnetworks/aq-spark",
+        "ttl": "3600s"
+      }
+    },
+    "pysparkBatch": {
+      "args": [
+        "--manifest=manifest.json",
+        "--output=gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2014-20261205024834/result"
+      ],
+      "fileUris": [
+        "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2014-20261205024834/manifest.json"
+      ],
+      "mainPythonFileUri": "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2014-20261205024834/run_epa.py",
+      "pythonFileUris": [
+        "gs://final-team-514205-aq-spark-scratch/s12/runs/aq-s12-2014-20261205024834/epa_spark.zip"
+      ]
+    },
+    "runtimeConfig": {
+      "containerImage": "us-central1-docker.pkg.dev/final-team-514205/air-quality/spark-python315@sha256:22bfeeadd8de25752a45e9617e3e4820b73870835e573f3d921af24efb96103b",
+      "properties": {
+        "spark.driver.cores": "4",
+        "spark.driverEnv.TZ": "UTC",
+        "spark.dynamicAllocation.enabled": "false",
+        "spark.executor.cores": "4",
+        "spark.executor.instances": "3",
+        "spark.executorEnv.TZ": "UTC",
+        "spark.sql.adaptive.enabled": "true",
+        "spark.sql.shuffle.partitions": "64"
+      },
+      "version": "2.2"
+    }
+  },
+  "runtime": "2.2",
+  "scratch": "final-team-514205-aq-spark-scratch",
+  "status": "published",
+  "ttl_minutes": 60,
+  "year": 2014
+}

@@ -21,6 +21,33 @@ BUCKET = "final-team-514205-air-quality"
 
 
 @pytest.mark.parametrize(
+    "urls",
+    [
+        ["gcs://data/curated/epa_hourly/"],
+        ["gcs://other/curated/epa_hourly/"],
+        ["gcs://data/curated/epa_hourly/", "gcs://other/"],
+    ],
+)
+def test_stage_location_uses_snowflake_json_array_and_exact_scope(urls):
+    from warehouse.load import stage_epa
+
+    class Cursor:
+        def execute(self, sql):
+            if sql == "DESC STAGE EPA_CURATED_STAGE":
+                return self
+            raise RuntimeError("validated location before any COPY")
+
+        def fetchall(self):
+            return [("STAGE_LOCATION", "URL", "String", json.dumps(urls), "")]
+
+    expected = (
+        RuntimeError if urls == ["gcs://data/curated/epa_hourly/"] else ValueError
+    )
+    with pytest.raises(expected):
+        stage_epa(Cursor(), {}, {"bucket": "data", "prefix": "curated/epa_hourly"})
+
+
+@pytest.mark.parametrize(
     "problem", ["duplicate", "old_batch", "wrong_year", "wildcard", "bytes", "counts"]
 )
 def test_manifest_rejects_unsafe_or_inconsistent_scope(problem):

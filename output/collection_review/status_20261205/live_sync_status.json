@@ -1,0 +1,37 @@
+{
+  "scheduler": {
+    "state": "ENABLED",
+    "schedule": "50 * * * *",
+    "lastAttemptTime": "2026-12-05T21:50:08.602668Z",
+    "status": {}
+  },
+  "executions": [
+    {
+      "name": "projects/final-team-514205/locations/us-central1/jobs/aq-live-sync/executions/aq-live-sync-x6q5n",
+      "createTime": "2026-12-05T21:50:08.674742Z",
+      "startTime": "2026-12-05T21:50:15.302506Z",
+      "completionTime": null,
+      "succeededCount": null,
+      "failedCount": null,
+      "runningCount": 1
+    },
+    {
+      "name": "projects/final-team-514205/locations/us-central1/jobs/aq-live-sync/executions/aq-live-sync-dx5kn",
+      "createTime": "2026-12-05T20:50:27.214258Z",
+      "startTime": "2026-12-05T20:50:32.489657Z",
+      "completionTime": "2026-12-05T21:10:08.071402Z",
+      "succeededCount": 1,
+      "failedCount": null,
+      "runningCount": null
+    },
+    {
+      "name": "projects/final-team-514205/locations/us-central1/jobs/aq-live-sync/executions/aq-live-sync-hj64l",
+      "createTime": "2026-12-05T19:50:16.490723Z",
+      "startTime": "2026-12-05T19:50:19.491117Z",
+      "completionTime": "2026-12-05T20:10:15.457816Z",
+      "succeededCount": 1,
+      "failedCount": null,
+      "runningCount": null
+    }
+  ]
+}

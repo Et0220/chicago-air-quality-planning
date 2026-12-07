@@ -1,0 +1,48 @@
+{
+  "checked_at_utc": "2026-12-05T21:54:05.459923+00:00",
+  "query_ids": {
+    "bronze_purpleair": "01c8e022-010a-375c-0013-ceb200034502",
+    "silver_campaign": "01c8e022-010a-5382-0013-ceb2000371be",
+    "silver_hourly": "01c8e022-010a-533d-0013-ceb20002f98a",
+    "recent_batches": "01c8e022-010a-375c-0013-ceb200034506"
+  },
+  "bronze_purpleair": [
+    {
+      "records": 9540,
+      "snapshots": 477,
+      "latest_retrieval": "2026-12-05 20:50:01.915000"
+    }
+  ],
+  "silver_campaign": [
+    {
+      "reports": 8995,
+      "usable_reports": 8934,
+      "sensors": 20,
+      "latest_report": "2026-12-05 20:49:31"
+    }
+  ],
+  "silver_hourly": [
+    {
+      "sensor_hours": 480,
+      "accepted_sensor_hours": 435,
+      "latest_accepted_hour": "2026-12-05 20:00:00"
+    }
+  ],
+  "recent_batches": [
+    {
+      "batch": "aq-live-20261205205150-bb90866e",
+      "bronze_row_count": 4743142,
+      "processed_at_utc": "2026-12-05 21:09:07.389796"
+    },
+    {
+      "batch": "aq-live-20261205195206-c5ca3f07",
+      "bronze_row_count": 4690778,
+      "processed_at_utc": "2026-12-05 20:09:15.413826"
+    },
+    {
+      "batch": "aq-live-20261205185156-2e6d54d0",
+      "bronze_row_count": 4743142,
+      "processed_at_utc": "2026-12-05 19:08:25.601019"
+    }
+  ]
+}

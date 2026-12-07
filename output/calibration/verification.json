@@ -1,0 +1,24 @@
+{
+  "status": "verified",
+  "offline_command": ".venv/bin/python -m analysis.calibration",
+  "identical_artifacts_on_two_runs": 11,
+  "artifact_sha256": {
+    "output/calibration/metrics.json": "c72f6b35ceafddb010369f2d5cde0d5cedd1ec23814123a868879d7721928aeb",
+    "output/calibration/matches.csv": "a56ddbd6eedbbc142050d18a1d609b4b2c7211117bfaf18740b21e37bea9c4b2",
+    "output/calibration/pairs.csv": "175cb5f0697a6ffc38dc70994d96efb89bc9f3656de9d6d8824a8f7b1e8d680e",
+    "output/calibration/reference_hours.csv": "17a372180328c819f9a03c655bbb441efa316739a234bfc030f182f97207bec0",
+    "output/calibration/audit.csv": "00c80aa92cb58a22983ecaa17af109d67482db15ddff3301da6ad3816412c718",
+    "output/calibration/per_sensor.csv": "84f5721f15e389fd26990cacf6dd5b1cbb76ed58d39cf60cd30d7bbdabb27727",
+    "output/calibration/holdout_scatter.png": "1772d434db9eb0c2d8223c218475f72ddf2ec2c98b65c9cd6638e4cc06baf7a1",
+    "output/calibration/sensor_mae.png": "6550c6162844894302d8df6f2645c4a6e33fc28a13a1aea667745562554d1763",
+    "output/calibration/holdout_scatter.pdf": "98897824609160db22626fcf464c524763b5c2b834def9c5ee126bed6b5293c5",
+    "output/calibration/sensor_mae.pdf": "9a867d45b628a6387b15ed29304bab1f2956d26eed47b7d1d7b38affa60b0970",
+    "docs/calibration_report.md": "925bfab1243365bb73c0f6c5038a81fa9963463172ef2647bfe8c9d95917b395"
+  },
+  "python": "3.15.2",
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.5",
+  "tests": "25 passed",
+  "ruff": "passed",
+  "snapshot_sha256": "de3af1086a96f810fdbfbe7b5d6514bd4629ef5be1bbf9fc9865570e05f02741"
+}

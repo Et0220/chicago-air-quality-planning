@@ -1,0 +1,12 @@
+{
+  "dst": "passed",
+  "existing_fact_rekey": "passed",
+  "late_reference_rekey_rollback": "passed",
+  "point_in_time": "passed",
+  "replay": "unchanged",
+  "rollback": "passed",
+  "status": "passed",
+  "unchanged_reference_skips_rekey": "passed",
+  "unknown_history": "passed",
+  "versions": 4
+}

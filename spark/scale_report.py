@@ -80,7 +80,7 @@ def build_report(root=ROOT):
     destination = root / "output/spark/reconciliation.csv"
     destination.parent.mkdir(parents=True, exist_ok=True)
     with destination.open("w", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=columns)
+        writer = csv.DictWriter(stream, fieldnames=columns, lineterminator="\n")
         writer.writeheader()
         writer.writerows(records)
     total_input = sum(r["input_rows"] or 0 for r in records)
@@ -99,8 +99,11 @@ def build_report(root=ROOT):
         "",
         f"**Remaining shortfall: {total_catalog - total_input:,} rows.** "
         "Unprocessed inputs are not counted as normalized output. "
-        "Full historical S12 acceptance remains open. This delivery intentionally "
-        "covers the 2026 pilot; the 1990–2025 backfill is deferred.",
+        + (
+            "All nonempty catalog cells have a reconciled published commit."
+            if total_input == total_catalog
+            else "Historical backfill is incomplete; tables show verified scope only."
+        ),
         "",
         "The saved EPA catalog covers 1990–2026 and was published in June 2026; "
         "2026 is a partial year. There are 296 year × file-group cells: "
@@ -159,8 +162,11 @@ def build_report(root=ROOT):
         "",
         "## Runtime, cost, and evidence",
         "",
-        "Each batch uses two fixed executors with four cores each, a four-core driver, "
-        "64 shuffle partitions, adaptive SQL execution, and a 30-minute TTL. "
+        "Each batch uses fixed four-core executors and a four-core driver. "
+        "The pilot/2025 baseline uses two executors; later backfill jobs use three, "
+        "64 shuffle partitions and adaptive SQL execution. The pilot used a "
+        "30-minute TTL; the historical benchmark/backfill uses 60 minutes. "
+        "Each submission records its executor count and actual TTL. "
         "Python 3.15 is mandatory. The Docker image is pinned by digest; "
         "actual Python/Spark versions and properties are preserved in each commit.",
         "",

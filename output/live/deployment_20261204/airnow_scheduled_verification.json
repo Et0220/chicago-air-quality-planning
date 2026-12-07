@@ -1,0 +1,21 @@
+{
+  "execution": "aq-airnow-collect-rm6zp",
+  "creator": "aq-scheduler@final-team-514205.iam.gserviceaccount.com",
+  "completed_at_utc": "2026-12-04T21:41:20.817532Z",
+  "status": "succeeded",
+  "window_start_utc": "2026-12-01T21:00:00+00:00",
+  "window_end_utc": "2026-12-04T20:00:00+00:00",
+  "totals": {
+    "unchanged": 2390,
+    "observations": 2423,
+    "raw_created": 7,
+    "inserted": 33,
+    "stale": 0,
+    "revised": 0,
+    "withdrawn": 0
+  },
+  "receipt_count": 72,
+  "receipt_metadata_checksums": "all_matched",
+  "latest_receipt_body_and_source_generation": "matched",
+  "errors": []
+}

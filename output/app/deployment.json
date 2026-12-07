@@ -1,0 +1,10 @@
+{
+  "status": "deployed",
+  "uri": "https://aq-streamlit-v4lek3ta4q-uc.a.run.app",
+  "private": true,
+  "revision": "aq-streamlit-00005-fnh",
+  "image": "us-central1-docker.pkg.dev/final-team-514205/air-quality/aq-streamlit@sha256:acb85a20ac5f2a0b121d8078f162e4132c767de405331d12acfbaf174c2e2dc6",
+  "build_id": "368afdd6-f856-4cf2-8c97-6913bd81beec",
+  "source_sha256": "e2e1a0d388d6cab3cc9c6d26717f417339363fd49b9cab94d902512f297ea637",
+  "database_role": "APP_READER"
+}

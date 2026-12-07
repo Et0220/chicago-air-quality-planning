@@ -1,0 +1,62 @@
+{
+  "event": "live_pipeline",
+  "started_at_utc": "2026-12-04T22:30:36.808008+00:00",
+  "execution": "aq-live-sync-dp42f",
+  "loads": [],
+  "silver_before": {
+    "as_of_utc": "2026-12-04T22:30:38.472601+00:00",
+    "method_version": "silver-v1-aa2418d6738f8135",
+    "stages": {
+      "scope": "01c8daa6-010a-5382-0013-ceb20001549a",
+      "new_batches": "01c8daa6-010a-5382-0013-ceb20001549e",
+      "new_records": "01c8daa6-010a-4e0a-0000-0013ceb25a11",
+      "pa_keys": "01c8daa6-010a-5382-0013-ceb2000154a2",
+      "pa_observations": "01c8daa6-010a-5109-0000-0013ceb24ae5",
+      "pa_reports": "01c8daa6-010a-375c-0013-ceb200018132",
+      "pa_all": "01c8daa6-010a-4e0a-0000-0013ceb25a15",
+      "pa_hours": "01c8daa6-010a-375c-0013-ceb200018136",
+      "pa_hourly": "01c8daa6-010a-5109-0000-0013ceb24ae9",
+      "air_hours": "01c8daa6-010a-5382-0013-ceb2000154a6",
+      "air_snapshots": "01c8daa6-010a-5109-0000-0013ceb24aed",
+      "air_choice": "01c8daa6-010a-4e0a-0000-0013ceb25a19",
+      "air_known": "01c8daa6-010a-375c-0013-ceb20001813a",
+      "air_history": "01c8daa6-010a-375c-0013-ceb20001813e",
+      "air_recent_metadata": "01c8daa6-010a-375c-0013-ceb200018142",
+      "air_values": "01c8daa6-010a-4e0a-0000-0013ceb25a1d",
+      "airnow_hourly": "01c8daa6-010a-5382-0013-ceb2000154aa",
+      "airnow_status": "01c8daa7-010a-4e0a-0000-0013ceb25a21"
+    },
+    "merges": {
+      "PA_REPORT": [
+        0,
+        10032
+      ],
+      "PA_HOURLY": [
+        0,
+        8417
+      ],
+      "AIRNOW_HOURLY": [
+        0,
+        38304
+      ],
+      "AIRNOW_HOUR_STATUS": [
+        0,
+        168
+      ]
+    },
+    "new_batches": 4,
+    "new_bronze_rows": 8392413,
+    "counts": {
+      "PA_REPORT": 10032,
+      "PA_HOURLY": 8417,
+      "AIRNOW_HOURLY": 38304,
+      "AIRNOW_HOUR_STATUS": 168
+    },
+    "accepted_campaign_hours": 0,
+    "ledger_batches": 4,
+    "status": "refreshed"
+  },
+  "status": "success",
+  "completed_at_utc": "2026-12-04T22:31:09.769400+00:00",
+  "controller_seconds": 32.96141
+}

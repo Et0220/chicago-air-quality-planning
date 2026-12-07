@@ -1,0 +1,56 @@
+{
+  "verified_at_utc": "2026-12-04T21:51:53.334095+00:00",
+  "execution": "aq-live-sync-2588t",
+  "controller_report_generation": "1796421060694717",
+  "replays": [
+    {
+      "status": "unchanged",
+      "batch": "aq-live-20261204213746-ee47288d"
+    }
+  ],
+  "rows": 3284199,
+  "unique_record_ids": 3284199,
+  "snapshots": 212,
+  "counts": [
+    {
+      "source": "airnow",
+      "record_type": "observation",
+      "rows": 3274026,
+      "latest_retrieved_at_utc": "2026-12-04T21:21:18.935262"
+    },
+    {
+      "source": "airnow",
+      "record_type": "snapshot",
+      "rows": 125,
+      "latest_retrieved_at_utc": "2026-12-04T21:21:18.935262"
+    },
+    {
+      "source": "purpleair",
+      "record_type": "observation",
+      "rows": 9961,
+      "latest_retrieved_at_utc": "2026-12-04T21:34:46.834000"
+    },
+    {
+      "source": "purpleair",
+      "record_type": "snapshot",
+      "rows": 87,
+      "latest_retrieved_at_utc": "2026-12-04T21:34:46.834000"
+    }
+  ],
+  "ledger": [
+    {
+      "batch": "aq-live-20261204202007-668f0773",
+      "rows": 26335
+    },
+    {
+      "batch": "aq-live-20261204212850-76ae0f1b",
+      "rows": 131120
+    },
+    {
+      "batch": "aq-live-20261204213746-ee47288d",
+      "rows": 3126744
+    }
+  ],
+  "airnow_receipt_snapshots": 4,
+  "incomplete_snapshots": 0
+}

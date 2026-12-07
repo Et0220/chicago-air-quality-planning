@@ -1,0 +1,120 @@
+{
+  "compute_ttl_estimate_usd": 25.919999999999998,
+  "cost_note": "TTL estimate only; excludes shuffle, storage, egress and Snowflake.",
+  "image": "us-central1-docker.pkg.dev/final-team-514205/air-quality/spark-python315@sha256:22bfeeadd8de25752a45e9617e3e4820b73870835e573f3d921af24efb96103b",
+  "input_rows": 900036493,
+  "started_at_utc": "2026-12-04T22:43:16.885745+00:00",
+  "status": "planned",
+  "ttl_minutes": 60,
+  "workers": 1,
+  "years": {
+    "1990": {
+      "status": "planned"
+    },
+    "1991": {
+      "status": "planned"
+    },
+    "1992": {
+      "status": "planned"
+    },
+    "1993": {
+      "status": "planned"
+    },
+    "1994": {
+      "status": "planned"
+    },
+    "1995": {
+      "status": "planned"
+    },
+    "1996": {
+      "status": "planned"
+    },
+    "1997": {
+      "status": "planned"
+    },
+    "1998": {
+      "status": "planned"
+    },
+    "1999": {
+      "status": "planned"
+    },
+    "2000": {
+      "status": "planned"
+    },
+    "2001": {
+      "status": "planned"
+    },
+    "2002": {
+      "status": "planned"
+    },
+    "2003": {
+      "status": "planned"
+    },
+    "2004": {
+      "status": "planned"
+    },
+    "2005": {
+      "status": "planned"
+    },
+    "2006": {
+      "status": "planned"
+    },
+    "2007": {
+      "status": "planned"
+    },
+    "2008": {
+      "status": "planned"
+    },
+    "2009": {
+      "status": "planned"
+    },
+    "2010": {
+      "status": "planned"
+    },
+    "2011": {
+      "status": "planned"
+    },
+    "2012": {
+      "status": "planned"
+    },
+    "2013": {
+      "status": "planned"
+    },
+    "2014": {
+      "status": "planned"
+    },
+    "2015": {
+      "status": "planned"
+    },
+    "2016": {
+      "status": "planned"
+    },
+    "2017": {
+      "status": "planned"
+    },
+    "2018": {
+      "status": "planned"
+    },
+    "2019": {
+      "status": "planned"
+    },
+    "2020": {
+      "status": "planned"
+    },
+    "2021": {
+      "status": "planned"
+    },
+    "2022": {
+      "status": "planned"
+    },
+    "2023": {
+      "status": "planned"
+    },
+    "2024": {
+      "status": "planned"
+    },
+    "2025": {
+      "status": "planned"
+    }
+  }
+}

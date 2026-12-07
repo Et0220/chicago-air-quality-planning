@@ -1,3 +1,5 @@
+> **December 4 update:** The user approved a three-minute cadence through December 10 06:00 UTC for the same 20 sensors. The current configuration and runbook are `config/collection_strategy.yaml` and `docs/collection_campaign.md`; ten-minute/23-day figures below are the historical November review.
+
 # Three-day collection review and next campaign
 
 Reviewed on November 16, 2026, Chicago time. The next campaign below is
