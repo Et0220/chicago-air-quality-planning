@@ -14189,6 +14189,15 @@
       "venue_key": "marquette_park"
     }
   ],
+  "hourly_extreme": {
+    "local_date": "2025-07-04",
+    "local_hour": 22,
+    "mean_at_hour": 10.552858880778588,
+    "mean_at_hour_without": 9.617987804878048,
+    "peak_hour_without": 7,
+    "pm25": 778.3,
+    "venue_key": "portage_park"
+  },
   "monitor_groups": [
     {
       "latitude": 41.96549,

@@ -280,6 +280,65 @@ def write_report(summary, snapshot, output, report):
                 f"and peaks for all {check['episodes_verified']} episodes. "
                 f"[Episode verification]({link(evidence_path)}).",
             ]
+    profile_path = output / "hourly_profile.csv"
+    if profile_path.exists():
+        import csv
+
+        from analysis import hourly_profile
+
+        with profile_path.open(newline="") as handle:
+            hourly_rows = [
+                {
+                    **r,
+                    "local_hour": int(r["local_hour"]),
+                    "mean": float(r["mean"]),
+                    "median": float(r["median"]),
+                }
+                for r in csv.DictReader(handle)
+            ]
+        windows = {k: tuple(v) for k, v in policy["windows"].items()}
+        lines += [""] + hourly_profile.section_lines(
+            hourly_rows,
+            windows,
+            lambda name: link(output / name),
+            summary.get("hourly_extreme"),
+        )
+    uncertainty_path = output / "uncertainty.csv"
+    if uncertainty_path.exists():
+        import csv
+
+        from analysis.uncertainty import section_lines
+
+        with uncertainty_path.open(newline="") as handle:
+            rows = [
+                {
+                    **r,
+                    **{
+                        k: float(r[k])
+                        for k in (
+                            "mean_diff",
+                            "ci95_low",
+                            "ci95_high",
+                            "median_diff",
+                            "sign_test_p",
+                            "wilcoxon_p",
+                        )
+                    },
+                    **{
+                        k: int(r[k])
+                        for k in (
+                            "days",
+                            "days_lower",
+                            "days_higher",
+                            "days_tied",
+                            "block_days",
+                            "resamples",
+                        )
+                    },
+                }
+                for r in csv.DictReader(handle)
+            ]
+        lines += [""] + section_lines(rows, group_names)
     lines += [
         "",
         "## Reproduction",
@@ -305,6 +364,7 @@ def write_report(summary, snapshot, output, report):
         f"[Paired differences]({link(output / 'contrasts.csv')}) · "
         f"[Complete-window results]({link(output / 'complete_contrasts.csv')}) · "
         f"[Episodes]({link(output / 'episodes.csv')}) · "
+        f"[Uncertainty]({link(output / 'uncertainty.csv')}) · "
         f"[Notebook]({link(ROOT / 'analysis/scheduling.ipynb')}).",
         "",
     ]

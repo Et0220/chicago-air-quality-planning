@@ -1,0 +1,7 @@
+cohort,reason,reports
+campaign_3min,project_ab_disagreement,104
+campaign_3min,stale_or_invalid_clock,147
+prior_trial,missing_channel,74
+prior_trial,missing_humidity,708
+prior_trial,project_ab_disagreement,1508
+prior_trial,stale_or_invalid_clock,170

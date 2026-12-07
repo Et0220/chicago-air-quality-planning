@@ -4,6 +4,8 @@ Source of truth: `output/pdf/Air_Quality_Project_Proposal_Revised.pdf` (nationwi
 
 Each segment is scoped so that one AI session can complete it given the listed inputs. Segments marked **[HUMAN]** need a person to supply credentials, approve spending, or make a judgement call before the AI starts.
 
+> **Note on ownership:** the team worked on every segment together in shared meetings. Any owner or share listed below is a planning estimate, not a fixed assignment of individuals.
+
 ---
 
 ## Project question and reference

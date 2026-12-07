@@ -18,18 +18,20 @@ The operator runs recurring outdoor classes in Chicago parks and needs two answe
 1. **Planning (historical).** Which park, and which window (morning 06:00–09:00 or afternoon 16:00–19:00, Chicago time), has had lower PM2.5 on the *same* dates?
 2. **Day of class (live).** What are conditions near the parks right now, and which park is best for the next class?
 
-No single source answers both. EPA AirData is authoritative and decades deep, but its monitors are sparse near the parks and the newest data is published with a lag. AirNow is current, but preliminary, with blank and withdrawn hours. PurpleAir sensors are dense and report every few minutes, but they read high (a raw bias of +7.65 µg/m³ against nearby AirNow stations in our validation) and need QC and an EPA correction before they can be compared with regulatory monitors.
+No single source answers both. EPA AirData is authoritative and decades deep, but its monitors are sparse near the parks and the newest data is published with a lag. AirNow is current, but preliminary, with blank and withdrawn hours. PurpleAir sensors are dense and report every few minutes, but they read high (a raw bias of +5.17 µg/m³ against nearby AirNow stations in our Dec 7 validation) and need QC and an EPA correction before they can be compared with regulatory monitors.
 
 This project builds the pipeline that makes the three sources comparable, then exposes the result two ways: the **Chicago Air Planner** dashboard (Streamlit) and a **Claude Desktop MCP server** for natural-language questions.
 
 ## Data sources
 
-| Source | Used for | Scale | Access |
-| --- | --- | --- | --- |
-| [EPA AirData hourly files](https://aqs.epa.gov/aqsweb/airdata/download_files.html) | Historical hourly concentrations for 8 parameter groups: ozone, SO₂, CO, NO₂, PM2.5 FRM/FEM, PM2.5 non-FRM/FEM, PM10, lead (1990–2026) | 296 year × group files, 233 non-empty: 907,024,502 rows, 6.26 GiB zipped, 218.7 GB as CSV | Public download |
-| EPA AQS site and monitor listings | Monitor coordinates and metadata for matching parks and sensors to monitors | 20,994 sites, 370,090 monitors, 100 Chicago-area PM2.5 monitors | Public download |
-| AirNow HourlyAQObs files | Recent hourly concentrations (preliminary) and the reference for validating the sensor correction; the last 72 hours are refetched every hour | 26 Chicago-area sites in the verified Nov 6–9 backfill | Public files, no API key needed |
-| PurpleAir API | Dense PM2.5 from a fixed 20-sensor cohort polled every 3 minutes, Dec 4, 2026 15:00 CST to Dec 10, 2026 00:00 CST | 10,555 distinct reports by Dec 5, 2026 19:28 CST | API key, kept in Secret Manager and never committed |
+| Source | Used for | Scale | Access | Terms of use |
+| --- | --- | --- | --- | --- |
+| [EPA AirData hourly files](https://aqs.epa.gov/aqsweb/airdata/download_files.html) | Historical hourly concentrations for 8 parameter groups: ozone, SO₂, CO, NO₂, PM2.5 FRM/FEM, PM2.5 non-FRM/FEM, PM10, lead (1990–2026) | 296 year × group files, 233 non-empty: 907,024,502 rows, 6.26 GiB zipped, 218.7 GB as CSV | Public download | US federal government data published by EPA for public use. We cite EPA AQS as the source and do not commit the data files. |
+| EPA AQS site and monitor listings | Monitor coordinates and metadata for matching parks and sensors to monitors | 20,994 sites, 370,090 monitors, 100 Chicago-area PM2.5 monitors | Public download | Same as above. |
+| AirNow HourlyAQObs files | Recent hourly concentrations (preliminary) and the reference for validating the sensor correction; the last 72 hours are refetched every hour | 26 Chicago-area sites in the verified Nov 6–9 backfill | Public files, no API key needed | Preliminary, not fully validated. Under the [AirNow data use guidelines](https://docs.airnowapi.org/docs/DataUseGuidelines.pdf) we credit the EPA AirNow program, label the data as preliminary, and do not alter its values. It is a planning aid, not a basis for regulatory or public decisions; official figures come from EPA AQS. |
+| PurpleAir API | Dense PM2.5 from a fixed 20-sensor cohort polled every 3 minutes, Dec 4, 2026 15:00 CST to Dec 10, 2026 00:00 CST | 26,903 distinct reports by Dec 7, 2026 15:53 CST | API key, kept in Secret Manager and never committed | Used under the [PurpleAir terms](https://www.purpleair.com/policies/terms-of-service) and [attribution rules](https://www.purpleair.com/attribution) for a non-commercial course project ("Data from PurpleAir"). PurpleAir's guidance limits publishing raw or derived data in public repositories, so the repository keeps only aggregates, QC counts and two small raw-response samples as pipeline evidence, never the full sensor history; those samples should be removed if PurpleAir asks. |
+
+**Why a nationwide archive for a Chicago decision.** The park decision uses a Chicago slice (about 1.9 million monitor-hours at 46 PM2.5 monitor series). We load the whole nationwide archive for three reasons: it exercises the pipeline at the scale the course requires (907 M rows, 218.7 GB of CSV, too large for one machine), it lets the EDA place Chicago PM2.5 against the national distribution, and the same loaded history could serve another city without a new load.
 
 The study covers ten approved parks; their coordinates, session windows and thresholds are in [`config/venues.yaml`](config/venues.yaml).
 
@@ -111,7 +113,7 @@ A polished version of this diagram is slide 3 of the final presentation.
 
 ## Results
 
-Figures are traced to the linked evidence and dated where they are snapshots. The live campaign runs through Dec 10, 2026 00:00 CST, so live counts keep growing after the dates shown.
+**Status as of Dec 7, 2026** (the day of the presentation recording). The live feeds are running: the PurpleAir poller (every 3 minutes), the AirNow collector (hourly) and the hourly controller were all enabled and completed on schedule over the previous 48 hours. The live-data figures below come from a snapshot read at **Dec 7, 2026 15:53 CST**; the campaign continues until Dec 10, 2026 00:00 CST, so live counts keep growing after the recording. The historical EPA results do not change.
 
 ### Pipeline scale and reliability
 
@@ -122,7 +124,7 @@ Figures are traced to the linked evidence and dated where they are snapshots. Th
 | Tuning | A full-year batch ran 43 % faster (1,462.8 s to 827.0 s) after moving from two to three executors and changing the layout | [Benchmark](output/history/benchmark_comparison.json) |
 | Warehouse | 40.6 GiB compressed in Snowflake; an uncached Chicago monthly PM2.5 query takes 2.5 s on an X-Small warehouse; the 21 serving-view check queries took at most 2.47 s | [Warehouse model](docs/warehouse_model.md), [serving views](docs/serving_views.md) |
 | Live ingestion | One hourly batch of 200 snapshots loaded 3,126,744 Bronze records in 796.69 s; replaying it returned `unchanged` | [Live Bronze runbook](docs/live_bronze.md) |
-| Tests | 260 passed, 4 opt-in PostgreSQL tests skipped (Dec 5, 2026, credential-free copy of the repository) | [`tests/`](tests/) |
+| Tests | 266 passed, 4 opt-in PostgreSQL tests skipped (re-run Dec 7, 2026) | [`tests/`](tests/) |
 
 ### What the data says (historical, five primary parks)
 
@@ -131,15 +133,17 @@ Figures are traced to the linked evidence and dated where they are snapshots. Th
 | Morning or afternoon? | On 411 shared dates (Feb 1, 2025 to Apr 30, 2026), the 16:00–19:00 window averaged 1.00–1.59 µg/m³ below 06:00–09:00 at each of four distinct EPA monitors; the afternoon was lower on 54–60 % of dates | [Findings](docs/analysis_findings.md) |
 | Which park? | Marquette Park had the lowest mean: 8.28 µg/m³ in the afternoon window. Garfield and Douglass Parks share one monitor and are counted once | [Findings](docs/analysis_findings.md) |
 | Bad-air episodes | 121 runs of consecutive hours above 35 µg/m³ across the four monitor series (longest 36 h); independent Snowflake SQL reproduced every start, end, duration and peak | [Findings](docs/analysis_findings.md), [verification](output/scheduling/primary/episode_verification.json) |
+| How often a class hour is elevated | Summed over the four monitor series, 92 of 4,924 morning session hours (1.87 %) and 50 of 4,928 afternoon session hours (1.01 %) exceeded 35 µg/m³; shared monitor counted once. As an illustration only: a class that meets three times a week for three hours (about 470 hours a year) would expect roughly 8.8 elevated hours in the morning window against 4.7 in the afternoon, about 4 fewer a year | [`distributions.csv`](output/scheduling/primary/distributions.csv), [findings](docs/analysis_findings.md) |
+| How certain the afternoon gap is | Each monitor series has a 95 % block-bootstrap interval that excludes zero (for example Portage −1.48 to −0.50 µg/m³); the Wilcoxon test is below 0.05 for all four, the sign test for three of four. The median gap is smaller than the mean, so for one class the live check matters more than the schedule | [Findings](docs/analysis_findings.md#how-certain-is-the-afternoon-advantage) |
 | Coverage | Ten approved parks: five with an EPA PM2.5 monitor within 5 km (primary), four within 10 km (exploratory). Jackson Park is unassigned; its nearest eligible monitor is 10.84 km away | [Venue mapping](docs/venue_mapping.md) |
 
-### Live data and sensor correction (snapshot Dec 5, 2026 19:28 CST)
+### Live data and sensor correction (snapshot Dec 7, 2026 15:53 CST)
 
 | Measure | Result | Evidence |
 | --- | --- | --- |
-| PurpleAir campaign | 20 of 20 sensors reporting, 10,555 distinct reports, 99.4 % usable; 520 of 560 closed sensor-hour slots pass QC | [Final EDA](docs/eda_final.md) |
-| AirNow PM2.5 | 53.4 % of station-hours carry a usable concentration; the rest are blank, AQI-only or withdrawn | [Final EDA](docs/eda_final.md) |
-| EPA correction | Against nearby AirNow PM2.5 (259 reference-hours at 11 stations), mean absolute error fell from 7.67 to 1.41 µg/m³ and bias from +7.65 to +0.60; MAE fell for 20 of 20 sensors. The earlier frozen validation (226 reference-hours) gives 7.69 to 1.42 | [Final EDA](docs/eda_final.md), [calibration report](docs/calibration_report.md) |
+| PurpleAir campaign | 20 of 20 sensors reporting, 26,903 distinct reports, 99.1 % usable; 1,324 of 1,440 closed sensor-hour slots pass QC | [Final EDA](docs/eda_final.md) |
+| AirNow PM2.5 | 52.9 % of station-hours carry a usable concentration; the rest are blank, AQI-only or withdrawn | [Final EDA](docs/eda_final.md) |
+| EPA correction | Against nearby AirNow PM2.5 (733 reference-hours at 11 stations over the Dec 5–7 holdout), mean absolute error fell from 5.51 to 1.54 µg/m³ and bias from +5.17 to +0.10; MAE fell for 19 of 20 sensors. The raw bias was larger in the first Dec 5 check (+7.65 over 259 reference-hours, MAE 7.67 to 1.41), so the size of the sensor bias depends on the period and weather. The earlier frozen validation (226 reference-hours) gives 7.69 to 1.42 | [Final EDA](docs/eda_final.md), [calibration report](docs/calibration_report.md) |
 
 ## How to run
 
@@ -163,7 +167,7 @@ python -m pip install -e '.[dev,analysis,app,spark,warehouse,epa]'
 make test
 ```
 
-`make test` takes about 30 seconds and should report 260 passed and 4 skipped. The skipped tests are opt-in PostgreSQL integration tests (see [`docs/cloudsql.md`](docs/cloudsql.md)).
+`make test` takes about 30 seconds and should report 266 passed and 4 skipped. The skipped tests are opt-in PostgreSQL integration tests (see [`docs/cloudsql.md`](docs/cloudsql.md)).
 
 The retained snapshots under `output/` let you rebuild the analyses offline. The first three commands overwrite their committed report and figures (on a clean copy the content came out identical); the last writes a replay to `tmp/` that matches `output/epa/manifest.csv`:
 
@@ -171,7 +175,7 @@ The retained snapshots under `output/` let you rebuild the analyses offline. The
 | --- | --- | --- |
 | `python -m analysis.calibration` | PurpleAir correction check against AirNow | [`docs/calibration_report.md`](docs/calibration_report.md), `output/calibration/` |
 | `python -m analysis.scheduling` | Five-park morning vs afternoon study | [`docs/analysis_findings.md`](docs/analysis_findings.md), `output/scheduling/primary/` |
-| `python -m analysis.eda.study --snapshot output/eda/dec05/snapshot.json.gz` | Final exploratory analysis | [`docs/eda_final.md`](docs/eda_final.md), `output/eda/dec05/` |
+| `python -m analysis.eda.study --snapshot output/eda/dec07/snapshot.json.gz` | Final exploratory analysis | [`docs/eda_final.md`](docs/eda_final.md), `output/eda/dec07/` |
 | `python -m ingestion.epa_manifest --catalog-file output/epa/catalog.html --output-dir tmp/epa-replay` | EPA catalog manifest (296 cells) | `tmp/epa-replay/` |
 
 The notebooks [`analysis/eda/final_eda.ipynb`](analysis/eda/final_eda.ipynb) and [`analysis/scheduling.ipynb`](analysis/scheduling.ipynb) present the same results interactively. To open them, install Jupyter separately; it is not one of the project extras.
@@ -236,7 +240,7 @@ The deployed dashboard is a private Cloud Run service (`aq-streamlit`); [`docs/a
 | `docs/` | Runbooks, evidence reports and data contracts; `docs/app/` holds dashboard screenshots |
 | `output/` | Retained evidence (JSON, CSV, figures) and the snapshots used for offline replay |
 | `tests/` | pytest suite with deterministic fixtures in `tests/fixtures/` |
-| `plan/` | Segment plan and ownership ([`PROJECT_SEGMENTS.md`](plan/PROJECT_SEGMENTS.md)) |
+| `plan/` | Segment plan and dependency order ([`PROJECT_SEGMENTS.md`](plan/PROJECT_SEGMENTS.md)) |
 | `other/` | The original project proposal |
 | `Makefile` | `make lint` (ruff), `make test` (pytest), `make infra-check` (Terraform tests), `make infra-smoke` (billable cloud verification) |
 
@@ -248,6 +252,11 @@ The deployed dashboard is a private Cloud Run service (`aq-streamlit`); [`docs/a
 
 ## Limitations and operating notes
 
+- **Why Snowflake does not read from Cloud SQL.** Cloud SQL is the operational (OLTP) store: it holds ingest runs, file versions and checksums, PurpleAir and AirNow state, and the AQS site and monitor tables. The Snowflake star schema is built from the same immutable files in Cloud Storage that Cloud SQL catalogs, not from an export of Cloud SQL, so a load can be replayed from exact object generations and does not need a Cloud SQL administrator credential. The cost is that the two stores are reconciled by file lineage and row counts rather than by a table-to-table copy ([warehouse model](docs/warehouse_model.md)).
+- **Why every fact points at an "unknown" dimension version.** The AQS listings are single snapshots dated 2026-06-26 with no evidence of when a monitor moved or changed method, so we do not invent history: facts resolve to the explicit unknown member `'0'`, and each fact keeps its own coordinates and method code. The scheduling queries therefore join facts to monitors by key and coordinates, not through `dim_monitor`. SCD2 is implemented and used going forward from the snapshot date, but the historical dimension is effectively one version.
+- **Planning recommendations rest on few dates.** "Plan ahead" ranks the historical means for the same season and day type, so a winter weekend can rest on about 30 shared dates and a difference of a few tenths of a µg/m³. The card shows the number of comparable dates, but not an interval; treat small gaps as ties.
+- **"Go now" compares only parks with a fresh reading.** The live page ranks parks that have a fresh reading from at least two independent monitors, so it can compare far fewer than ten parks; the others have no qualifying sensor or a stale reading. The coverage view lists the gaps.
+
 - **PM2.5 only for the park decision.** Other pollutants are ingested and reconciled but are not used by the planner. "Elevated" means an hourly PM2.5 above 35 µg/m³ (the threshold in [`config/venues.yaml`](config/venues.yaml)); this is a planning aid, not health advice.
 - **Small differences, short window.** The afternoon advantage is about 1–1.6 µg/m³ on average over 411 shared dates and holds on 54–60 % of them, so it is a tendency, not a guarantee for a given day. Park values describe the nearest EPA monitor (distances in the [findings](docs/analysis_findings.md)), not the park itself.
 - **Sensor correction is validated lightly.** The check compares PurpleAir with nearby preliminary AirNow stations over the first campaign hours. It is not a collocation study, and no local model is fitted.
@@ -256,14 +265,9 @@ The deployed dashboard is a private Cloud Run service (`aq-streamlit`); [`docs/a
 
 ## Team
 
-| Member | Segments | Main areas |
-| --- | --- | --- |
-| Tongyan Liu | S01, S04, S08, S19, S21, S22, S25 | Contracts and scaffold, PurpleAir feasibility and poller, scheduling analysis, Streamlit app, MCP server, exploratory analysis |
-| Yujie Chen | S02, S03, S06, S07, S09, S10 | Google Cloud infrastructure, EPA manifest, download and staging, AQS listings, AirNow collector |
-| Breanna Young | S05, S11, S12, S15, S18, S23 | Cloud SQL schema, PySpark normalization and cloud run, data-quality checks, venue mapping, operations |
-| Bravo Nie | S13, S14, S16, S17, S20 | Snowflake warehouse, live Bronze path, PurpleAir QC and correction, sensor-to-monitor validation, serving views |
+Yujie Chen, Breanna Young, Bravo Nie and Tongyan Liu.
 
-The plan assigns the submission materials and recording (S24) to all four members. Scope, ownership and the dependency order are in [`plan/PROJECT_SEGMENTS.md`](plan/PROJECT_SEGMENTS.md).
+We had no fixed split of responsibilities. The four of us met together for each piece of work, discussed the design and decisions as a group, and built it in those sessions, so every stage of the pipeline, the analysis, the dashboard, the MCP server and the presentation reflects shared input from the whole team. The segment numbers (S01 to S25) in this repository are a work breakdown that we used to scope and sequence the build, not an assignment of individuals to segments. Scope and the dependency order are in [`plan/PROJECT_SEGMENTS.md`](plan/PROJECT_SEGMENTS.md).
 
 ---
 
@@ -467,7 +471,7 @@ make test
 .venv/bin/python -m spark.cloud_epa plan --year 2026
 ```
 
-The latest verification (December 5, 2026) passed **260 tests**, with four
+The latest verification (December 7, 2026) passed **266 tests**, with four
 opt-in database tests skipped. Coverage includes actual local Spark execution, lead partition
 typing, Parquet round trips, manifest isolation, rollback, backfill recovery,
 connection timeout budgets and cleanup safety. Without a usable Java 17 runtime,

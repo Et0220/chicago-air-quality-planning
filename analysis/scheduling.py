@@ -502,6 +502,23 @@ def run(snapshot, output, report):
         "episodes",
     ):
         csv_write(output / f"{key}.csv", result[key])
+    from analysis.uncertainty import FIELDS, compute
+
+    representatives = [g["representative"] for g in result["monitor_groups"]]
+    uncertainty = [
+        {k: r[k] for k in FIELDS} for r in compute(result["daily"], representatives)
+    ]
+    csv_write(output / "uncertainty.csv", uncertainty)
+    from analysis import hourly_profile
+
+    _, extreme = hourly_profile.build(
+        data["tables"]["hourly"],
+        result["daily"],
+        result["monitor_groups"],
+        data["venues"],
+        {k: tuple(v) for k, v in data["policy"]["windows"].items()},
+        output,
+    )
     summary = {k: v for k, v in result.items() if k not in ("daily", "episodes")}
     summary.update(
         snapshot_sha256=digest,
@@ -510,6 +527,7 @@ def run(snapshot, output, report):
         s18_snapshot_sha256=data["s18_snapshot_sha256"],
         policy=data["policy"],
         venues=data["venues"],
+        hourly_extreme=extreme,
     )
     (output / "summary.json").write_bytes(encoded(summary))
     plot(summary, output)

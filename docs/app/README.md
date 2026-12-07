@@ -151,3 +151,9 @@ dates overall, 58 Mondays, 293 weekdays, and 118 weekend days. Selecting
 
 [Filter browser checks](../../output/app/weekday_cloud_browser_debug.json) ·
 [Snowflake weekday reconciliation](../../output/serving/weekday_verification.json)
+
+## Reading the recommendations
+
+- **Plan ahead** uses the historical means for the chosen season and day type and shows how many dates they rest on. The number can be small (for example about 30 dates for a winter weekend), and the card does not show an interval, so differences of a few tenths of a µg/m³ should be read as ties. The whole-period confidence intervals are in the [scheduling findings](../analysis_findings.md#how-certain-is-the-afternoon-advantage).
+- **Go now** ranks only parks that have a fresh reading from at least two independent monitors, so it can compare fewer than ten parks (the screenshot shows 2 of 10). Parks without a qualifying live source or with a stale reading are left out of the ranking; the Data quality page shows coverage and the gaps.
+

@@ -256,3 +256,12 @@ Sources: [Python 3.15 connector support](https://docs.snowflake.com/en/developer
 [COPY FILES and Parquet logical types](https://docs.snowflake.com/en/sql-reference/sql/copy-into-table),
 [transaction boundaries](https://docs.snowflake.com/en/sql-reference/transactions),
 [automatic clustering controls](https://docs.snowflake.com/en/user-guide/tables-auto-reclustering).
+
+## Design choices a reviewer may ask about
+
+**Why the star schema is not loaded from Cloud SQL.** Cloud SQL is the operational store for ingestion state. The warehouse loads the same immutable Cloud Storage objects that Cloud SQL catalogs, pinned by object generation, so every load is replayable and Cloud SQL stays out of the analytical path. Lineage is reconciled by file and row count (catalog, staged CSV, Parquet, Snowflake) rather than by copying tables across.
+
+**Why all facts resolve to the unknown dimension member.** The AQS site and monitor listings are two snapshots from 2026-06-26. They say what a monitor is now, not when it moved or changed method, so earlier facts use the explicit unknown member `'0'` instead of an invented history. Each fact keeps its source coordinates and method code. Analyses that need a monitor's attributes join on `monitor_key` (and coordinates for park matching) in the fact table; the dimension begins to accumulate real versions only from the snapshot date forward. A way to link facts to the current dimension version through a Type-1 key was considered and not built.
+
+**Why the clustering key is not maintained.** `fact_epa_hourly` declares `CLUSTER BY (TO_DATE(observed_hour_utc), pollutant)` and automatic reclustering is suspended. Data is loaded one archive year at a time, so micro-partitions are already ordered by time; the key records the intended access pattern and avoids reclustering cost on the trial account. We did not capture a partitions-scanned comparison to prove pruning.
+

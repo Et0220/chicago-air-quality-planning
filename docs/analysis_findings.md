@@ -95,6 +95,29 @@ Episodes use all available UTC hours on the same retained local dates, including
 
 Independent Snowflake SQL reproduced starts, ends, durations and peaks for all 121 episodes. [Episode verification](../output/scheduling/primary/episode_verification.json).
 
+## PM2.5 through the day
+
+![Hour-of-day PM2.5 on the retained dates](../output/scheduling/primary/hourly_profile.png)
+
+Hourly means and medians on the same retained dates, one line per distinct monitor series, with the two class windows shaded. Averaged across series, the morning window (06:00–09:00) averages 10.12 µg/m³ and the afternoon window (16:00–19:00) 8.95 µg/m³. The lowest hour is 16:00 (8.85) and the highest is 22:00 (10.55). The mean is above the median in 24 of 24 hours, so a few smoky hours pull the mean up. The highest reading on these dates, 778.3 µg/m³ at 22:00 on 2025-07-04, falls outside both class windows. Without 2025-07-04 the pooled mean at 22:00 falls from 10.55 to 9.62 and the highest hour moves to 07:00. The date and hour fit Independence Day evening fireworks (not confirmed from a source), which would explain the late-evening rise in the summer line.
+
+[Hourly profile data](../output/scheduling/primary/hourly_profile.csv) · [PDF](../output/scheduling/primary/hourly_profile.pdf)
+
+
+## How certain is the afternoon advantage?
+
+Afternoon minus morning, paired by date. Negative values mean the afternoon was cleaner. The 95% interval is a moving-block bootstrap (7-day blocks, 10,000 resamples, seed fixed), because neighbouring days are correlated. The sign test and the Wilcoxon signed-rank test are two-sided, with tied days excluded. Each distinct monitor series is counted once.
+
+| Monitor series | Days | Mean (µg/m³) | 95% interval | Median | Afternoon lower / higher | Sign test p | Wilcoxon p |
+| --- | ---: | ---: | --- | ---: | ---: | ---: | ---: |
+| Portage Park | 411 | -1.00 | -1.48 to -0.50 | -0.27 | 223 / 185 | 0.067 | <0.001 |
+| Humboldt Park | 411 | -1.04 | -1.53 to -0.54 | -0.37 | 225 / 184 | 0.048 | <0.001 |
+| Garfield Park / Douglass Park | 411 | -1.59 | -2.25 to -0.99 | -0.73 | 245 / 165 | <0.001 | <0.001 |
+| Marquette Park | 411 | -1.05 | -1.52 to -0.59 | -0.50 | 242 / 167 | <0.001 | <0.001 |
+
+The interval excludes zero for 4 of 4 monitor series and the Wilcoxon test is below 0.05 for 4 of 4, so the lower afternoon mean is not just sampling noise. The sign test, which looks only at the share of days, is below 0.05 for 3 of 4; the afternoon is cleaner on 54% to 60% of days. The median gap is smaller than the mean, because a few smoky days pull the mean down. Read the result as a tendency across the season, not a guarantee for one class.
+
+
 ## Reproduction
 
 The frozen Snowflake query `01c8e067-010a-375c-0013-ceb200034636` returned the hourly facts, the SQL matched windows, and the archive commit ledger at 2026-12-05 23:03:41.845 UTC. Python independently verified all 4,110 venue/date/window counts and means against those SQL results. The snapshot retains both the S18 mapping hash and the warehouse commit identities.
@@ -105,4 +128,4 @@ Use Python 3.15 with the project analysis extra to replay the snapshot offline.
 .venv/bin/python -m analysis.scheduling
 ```
 
-[Source snapshot](../output/scheduling/primary/snapshot.json.gz) · [Monitor membership](../output/scheduling/primary/monitor_membership.csv) · [Daily window pairs](../output/scheduling/primary/daily.csv) · [Distributions](../output/scheduling/primary/distributions.csv) · [Paired differences](../output/scheduling/primary/contrasts.csv) · [Complete-window results](../output/scheduling/primary/complete_contrasts.csv) · [Episodes](../output/scheduling/primary/episodes.csv) · [Notebook](../analysis/scheduling.ipynb).
+[Source snapshot](../output/scheduling/primary/snapshot.json.gz) · [Monitor membership](../output/scheduling/primary/monitor_membership.csv) · [Daily window pairs](../output/scheduling/primary/daily.csv) · [Distributions](../output/scheduling/primary/distributions.csv) · [Paired differences](../output/scheduling/primary/contrasts.csv) · [Complete-window results](../output/scheduling/primary/complete_contrasts.csv) · [Episodes](../output/scheduling/primary/episodes.csv) · [Uncertainty](../output/scheduling/primary/uncertainty.csv) · [Notebook](../analysis/scheduling.ipynb).

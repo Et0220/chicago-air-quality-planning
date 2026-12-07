@@ -95,6 +95,10 @@ Statistics use the standardized unit for each pollutant. Histogram bins partitio
         )
     }
 
+**Reading the Missing column.** It counts null concentrations and is 0 for every pollutant because EPA does not publish a row for an hour that was not measured: a missing observation is a missing row, not an empty cell. Real gaps are therefore measured in the Chicago coverage section below as *Unobserved hours in spans*.
+
+**Extreme values.** The maxima (for example CO 65,900 ppb, PM10 61,498 µg/m³) and the negative minima (down to −1,647.7 µg/m³ for PM2.5 non-FRM/FEM) are kept and flagged, not deleted. We did not trace individual records to a cause; a high tail or a qualifier only marks rows worth inspecting. The Chicago scheduling study reads only PM2.5 (88101) at four monitor series on its retained dates. The highest hourly reading there falls at 22:00 local, outside both class windows ([hour-of-day profile](analysis_findings.md#pm25-through-the-day)), and the episode and window statistics use the same data, so the national extremes above do not enter them.
+
 [Annual counts, units, percentile estimates and flag counts]({
         link(output / "epa_profile.csv", report)
     })
