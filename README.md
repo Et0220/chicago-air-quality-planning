@@ -3,28 +3,28 @@
 **ADSP 31011 final project, University of Chicago.** Team: Yujie Chen, Breanna Young, Bravo Nie, Tongyan Liu.
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3.15-4B77A8?style=for-the-badge&logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/Google%20Cloud-3B5CB8?style=for-the-badge&logo=googlecloud&logoColor=white" alt="Google Cloud">
-  <img src="https://img.shields.io/badge/Cloud%20Run-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white" alt="Cloud Run">
-  <img src="https://img.shields.io/badge/PostgreSQL-3F6A91?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL">
-  <img src="https://img.shields.io/badge/PySpark-3.5.3-9C4122?style=for-the-badge&logo=apachespark&logoColor=white" alt="PySpark">
-  <img src="https://img.shields.io/badge/Snowflake-2E7490?style=for-the-badge&logo=snowflake&logoColor=white" alt="Snowflake">
-  <img src="https://img.shields.io/badge/Terraform-5C3DA6?style=for-the-badge&logo=terraform&logoColor=white" alt="Terraform">
+  <img src="docs/badges/python.svg" alt="Python">
+  <img src="docs/badges/google-cloud.svg" alt="Google Cloud">
+  <img src="docs/badges/cloud-run.svg" alt="Cloud Run">
+  <img src="docs/badges/postgresql.svg" alt="PostgreSQL">
+  <img src="docs/badges/pyspark.svg" alt="PySpark">
+  <img src="docs/badges/snowflake.svg" alt="Snowflake">
+  <img src="docs/badges/terraform.svg" alt="Terraform">
   <br>
-  <img src="https://img.shields.io/badge/Docker-2F6AA5?style=for-the-badge&logo=docker&logoColor=white" alt="Docker">
-  <img src="https://img.shields.io/badge/Streamlit-B53A3F?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit">
-  <img src="https://img.shields.io/badge/Plotly-424E78?style=for-the-badge&logo=plotly&logoColor=white" alt="Plotly">
-  <img src="https://img.shields.io/badge/Matplotlib-2F6A80?style=for-the-badge" alt="Matplotlib">
-  <img src="https://img.shields.io/badge/Claude%20Desktop-98543A?style=for-the-badge&logo=claude&logoColor=white" alt="Claude Desktop">
-  <img src="https://img.shields.io/badge/MCP-33333F?style=for-the-badge&logo=modelcontextprotocol&logoColor=white" alt="MCP">
-  <img src="https://img.shields.io/badge/ChatGPT-10A37F?style=for-the-badge&logo=openai&logoColor=white" alt="ChatGPT">
+  <img src="docs/badges/docker.svg" alt="Docker">
+  <img src="docs/badges/streamlit.svg" alt="Streamlit">
+  <img src="docs/badges/plotly.svg" alt="Plotly">
+  <img src="docs/badges/matplotlib.svg" alt="Matplotlib">
+  <img src="docs/badges/claude-desktop.svg" alt="Claude Desktop">
+  <img src="docs/badges/mcp.svg" alt="MCP">
+  <img src="docs/badges/chatgpt.svg" alt="ChatGPT">
   <br>
-  <img src="https://img.shields.io/badge/pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" alt="pytest">
-  <img src="https://img.shields.io/badge/Ruff-D7FF64?style=for-the-badge&logo=ruff&logoColor=white" alt="Ruff">
-  <img src="https://img.shields.io/badge/GitHub-24292F?style=for-the-badge&logo=github&logoColor=white" alt="GitHub">
-  <img src="https://img.shields.io/badge/EPA%20AirData-1F6F4A?style=for-the-badge" alt="EPA AirData">
-  <img src="https://img.shields.io/badge/AirNow-3B7A57?style=for-the-badge" alt="AirNow">
-  <img src="https://img.shields.io/badge/PurpleAir-7B3FA0?style=for-the-badge" alt="PurpleAir">
+  <img src="docs/badges/pytest.svg" alt="pytest">
+  <img src="docs/badges/ruff.svg" alt="Ruff">
+  <img src="docs/badges/github.svg" alt="GitHub">
+  <img src="docs/badges/epa-airdata.svg" alt="EPA AirData">
+  <img src="docs/badges/airnow.svg" alt="AirNow">
+  <img src="docs/badges/purpleair.svg" alt="PurpleAir">
 </p>
 
 A cloud data pipeline and two decision tools that help a Chicago-area outdoor fitness operator choose **which park** and **which class window** to use. The pipeline lands 37 archive years of EPA hourly air-quality records (907 million rows) and live PurpleAir and AirNow readings, normalizes them with PySpark, models them in Snowflake, and serves one read-only data contract to a Streamlit dashboard and a Claude Desktop MCP server.
