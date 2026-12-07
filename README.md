@@ -2,7 +2,34 @@
 
 **ADSP 31011 final project, University of Chicago.** Team: Yujie Chen, Breanna Young, Bravo Nie, Tongyan Liu.
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.15-4B77A8?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Google%20Cloud-3B5CB8?style=for-the-badge&logo=googlecloud&logoColor=white" alt="Google Cloud">
+  <img src="https://img.shields.io/badge/Cloud%20Run-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white" alt="Cloud Run">
+  <img src="https://img.shields.io/badge/PostgreSQL-3F6A91?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL">
+  <img src="https://img.shields.io/badge/PySpark-3.5.3-9C4122?style=for-the-badge&logo=apachespark&logoColor=white" alt="PySpark">
+  <img src="https://img.shields.io/badge/Snowflake-2E7490?style=for-the-badge&logo=snowflake&logoColor=white" alt="Snowflake">
+  <img src="https://img.shields.io/badge/Terraform-5C3DA6?style=for-the-badge&logo=terraform&logoColor=white" alt="Terraform">
+  <br>
+  <img src="https://img.shields.io/badge/Docker-2F6AA5?style=for-the-badge&logo=docker&logoColor=white" alt="Docker">
+  <img src="https://img.shields.io/badge/Streamlit-B53A3F?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit">
+  <img src="https://img.shields.io/badge/Plotly-424E78?style=for-the-badge&logo=plotly&logoColor=white" alt="Plotly">
+  <img src="https://img.shields.io/badge/Matplotlib-2F6A80?style=for-the-badge" alt="Matplotlib">
+  <img src="https://img.shields.io/badge/Claude%20Desktop-98543A?style=for-the-badge&logo=claude&logoColor=white" alt="Claude Desktop">
+  <img src="https://img.shields.io/badge/MCP-33333F?style=for-the-badge&logo=modelcontextprotocol&logoColor=white" alt="MCP">
+  <img src="https://img.shields.io/badge/ChatGPT-10A37F?style=for-the-badge&logo=openai&logoColor=white" alt="ChatGPT">
+  <br>
+  <img src="https://img.shields.io/badge/pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" alt="pytest">
+  <img src="https://img.shields.io/badge/Ruff-D7FF64?style=for-the-badge&logo=ruff&logoColor=white" alt="Ruff">
+  <img src="https://img.shields.io/badge/GitHub-24292F?style=for-the-badge&logo=github&logoColor=white" alt="GitHub">
+  <img src="https://img.shields.io/badge/EPA%20AirData-1F6F4A?style=for-the-badge" alt="EPA AirData">
+  <img src="https://img.shields.io/badge/AirNow-3B7A57?style=for-the-badge" alt="AirNow">
+  <img src="https://img.shields.io/badge/PurpleAir-7B3FA0?style=for-the-badge" alt="PurpleAir">
+</p>
+
 A cloud data pipeline and two decision tools that help a Chicago-area outdoor fitness operator choose **which park** and **which class window** to use. The pipeline lands 37 archive years of EPA hourly air-quality records (907 million rows) and live PurpleAir and AirNow readings, normalizes them with PySpark, models them in Snowflake, and serves one read-only data contract to a Streamlit dashboard and a Claude Desktop MCP server.
+
+**Final presentation:** [slides (PDF, 30 pages; 1–23 presented, 24–30 appendix)](docs/slides/ADSP31011_Air_Quality_Final.pdf).
 
 **Jump to:** [Problem](#the-problem) · [Data](#data-sources) · [Architecture](#architecture) · [Results](#results) · [How to run](#how-to-run) · [Repository map](#repository-map) · [Docs](#documentation-index) · [Limitations](#limitations-and-operating-notes) · [Team](#team) · [Segment reference](#segment-reference-build-log)
 
@@ -80,7 +107,7 @@ flowchart LR
     SRV --> MCP
 ```
 
-A polished version of this diagram is slide 3 of the final presentation.
+A polished version of this diagram is slide 3 of the [final presentation (PDF)](docs/slides/ADSP31011_Air_Quality_Final.pdf).
 
 ### Data flow
 
@@ -246,6 +273,7 @@ The deployed dashboard is a private Cloud Run service (`aq-streamlit`); [`docs/a
 
 ## Documentation index
 
+- **Presentation:** [final slides, PDF](docs/slides/ADSP31011_Air_Quality_Final.pdf), exported from PowerPoint with live numbers as of Dec 7, 2026.
 - **Design and contracts:** [data contracts](docs/data_contracts.md), [warehouse model](docs/warehouse_model.md), [serving views](docs/serving_views.md), [live Bronze and Silver](docs/live_bronze.md), [venue mapping](docs/venue_mapping.md), [PurpleAir methods](docs/purpleair_methods.md).
 - **Runbooks:** [infrastructure](docs/infra.md), [Cloud SQL](docs/cloudsql.md), [EPA manifest](docs/epa_manifest.md), [EPA download](docs/epa_download.md), [EPA staging](docs/epa_stage.md), [AQS listings](docs/aqs_listings.md), [AirNow collector](docs/airnow_collect.md), [PurpleAir poller](docs/purpleair_poll.md), [Spark normalization](docs/spark_normalization.md), [historical backfill](docs/epa_backfill.md), [collection campaign](docs/collection_campaign.md), [dashboard](docs/app/README.md), [Claude Desktop MCP](docs/mcp.md).
 - **Evidence and findings:** [scale report](docs/scale_report.md), [data quality](docs/dq_report.md), [final EDA](docs/eda_final.md), [initial source findings](docs/eda_findings.md), [scheduling findings](docs/analysis_findings.md) (earlier [two-park report](docs/analysis_findings_portage_humboldt.md)), [calibration report](docs/calibration_report.md), [PurpleAir feasibility](docs/purpleair_feasibility.md), [collection review](docs/collection_review.md).
